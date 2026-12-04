@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2a6b5e">
+<title>El Figo – Guía de Actividades</title>
+<script>
+  // Abre la guía en el idioma del teléfono: español, alemán o, para cualquier otro, inglés.
+  (function () {
+    var langs = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || navigator.userLanguage || 'es'];
+    var destino = 'en';
+    for (var i = 0; i < langs.length; i++) {
+      var l = String(langs[i]).toLowerCase().slice(0, 2);
+      if (l === 'es' || l === 'ca' || l === 'gl' || l === 'eu') { destino = 'es'; break; }
+      if (l === 'de') { destino = 'de'; break; }
+      if (l === 'en') { destino = 'en'; break; }
+    }
+    location.replace(destino + '/');
+  })();
+</script>
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #2a6b5e;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    text-align: center;
+  }
+  p { letter-spacing: 5px; text-transform: uppercase; font-weight: 700; margin-bottom: 20px; }
+  a {
+    display: inline-block;
+    margin: 6px;
+    padding: 12px 22px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 24px;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div>
+  <p>El Figo</p>
+  <a href="es/" lang="es">Español</a>
+  <a href="en/" lang="en">English</a>
+  <a href="de/" lang="de">Deutsch</a>
+</div>
+</body>
+</html>
