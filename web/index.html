@@ -492,8 +492,8 @@ h1,h2,h3{text-wrap:balance}
   function estado() {
     const conectado = datos.conectado && datos.conectado[tab];
     $('#cal-estado').textContent = conectado
-      ? 'Sincronizado con Airbnb y Booking' + (esFecha(datos.comprobado) ? ' · última comprobación ' + fmt(datos.comprobado) : '')
-      : 'Calendario de prueba: aún no está conectado con Airbnb y Booking, así que todas las fechas salen libres.';
+      ? 'Actualizado automáticamente' + (esFecha(datos.comprobado) ? ' · última comprobación ' + fmt(datos.comprobado) : '')
+      : 'Calendario de prueba: aún no está conectado, así que todas las fechas salen libres.';
   }
 
   function textoSel(t) { $('#cal-sel').textContent = t; }
