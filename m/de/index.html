@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2a6b5e">
+<title>El Figo – Aktivitäten & Ausflüge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Lato:wght@300;400;700&display=swap">
+<style>
+  :root {
+    --verde: #2a6b5e;
+    --verde-claro: #4a9e8e;
+    --verde-oscuro: #1f5248;
+    --arena: #f5f0e8;
+    --crema: #faf7f2;
+    --marron: #6b4c3b;
+    --marron-claro: #c8a98a;
+    --texto: #3a3028;
+    --texto-suave: #5f5248;
+    --borde: #e7dfd3;
+    --sombra: 0 2px 14px rgba(58,48,40,0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 68px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-tap-highlight-color: rgba(74,158,142,0.15);
+  }
+
+  img { display: block; max-width: 100%; height: auto; }
+
+  /* PORTADA */
+  .portada {
+    position: relative;
+    overflow: hidden;
+    background: var(--verde);
+    color: white;
+    text-align: center;
+    padding: max(14px, env(safe-area-inset-top)) 20px 34px;
+  }
+
+  .portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 30% 70%, rgba(74,158,142,0.3) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(42,107,94,0.5) 0%, transparent 50%);
+  }
+
+  .portada > * { position: relative; }
+
+  .idiomas {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 26px;
+  }
+
+  .idiomas a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 36px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    color: rgba(255,255,255,0.8);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+  }
+
+  .idiomas a[aria-current="page"] {
+    border-color: rgba(255,255,255,0.5);
+    color: white;
+  }
+
+  .logo {
+    display: inline-block;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 14px 20px;
+    margin-bottom: 28px;
+  }
+
+  .marca {
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+  }
+
+  .submarca {
+    margin-top: 4px;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+  }
+
+  .portada h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(30px, 9vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    text-wrap: balance;
+  }
+
+  .divisor {
+    width: 48px;
+    height: 2px;
+    margin: 0 auto 18px;
+    background: var(--marron-claro);
+  }
+
+  .subtitulo {
+    margin-bottom: 14px;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .intro {
+    max-width: 34ch;
+    margin: 0 auto;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .contacto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .contacto img { height: 26px; width: auto; }
+
+  /* MENÚ */
+  .menu { padding: 28px 16px 22px; }
+
+  .menu h2 {
+    margin-bottom: 14px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 25px;
+    color: var(--verde);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .menu-grid a {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 88px;
+    padding: 14px;
+    background: white;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    color: var(--verde);
+    text-decoration: none;
+  }
+
+  .menu-grid .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--marron-claro);
+  }
+
+  .menu-grid .label {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  /* NAVEGACIÓN FIJA */
+  .chips {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(250,247,242,0.95);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .chips ul {
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chips ul::-webkit-scrollbar { display: none; }
+
+  .chips a {
+    display: block;
+    padding: 8px 15px;
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+    background: white;
+    color: var(--texto-suave);
+    font-size: 14px;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .chips a.activo {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: white;
+  }
+
+  /* SECCIONES */
+  .seccion { padding: 34px 16px 14px; }
+  .seccion-alt { background: var(--arena); }
+
+  .seccion-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--marron-claro);
+  }
+
+  .seccion h2 {
+    margin: 2px 0 10px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.15;
+    color: var(--verde);
+  }
+
+  .linea {
+    width: 40px;
+    height: 3px;
+    margin-bottom: 14px;
+    background: var(--marron-claro);
+  }
+
+  .seccion-intro {
+    margin-bottom: 22px;
+    font-style: italic;
+    font-size: 15.5px;
+    color: var(--texto-suave);
+  }
+
+  /* TARJETAS */
+  .tarjeta {
+    margin-bottom: 18px;
+    overflow: hidden;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+  }
+
+  .tarjeta img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: var(--arena);
+  }
+
+  .tarjeta-cuerpo { padding: 16px 16px 18px; }
+
+  .etiqueta {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    background: var(--verde);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .tarjeta h3 {
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--marron);
+  }
+
+  .tarjeta p,
+  .plan p,
+  .recomendaciones li {
+    font-size: 15.5px;
+    color: var(--texto-suave);
+  }
+
+  .tarjeta p + p { margin-top: 10px; }
+
+  main a {
+    color: var(--verde);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(42,107,94,0.35);
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+  }
+
+  main a[href^="tel:"] { white-space: nowrap; }
+
+  .nota {
+    margin: 4px 0 20px;
+    padding: 18px;
+    border-radius: 12px;
+    background: var(--verde);
+    color: white;
+    font-style: italic;
+    font-size: 15.5px;
+  }
+
+  .nota a { color: var(--marron-claro) !important; text-decoration-color: rgba(200,169,138,0.6); }
+
+  /* PUEBLOS */
+  .pueblos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+    list-style: none;
+  }
+
+  .pueblo {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .pueblo:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+
+  .pueblo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pueblo span {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 28px 10px 10px;
+    background: linear-gradient(transparent, rgba(31,82,72,0.9));
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  /* RESTAURANTES */
+  .restaurantes,
+  .recomendaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+    list-style: none;
+  }
+
+  .restaurante,
+  .recomendaciones li {
+    padding: 14px 16px;
+    background: white;
+    border-left: 3px solid var(--verde-claro);
+    border-radius: 0 10px 10px 0;
+    box-shadow: 0 1px 6px rgba(58,48,40,0.06);
+  }
+
+  .recomendaciones li { border-left-color: var(--marron-claro); }
+
+  .lugar {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--marron);
+  }
+
+  .restaurante h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.3;
+    color: var(--marron);
+  }
+
+  .restaurante p { font-size: 15px; color: var(--texto-suave); }
+
+  .subtitulo-seccion {
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 25px;
+    color: var(--verde);
+  }
+
+  /* PLANES */
+  .plan {
+    margin-bottom: 16px;
+    padding: 18px;
+    background: white;
+    border-top: 4px solid var(--verde-claro);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+  }
+
+  .plan h3 {
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.25;
+    color: var(--verde);
+  }
+
+  /* PIE */
+  .pie {
+    padding: 34px 20px calc(34px + env(safe-area-inset-bottom));
+    background: var(--verde);
+    color: white;
+    text-align: center;
+  }
+
+  .pie > p {
+    max-width: 30ch;
+    margin: 0 auto;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .pie-enlaces {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 26px;
+  }
+
+  .pie .idiomas { justify-content: center; margin: 0; }
+
+  .pie-escritorio {
+    color: rgba(255,255,255,0.75);
+    font-size: 14px;
+    text-underline-offset: 3px;
+  }
+
+  /* VOLVER ARRIBA */
+  .arriba {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--verde);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .arriba.visible { opacity: 0.92; pointer-events: auto; }
+
+  .arriba svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Pantallas más anchas (tablet en vertical) */
+  @media (min-width: 640px) {
+    .menu, .seccion, .chips ul { padding-left: max(16px, calc((100% - 600px) / 2)); padding-right: max(16px, calc((100% - 600px) / 2)); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="portada" id="inicio">
+  <nav class="idiomas" aria-label="Sprache"><a href="../es/" lang="es">ES</a><a href="../en/" lang="en">EN</a><a href="./" lang="de" aria-current="page">DE</a></nav>
+  <div class="logo">
+    <div class="marca">El Figo</div>
+    <div class="submarca">Ferienwohnungen · Asturien</div>
+  </div>
+  <h1>Aktivitäten, Ausflüge und Tagestouren</h1>
+  <div class="divisor"></div>
+  <p class="subtitulo">Mit ganz viel Liebe zusammengestellt</p>
+  <p class="intro">Hier teilen wir alles, was wir an diesem Winkel Asturiens am meisten lieben. Wir hoffen, es gefällt euch genauso gut wie uns.</p>
+  <div class="contacto"><img src="../../img/contacto-email.png" alt="Kontakt-E-Mail" width="267" height="26"><img src="../../img/contacto-telefono.png" alt="Kontakttelefon" width="161" height="26"></div>
+</header>
+
+<section class="menu" aria-label="Was euch erwartet">
+  <h2>Was euch erwartet</h2>
+  <div class="menu-grid"><a href="#naturaleza"><span class="num">01</span><span class="label">Aktivitäten in der Natur</span></a><a href="#cultura"><span class="num">02</span><span class="label">Kultur und Geschichte</span></a><a href="#playas"><span class="num">03</span><span class="label">Lieblingsstrände</span></a><a href="#pueblos"><span class="num">04</span><span class="label">Malerische Orte</span></a><a href="#comer"><span class="num">05</span><span class="label">Gut essen</span></a><a href="#planes"><span class="num">06</span><span class="label">Tagesausflüge</span></a></div>
+</section>
+
+<nav class="chips" aria-label="Abschnitte"><ul><li><a href="#naturaleza">Natur</a></li><li><a href="#cultura">Kultur</a></li><li><a href="#playas">Strände</a></li><li><a href="#pueblos">Orte</a></li><li><a href="#comer">Essen</a></li><li><a href="#planes">Ausflüge</a></li></ul></nav>
+
+<main>
+<section class="seccion" id="naturaleza">
+<p class="seccion-num">01</p><h2>Aktivitäten in der Natur</h2><div class="linea"></div>
+<p class="seccion-intro">Hier spielt die Natur die Hauptrolle. Das sind unsere liebsten Wanderungen und Orte – viele davon perfekt für die ganze Familie.</p>
+<article class="tarjeta"><img src="../../img/playa-catedrales.jpg" alt="Playa de las Catedrales" width="381" height="283" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Galicien · 15 Min.</span><h3>Playa de las Catedrales</h3><p>Nur eine Viertelstunde von Tapia entfernt liegt eines der beeindruckendsten Naturschauspiele der gesamten Atlantikküste. Seine Felsbögen haben Tausende Herzen erobert, und auch wenn der Andrang inzwischen eine Besucherregelung nötig gemacht hat, ist der Zauber ungebrochen.</p><p><strong>Wichtig:</strong> Vom 1. Juli bis 30. September braucht ihr eine kostenlose Genehmigung, die vorab reserviert werden muss. Reservieren könnt ihr sie unter <a href="https://ascatedrais.xunta.gal" rel="noopener noreferrer" target="_blank">ascatedrais.xunta.gal</a>. Kommt anderthalb Stunden vor Niedrigwasser, um den ganzen Strand ablaufen zu können.</p></div></article>
+<article class="tarjeta"><img src="../../img/playa-barayo.jpg" alt="Playa de Barayo" width="422" height="252" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Naturschutzgebiet</span><h3>Playa de Barayo</h3><p>Wer einen echten Strand sucht, wild und unberührt, ist in Barayo genau richtig. Er liegt in einem Naturschutzgebiet, und schon der Fußweg dorthin durch Dünen, Buschland und Salzwiesen ist ein kleines Abenteuer. FKK ist erlaubt, Einrichtungen gibt es keine – und genau das macht seinen Reiz aus.</p></div></article>
+<article class="tarjeta"><img src="../../img/cascada-seimeira.jpg" alt="Cascada Seimeira" width="394" height="248" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Leicht · Kinderfreundlich · ca. 1 Std. 20 Min.</span><h3>Wanderung zum Seimeira-Wasserfall</h3><p>Eines der vielen versteckten Juwelen im Bergland von Los Oscos. Die Route beginnt im Weiler Pumares und führt durch ursprüngliche Wälder und verlassene Dörfer wie aus dem Märchen bis zu einem Wasserfall, der euch sprachlos machen wird. Leicht und auch für die Kleinsten geeignet.</p></div></article>
+<article class="tarjeta"><img src="../../img/cuevas-andia.jpg" alt="Cuevas de Andía" width="423" height="285" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Geschichte · Anmeldung nötig · 3 €</span><h3>Höhlen von Andía</h3><p>Ganz in der Nähe von Tapia und mitten in der Natur bergen diese Höhlen die Überreste von Bergwerken aus dem 1. Jahrhundert n. Chr. Die Führung zwischen bizarren Felsformen und üppiger Vegetation begeistert besonders Kinder. Anmeldung erforderlich. Tel.: <a href="tel:+34985478601">+34 985 478 601</a> / <a href="tel:+34619368169">+34 619 368 169</a>.</p></div></article>
+<article class="tarjeta"><img src="../../img/m/hoces-esva.jpg" alt="Hoces del Esva" width="425" height="282" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Spektakulär · Flexible Länge</span><h3>Wanderung durch die Hoces del Esva</h3><p>Wir lieben diese Route, weil sie so vielseitig ist: Ihr könnt sie als lange Rundwanderung oder kürzer als Hin- und Rückweg gehen. In beiden Fällen geht es durch die gewaltigen Schluchten des Flusses Esva, mit atemberaubenden Ausblicken. Eine unserer liebsten Touren für Tage, an denen man so richtig wandern möchte.</p></div></article>
+<article class="tarjeta"><img src="../../img/cascada-cioyo.jpg" alt="Cascada del Cioyo" width="490" height="260" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Unser Favorit · &lt;2 Std. · Kinderfreundlich</span><h3>Wanderung zum Cioyo-Wasserfall</h3><p>Müssten wir uns für eine einzige Wanderung entscheiden, wäre es wahrscheinlich diese. Ein zauberhafter, ursprünglicher Wald führt euch zu einsamen Wasserfällen, an denen die Zeit stillzustehen scheint. Unter zwei Stunden und mit etwas Vorsicht auch für Kinder geeignet.</p></div></article>
+<article class="tarjeta"><img src="../../img/cabo-busto.jpg" alt="Cabo Busto" width="427" height="283" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Eben und leicht · Traumhafte Ausblicke</span><h3>Küstenweg am Cabo Busto</h3><p>Ein bequemer, ebener Weg entlang der höchsten Steilküste Asturiens. Die Ausblicke sind absolut spektakulär. Perfekt zum Tagesausklang oder für alle, die Landschaft ohne Anstrengung genießen möchten.</p></div></article>
+<article class="tarjeta"><img src="../../img/cascadas-oneta.jpg" alt="Cascadas de Oneta" width="430" height="272" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Villayón · Familienfreundlich</span><h3>Wasserfälle von Oneta</h3><p>Drei Wasserfälle in der Gemeinde Villayón, ideal für einen ruhigen Tag mit der ganzen Familie. Die Natur ringsum ist zu jeder Jahreszeit ein Genuss.</p></div></article>
+<article class="tarjeta"><img src="../../img/lagos-silva.jpg" alt="Lagos de Silva" width="409" height="274" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Unberührte Küste · Küstenweg ab Tapia</span><h3>Die Seen von Silva (Lagos de Silva)</h3><p>Nur wenige Meter von einer unberührten Küste entfernt liegen diese Seen – eigentlich die Überreste einer alten römischen Goldmine, heute ein ökologisch äußerst wertvolles Gebiet. Von Tapia aus erreicht ihr sie zu Fuß über den Küstenweg. In den letzten Jahren hat der Einsatz der Bürgerinitiative ORO NO, die das Gebiet vor neuen Bergbauprojekten schützen will, viel Aufmerksamkeit erregt – es lohnt sich, mehr darüber zu erfahren.</p></div></article>
+<article class="tarjeta"><img src="../../img/estaca-bares.jpg" alt="Estaca de Bares" width="312" height="317" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">Galicien · 1 Std. 30 Min.</span><h3>Estaca de Bares</h3><p>Es lohnt sich, früh aufzustehen und anderthalb Stunden zu fahren, um den nördlichsten Punkt der Iberischen Halbinsel zu erreichen. Die Klippen und die Kraft der Kantabrischen See sind ein unvergessliches Erlebnis. In der Umgebung haben kleine Fischerdörfer wie Puerto de Bares einen ganz besonderen Charme.</p></div></article>
+</section>
+
+<section class="seccion seccion-alt" id="cultura">
+<p class="seccion-num">02</p><h2>Kultur und Geschichte</h2><div class="linea"></div>
+<p class="seccion-intro">Geschichte, Handwerk und Volkstraditionen. Die Kultur dieser Gegend hat viel zu erzählen.</p>
+<article class="tarjeta"><img src="../../img/castro-coana.jpg" alt="Castro de Coaña" width="472" height="235" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">4. Jh. v. Chr. · Führungen im Sommer · 3 €</span><h3>Castro de Coaña</h3><p>Eine der am besten erhaltenen vorrömischen Wallburgen der ganzen Halbinsel. Mit Besucherzentrum und Führungen im Juli und August (3 €, Kinder zahlen die Hälfte) verbindet der Besuch Geschichte und einen Spaziergang an der frischen Luft auf wunderbare Weise. <strong>Mittwochs ist der Eintritt frei.</strong></p></div></article>
+<article class="tarjeta"><img src="../../img/mazo-novo.jpg" alt="Taramundi" width="381" height="255" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">45 km · Schmiedehandwerk</span><h3>Taramundi und Umgebung</h3><p>45 km von Tapia entfernt ist diese Gemeinde weltberühmt für ihre Schmiedetradition – mit Schmieden, die von fast mittelalterlichen Wasserkraftanlagen angetrieben werden. In der Umgebung sind das ethnografische Dorf Os Teixois (<a href="https://osteixois.es/" rel="noopener noreferrer" target="_blank">osteixois.es</a>) und das Mühlenmuseum Mazonovo (<a href="https://www.mazonovo.es" rel="noopener noreferrer" target="_blank">mazonovo.es</a>) ein absolutes Muss.</p></div></article>
+<article class="tarjeta"><img src="../../img/apic-boal.jpg" alt="Boal" width="358" height="239" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><span class="etiqueta">45 Min. · Führung · 2 €</span><h3>Imkereizentrum Boal (Casa de la Apicultura)</h3><p>Mitten in den Bergen, 45 Minuten von Tapia entfernt, bietet dieses besondere Imkereizentrum faszinierende Führungen zur Geschichte und zu den Techniken der Bienenhaltung. Preis: 2 €. <strong>Dienstags freier Eintritt.</strong> Tel.: <a href="tel:+34985620629">+34 985 620 629</a>.</p></div></article>
+<aside class="nota">🎉 <strong>Die „Prao“-Feste:</strong> Im Juli und August feiert praktisch jedes Dorf der Gegend sein Fest, viele davon auf offenen Wiesen (asturisch „prao“), wo man zusammen isst, trinkt und tanzt. Am 8. September findet in Porcía (5 Minuten von Tapia) zum Tag Asturiens eines der größten Feste der Region statt. Den vollständigen Veranstaltungskalender findet ihr unter <a href="https://www.parquehistorico.org" rel="noopener noreferrer" style="color:var(--marron-claro)" target="_blank">parquehistorico.org</a>.</aside>
+</section>
+
+<section class="seccion" id="playas">
+<p class="seccion-num">03</p><h2>Unsere Lieblingsstrände</h2><div class="linea"></div>
+<p class="seccion-intro">Die nächstgelegenen und die, die wir am meisten lieben. Von familienfreundlichen Sandstränden bis zu wilden Kieselbuchten.</p>
+<article class="tarjeta"><img src="../../img/playa-porcia.jpg" alt="Playa de Porcía" width="385" height="245" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><h3>Playa de Porcía</h3><p>Sandstrand nahe Tapia, gut vor dem Nordostwind geschützt. Ideal bei Ebbe (bei Flut verschwindet der Sand). Im Sommer: Kanus, Stand-up-Paddling und eine Abenteuerschule mit Kajaktouren für Familien. <a href="https://oukas.es/" rel="noopener noreferrer" target="_blank">oukas.es</a></p></div></article>
+<article class="tarjeta"><img src="../../img/playa-penarronda.jpg" alt="Playa de Peñarronda" width="406" height="257" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><h3>Playa de Peñarronda</h3><p>Der größte Strand der Gegend. Perfekt für Familien und zum Surfenlernen in der Surfschule HOLA OLA. Große Parkplätze und mehrere Restaurants (wir empfehlen die Bar Lúa). <a href="https://holaola.com/escuela-de-surf/" rel="noopener noreferrer" target="_blank">holaola.com</a></p></div></article>
+<article class="tarjeta"><img src="../../img/playa-tapia.jpg" alt="Playa de Tapia" width="418" height="279" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><h3>Playa de Tapia</h3><p>Ein wunderschöner Strand mitten im Ort. In den letzten Jahren hat er Sand verloren, daher besucht ihr ihn am besten bei Ebbe. Sehr zu empfehlen sind Surfkurse in der Surfschule Picante: <a href="https://picantesurf.com" rel="noopener noreferrer" target="_blank">picantesurf.com</a>. Alle Einrichtungen sowie mehrere Bars und Restaurants in direkter Nähe.</p></div></article>
+<article class="tarjeta"><img src="../../img/playa-frexulfe.jpg" alt="Playa de Frexulfe" width="442" height="280" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><h3>Playa de Frexulfe</h3><p>Einer der schönsten und wildesten Strände der Gegend, mit seinem typischen schwarzen Sand. Es gibt eine Bar mit Restaurant und einen Parkplatz. <strong>Vorsicht vor Strömungen</strong>, wenn ihr baden geht.</p></div></article>
+<article class="tarjeta"><img src="../../img/playa-barayo.jpg" alt="Playa de Barayo" width="422" height="252" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><h3>Playa de Barayo</h3><p>Naturschutzgebiet. Der wildeste Strand, den man sich vorstellen kann – mit Dünen, Salzwiesen und Stille. Keine Einrichtungen, nur reine Natur. FKK erlaubt.</p></div></article>
+<article class="tarjeta"><img src="../../img/playa-pormenande.jpg" alt="Playa de Pormenande" width="421" height="267" loading="lazy" decoding="async"><div class="tarjeta-cuerpo"><h3>Playa de Pormenande</h3><p>In der Nähe von Viavélez ist dieser hübsche Kieselstrand ideal für ein erfrischendes Bad. Kleine Strandbar. Und denkt daran: Es gibt unzählige versteckte Buchten zu entdecken …</p></div></article>
+</section>
+
+<section class="seccion seccion-alt" id="pueblos">
+<p class="seccion-num">04</p><h2>Malerische Orte</h2><div class="linea"></div>
+<p class="seccion-intro">Vom Hafen von Tapia bis zu den Fischerdörfern Galiciens. Jeder Ort mit seinem ganz eigenen Charakter.</p>
+<ul class="pueblos"><li class="pueblo"><img src="../../img/tapia-casariego.jpg" alt="Tapia de Casariego" width="285" height="189" loading="lazy" decoding="async"><span>Tapia de Casariego</span></li><li class="pueblo"><img src="../../img/puerto-vega.jpg" alt="Puerto de Vega" width="287" height="186" loading="lazy" decoding="async"><span>Puerto de Vega</span></li><li class="pueblo"><img src="../../img/castropol.jpg" alt="Castropol" width="285" height="213" loading="lazy" decoding="async"><span>Castropol</span></li><li class="pueblo"><img src="../../img/ribadeo.jpg" alt="Ribadeo" width="285" height="192" loading="lazy" decoding="async"><span>Ribadeo</span></li><li class="pueblo"><img src="../../img/rinlo.jpg" alt="Rinlo" width="285" height="213" loading="lazy" decoding="async"><span>Rinlo</span></li><li class="pueblo"><img src="../../img/luarca.jpg" alt="Luarca" width="285" height="191" loading="lazy" decoding="async"><span>Luarca</span></li><li class="pueblo"><img src="../../img/m/viavelez.jpg" alt="Viavélez" width="900" height="598" loading="lazy" decoding="async"><span>Viavélez</span></li></ul>
+</section>
+
+<section class="seccion" id="comer">
+<p class="seccion-num">05</p><h2>Gut essen</h2><div class="linea"></div>
+<p class="seccion-intro">Unsere persönliche Auswahl – von Leuten, die schon oft dort waren. In der Hochsaison solltet ihr unbedingt vorher reservieren.</p>
+<ul class="restaurantes"><li class="restaurante"><span class="lugar">Castropol</span><h3>Casa Vicente</h3><p>Hervorragende Produkte, vor allem Fisch und Meeresfrüchte. Reservierung unbedingt nötig.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>El Pilón</h3><p>Hervorragende regionale Produkte: Fleisch, Fisch und Meeresfrüchte. Reservierung empfohlen.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>Nordestada</h3><p>Kleine, aber großartige Speisekarte. Reservierung empfohlen.</p></li><li class="restaurante"><span class="lugar">Tox-Navia</span><h3>Regueiro</h3><p>Michelin-Stern, Degustationsmenü. Fusionsküche aus Asien und Amerika. Reservierung unbedingt nötig.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>La Marina</h3><p>Traditionelle asturische Küche. Regionale Produkte: Fleisch, Fisch und Meeresfrüchte. Reservierung empfohlen.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>El Mesón del Puerto</h3><p>Traditionelle asturische Küche. Reservierung empfohlen.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>Kraken</h3><p>Burger von hoher Qualität. Tolle Auswahl an Craft-Bieren.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>A Menos Cuarto</h3><p>Ungezwungene, gute Küche zu fairen Preisen.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>La Terraza</h3><p>Traditionelle asturische Küche. Regionale Produkte: Fleisch, Fisch und Meeresfrüchte. Reservierung empfohlen.</p></li><li class="restaurante"><span class="lugar">Tapia</span><h3>El Bote</h3><p>Eine hervorragende Wahl für Fleisch, Fisch und Meeresfrüchte. Reservierung empfohlen.</p></li></ul>
+<h3 class="subtitulo-seccion">Besondere Empfehlungen</h3><div class="linea"></div>
+<ul class="recomendaciones"><li>Wenn ihr <strong>Rinlo</strong> besucht (gleich bei der Playa de las Catedrales): Die Restaurants dort sind berühmt für ihren Reis mit Hummer. <em>Reserviert rechtzeitig.</em></li><li>In <strong>Ribadeo</strong>: Casa Villaronta und El Taller sind berühmt für den besten Pulpo a la gallega (Oktopus nach galicischer Art) ganz Galiciens. Unglaublich lecker. <em>Reservierung empfohlen.</em></li><li>In <strong>Taramundi</strong>: Los Arándanos ist fast schon Pflicht. Und in Vegado, an der Straße nach Taramundi, findet ihr die Bäckerei Panadería Reguera mit köstlichen Empanadas.</li><li>Nach der Wanderung durch die Hoces del Esva: <strong>Casa Obispo in Paredes</strong> mit authentischer asturischer Küche von hoher Qualität zu sehr guten Preisen.</li></ul>
+</section>
+
+<section class="seccion seccion-alt" id="planes">
+<p class="seccion-num">06</p><h2>Tagesausflüge</h2><div class="linea"></div>
+<p class="seccion-intro">Denn die schönsten Tage verbinden Natur, Kultur und gutes Essen. Hier sind unsere liebsten Tagesausflüge.</p>
+<article class="plan"><h3>Ein Tag am Castro de Coaña</h3><p>Fahrt nach dem Besuch des Castro weiter zum Fischerhafen <strong>Puerto de Vega</strong>, einem der malerischsten Asturiens – perfekt zum Fischessen im Restaurante La Marina oder in der Casa Consuelo (im Dorf Otur). Ganz in der Nähe liegen die wilde, wunderschöne Playa de Frejulfe und die Playa de Barayo, ein Naturschutzgebiet.</p></article>
+<article class="plan"><h3>Ein Tag in Taramundi</h3><p>Museen, Schmieden und unglaubliche Wälder. Verpasst nicht das Dorf <strong>Os Teixois</strong>. Ein Essen im Los Arándanos ist fast schon Pflicht. Und wenn der Himmel klar ist, haltet auf dem Rückweg am Hafen von Tapia und schaut euch den Sonnenuntergang an: Es gibt kaum etwas Schöneres.</p></article>
+<article class="plan"><h3>Ein Tag an der Playa de las Catedrales</h3><p>Verbindet den Besuch der Catedrales mit einem Mittagessen im hübschen Dorf <strong>Rinlo</strong> (der Reis mit Hummer ist berühmt – reserviert vorher). Danach geht es in Ribadeo zu <strong>Casa Villaronta und El Taller</strong>, die den berühmtesten Pulpo a la gallega Galiciens servieren.</p></article>
+<article class="plan"><h3>Ein Tag in den Hoces del Esva</h3><p>Früh aufstehen: Bis zum Startpunkt der Wanderung sind es 50 Minuten mit dem Auto. Danach stärkt euch die <strong>Casa Obispo in Paredes</strong> mit authentischer asturischer Küche von hoher Qualität. Auf dem Rückweg lohnt sich der Küstenweg am <strong>Cabo Busto</strong> – ein krönender Abschluss mit spektakulären Ausblicken.</p></article>
+<aside class="nota">💚 <strong>Ein letzter Tipp:</strong> Das Wetter kann sich hier innerhalb weniger Stunden ändern. Habt am besten immer einen Plan B in der Tasche und lasst euch treiben: Manchmal sind gerade die grauen Tage die magischsten.</aside>
+</section>
+</main>
+
+<footer class="pie">
+  <p>Fragen während eures Aufenthalts? Wir sind gerne für euch da.</p>
+  <div class="contacto"><img src="../../img/contacto-email.png" alt="Kontakt-E-Mail" width="267" height="26"><img src="../../img/contacto-telefono.png" alt="Kontakttelefon" width="161" height="26"></div>
+  <div class="pie-enlaces">
+    <nav class="idiomas" aria-label="Sprache"><a href="../es/" lang="es">ES</a><a href="../en/" lang="en">EN</a><a href="./" lang="de" aria-current="page">DE</a></nav>
+    <a class="pie-escritorio" href="../../de/">Desktop-Version</a>
+  </div>
+</footer>
+
+<a class="arriba" href="#inicio" aria-label="Nach oben"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+
+<script>
+(function () {
+  var lista = document.querySelector('.chips ul');
+  var enlaces = {};
+  document.querySelectorAll('.chips a').forEach(function (a) {
+    enlaces[a.getAttribute('href').slice(1)] = a;
+  });
+  var arriba = document.querySelector('.arriba');
+  if (!('IntersectionObserver' in window)) { arriba.classList.add('visible'); return; }
+
+  function activar(id) {
+    var a = enlaces[id];
+    if (!a || a.classList.contains('activo')) return;
+    Object.keys(enlaces).forEach(function (k) { enlaces[k].classList.remove('activo'); });
+    a.classList.add('activo');
+    var destino = a.offsetLeft - (lista.clientWidth - a.offsetWidth) / 2;
+    lista.scrollTo({ left: Math.max(0, destino), behavior: 'smooth' });
+  }
+
+  var secciones = new IntersectionObserver(function (entradas) {
+    entradas.forEach(function (e) { if (e.isIntersecting) activar(e.target.id); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('.seccion').forEach(function (s) { secciones.observe(s); });
+
+  new IntersectionObserver(function (entradas) {
+    arriba.classList.toggle('visible', !entradas[0].isIntersecting);
+  }).observe(document.querySelector('.portada'));
+})();
+
+</script>
+</body>
+</html>
