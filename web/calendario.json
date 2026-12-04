@@ -1,0 +1,11 @@
+{
+  "comprobado": null,
+  "conectado": {
+    "figo1": false,
+    "figo2": false
+  },
+  "ocupado": {
+    "figo1": [],
+    "figo2": []
+  }
+}

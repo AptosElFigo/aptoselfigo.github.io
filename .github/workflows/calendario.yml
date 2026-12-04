@@ -1,0 +1,41 @@
+name: Calendario de disponibilidad
+
+# Descarga cada 3 horas los calendarios de Airbnb y Booking (secretos ICAL_FIGO1 e
+# ICAL_FIGO2) y guarda las noches ocupadas en web/calendario.json.
+# También se puede lanzar a mano desde la pestaña Actions › «Run workflow».
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calendario
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Leer calendarios
+        run: python3 .github/scripts/calendario.py
+        env:
+          ICAL_FIGO1: ${{ secrets.ICAL_FIGO1 }}
+          ICAL_FIGO2: ${{ secrets.ICAL_FIGO2 }}
+
+      - name: Guardar cambios
+        if: always()
+        run: |
+          if git diff --quiet -- web/calendario.json; then
+            echo "Sin cambios en el calendario"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/calendario.json
+          git commit -m "Actualiza el calendario de disponibilidad"
+          git push
