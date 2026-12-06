@@ -1,7 +1,10 @@
 name: Calendario de disponibilidad
 
-# Descarga cada 3 horas los calendarios de Airbnb y Booking (secretos ICAL_FIGO1 e
-# ICAL_FIGO2) y guarda las noches ocupadas en web/calendario.json.
+# Cada 3 horas:
+#  1) descarga los calendarios de Airbnb (secretos ICAL_FIGO1 e ICAL_FIGO2) y guarda
+#     las noches ocupadas en web/calendario.json;
+#  2) lee la hoja de precios publicada en Google (secreto PRECIOS_HOJA) y la guarda
+#     en web/precios.json.
 # También se puede lanzar a mano desde la pestaña Actions › «Run workflow».
 on:
   schedule:
@@ -21,21 +24,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Leer calendarios
         run: python3 .github/scripts/calendario.py
         env:
           ICAL_FIGO1: ${{ secrets.ICAL_FIGO1 }}
           ICAL_FIGO2: ${{ secrets.ICAL_FIGO2 }}
 
+      - name: Leer la hoja de precios
+        if: always()
+        run: |
+          python3 -m pip install --quiet openpyxl
+          python3 .github/scripts/precios.py
+        env:
+          PRECIOS_HOJA: ${{ secrets.PRECIOS_HOJA }}
+
       - name: Guardar cambios
         if: always()
         run: |
-          if git diff --quiet -- web/calendario.json; then
-            echo "Sin cambios en el calendario"
+          if git diff --quiet -- web/calendario.json web/precios.json; then
+            echo "Sin cambios en el calendario ni en los precios"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add web/calendario.json
-          git commit -m "Actualiza el calendario de disponibilidad"
+          git add web/calendario.json web/precios.json
+          git commit -m "Actualiza el calendario y los precios"
           git push

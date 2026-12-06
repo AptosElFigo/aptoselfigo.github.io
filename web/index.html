@@ -6,77 +6,85 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Apartamentos El Figo · Tapia de Casariego</title>
 <meta name="description" content="Dos apartamentos a un paso de la playa de Tapia de Casariego (Asturias), con garaje y capacidad para cuatro personas.">
+<link rel="icon" href="img/logo/ojo.svg" type="image/svg+xml">
+<link rel="icon" href="img/logo/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+<meta name="theme-color" content="#3ED6CA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 /* Apartamentos El Figo · web (versión de prueba)
-   Estilo de la guía de actividades: verde, arena y marrón; Playfair Display en cursiva + Lato. */
-:root{--verde:#2a6b5e;--verde-osc:#1d4c43;--arena:#f5f0e8;--crema:#faf7f2;--marron:#6b4c3b;--marron-cl:#c8a98a;--texto:#3a3028;--suave:#6b5d52;--linea:#eadfce}
+   Colores del logotipo: turquesa #3ED6CA y gris oscuro #262C2C, con arena de fondo.
+   Sobre turquesa el texto va siempre en oscuro (el blanco no se lee). Playfair Display en cursiva + Lato. */
+:root{--tur:#3ED6CA;--tur-cl:#d3f3ef;--tur-osc:#0B5F5A;--osc:#262C2C;--arena:#f5f0e8;--crema:#faf7f2;--texto:#2b3232;--suave:#4F5A59;--linea:#e6e0d6}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--crema);color:var(--texto);font:16px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
 img{max-width:100%}
-a{color:var(--verde)}a:hover{color:var(--verde-osc)}
+a{color:var(--tur-osc)}a:hover{color:var(--osc)}
 h1,h2,h3{text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto;padding-inline:max(4vw,16px)}
 .serif{font-family:'Playfair Display',Georgia,serif}
-.titulo{margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(32px,3.6vw,44px);line-height:1.1;color:var(--verde)}
-.raya{width:50px;height:3px;background:var(--marron-cl);margin:18px 0 20px}
+.titulo{margin:0;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(32px,3.6vw,44px);line-height:1.1;color:var(--osc)}
+.raya{width:50px;height:3px;background:var(--tur);margin:18px 0 20px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:4px;font:700 15px Lato,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
-.btn-verde{background:var(--verde);color:#fff}.btn-verde:hover{color:#fff}
-:focus-visible{outline:3px solid var(--marron-cl);outline-offset:2px}
+.btn-osc{background:var(--osc);color:#fff}.btn-osc:hover{color:#fff;background:#3b4545;filter:none}
+:focus-visible{outline:3px solid var(--tur-osc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<div style="background:#2b2520;color:#f5f0e8;font-size:13px;text-align:center;padding:6px 16px">Versión de prueba · aún no es la web definitiva</div>
+<div style="background:var(--osc);color:#fff;font-size:13px;text-align:center;padding:6px 16px">Versión de prueba · aún no es la web definitiva</div>
 
 <!-- CABECERA -->
 <style>
 .cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:14px}
-.logo{text-decoration:none;border:2px solid var(--verde);padding:6px 14px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
-.logo b{font-size:20px;letter-spacing:5px;color:var(--verde)}
-.logo span{font-size:10px;letter-spacing:2.5px;color:var(--suave)}
+.logo{text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.logo .ojo{width:48px;height:48px;flex:none}
+.logo .marca{display:block;height:25px;width:auto}
+.logo small{display:block;margin-top:6px;font-size:10.5px;letter-spacing:2.6px;line-height:1;color:var(--suave)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-size:15px}
-.nav a:not(.btn){color:var(--texto);text-decoration:none;padding:10px 2px}.nav a:not(.btn):hover{color:var(--verde)}
+.nav a:not(.btn){color:var(--texto);text-decoration:none;padding:10px 2px}.nav a:not(.btn):hover{color:var(--tur-osc)}
 </style>
 <header style="border-bottom:1px solid var(--linea)">
 <div class="wrap cab">
-<a class="logo" href="#inicio" aria-label="Apartamentos El Figo, inicio"><b>EL FIGO</b><span>APARTAMENTOS · TAPIA</span></a>
+<a class="logo" href="#inicio" aria-label="Apartamentos El Figo, inicio"><img class="ojo" src="img/logo/ojo.svg" alt="" width="48" height="48"><span><img class="marca" src="img/logo/el-figo.svg" alt="" width="113" height="25"><small>APARTAMENTOS · TAPIA</small></span></a>
 <nav class="nav" aria-label="Secciones">
 <a href="#apartamentos">Apartamentos</a>
 <a href="#opiniones">Opiniones</a>
 <a href="#entorno">Tapia y alrededores</a>
-<a href="#disponibilidad" class="btn btn-verde" style="min-height:44px;padding:0 18px">Ver disponibilidad</a>
+<a href="#disponibilidad" class="btn btn-osc" style="min-height:44px;padding:0 18px">Ver disponibilidad</a>
 </nav>
 </div>
 </header>
 
 <!-- PORTADA -->
 <style>
-.hero{background:var(--verde);color:#fff}
+.hero{background:var(--tur);color:var(--osc)}
+.hero .logo-g{display:block;width:clamp(150px,14vw,190px);height:auto;margin:0 0 24px}
 .hero .wrap{padding-block:clamp(40px,6vw,88px) clamp(64px,7vw,104px);display:flex;flex-wrap:wrap;align-items:center;gap:56px}
 .hero h1{margin:0 0 22px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(38px,4.6vw,58px);line-height:1.08}
 .hero-fotos{flex:1 1 440px;min-width:0;position:relative;padding-bottom:40px}
 .hero-fotos .g{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .hero-fotos .p{position:absolute;left:-12px;bottom:0;width:38%;height:auto;aspect-ratio:3/4;object-fit:cover;border:6px solid var(--crema);border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 @media (max-width:640px){.hero-fotos .p{left:0}}
-.notas{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid rgba(255,255,255,.25);font-size:15px;color:rgba(255,255,255,.88)}
-.notas strong{font-size:22px;color:#fff}
+.notas{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid rgba(38,44,44,.3);font-size:15px}
+.notas strong{font-size:22px}
 </style>
 <section id="inicio" class="hero">
 <div class="wrap">
 <div style="flex:1 1 420px;min-width:0">
-<p style="margin:0 0 18px;font-size:15px;color:rgba(255,255,255,.82)">Tapia de Casariego · Asturias</p>
+<img class="logo-g" src="img/logo/logo.svg" alt="El Figo · Apartamentos turísticos" width="220" height="165">
+<p style="margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:.5px">Tapia de Casariego · Asturias</p>
 <h1>Dos apartamentos a un paso de la playa de Tapia</h1>
-<p style="margin:0 0 32px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.9);max-width:34em">En pleno centro del pueblo y en una calle tranquila, a 300 metros de la playa y con garaje en el propio edificio. Cada apartamento tiene tres dormitorios y capacidad para cuatro personas.</p>
+<p style="margin:0 0 32px;font-size:18px;line-height:1.65;max-width:34em">En pleno centro del pueblo y en una calle tranquila, a 300 metros de la playa y con garaje en el propio edificio. Cada apartamento tiene tres dormitorios y capacidad para cuatro personas.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px">
-<a href="#disponibilidad" class="btn" style="background:var(--arena);color:#24443d">Ver disponibilidad</a>
-<a href="https://wa.me/34616146753?text=Hola%2C%20quer%C3%ADa%20consultar%20disponibilidad%20en%20Apartamentos%20El%20Figo." target="_blank" rel="noopener" class="btn" style="border:1.5px solid rgba(255,255,255,.75);color:#fff">
+<a href="#disponibilidad" class="btn btn-osc">Ver precios y disponibilidad</a>
+<a href="https://wa.me/34616146753?text=Hola%2C%20quer%C3%ADa%20consultar%20disponibilidad%20en%20Apartamentos%20El%20Figo." target="_blank" rel="noopener" class="btn" style="border:1.5px solid var(--osc);color:var(--osc)">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp 616 146 753</a>
 </div>
 <div class="notas"><span><strong>9,6</strong> y <strong>9,4</strong> en Booking.com</span><span><strong>5,0</strong> en Airbnb</span></div>
@@ -84,7 +92,7 @@ h1,h2,h3{text-wrap:balance}
 <div class="hero-fotos">
 <img class="g" src="img/f2-vistas.jpg" alt="Vista del mar sobre los tejados de Tapia desde la terraza de El Figo 2" width="811" height="607">
 <img class="p" src="img/f1-salon.jpg" alt="Salón comedor de El Figo 1 con suelo de madera" width="589" height="785">
-<p style="position:absolute;right:0;bottom:4px;margin:0;font-size:13px;color:rgba(255,255,255,.82);font-style:italic">Vistas desde la terraza de El Figo 2</p>
+<p style="position:absolute;right:0;bottom:4px;margin:0;font-size:13px;font-style:italic">Vistas desde la terraza de El Figo 2</p>
 </div>
 </div>
 </section>
@@ -93,8 +101,8 @@ h1,h2,h3{text-wrap:balance}
 <style>
 .fuertes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;padding-block:48px}
 .fuerte{display:flex;gap:16px;align-items:flex-start}
-.fuerte i{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--verde)}
-.fuerte h3{margin:0 0 4px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:21px;color:var(--marron)}
+.fuerte i{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--tur-osc)}
+.fuerte h3{margin:0 0 4px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:21px;color:var(--tur-osc)}
 .fuerte p{margin:0;color:var(--suave)}
 </style>
 <section style="background:var(--arena)">
@@ -127,7 +135,7 @@ h1,h2,h3{text-wrap:balance}
 .mos .big{grid-column:span 2;grid-row:span 2}
 .ficha{flex:1 1 340px;min-width:0}
 .ficha h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:34px}
-.ficha .sub{margin:2px 0 20px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:20px;color:var(--marron)}
+.ficha .sub{margin:2px 0 20px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:20px;color:var(--tur-osc)}
 .datos{list-style:none;margin:0 0 22px;padding:14px 0;border-block:1px solid var(--linea);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;font-size:15px}
 .datos li{display:flex;gap:10px;align-items:center}
 .ficha .lbl{margin:0 0 6px;font-weight:700;font-size:15px}
@@ -154,17 +162,17 @@ h1,h2,h3{text-wrap:balance}
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h3>El Figo 1</h3><span class="nota">Booking <strong>9,4</strong> · Airbnb <strong>5,0</strong></span></div>
 <p class="sub">Luminoso, con suelos de madera y balcón</p>
 <ul class="datos">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg>Hasta 4 personas</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg>3 dormitorios</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>1 baño con ducha</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg>Garaje incluido</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg>Hasta 4 personas</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg>3 dormitorios</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>1 baño con ducha</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg>Garaje incluido</li>
 </ul>
 <p class="lbl">Camas</p>
 <p class="txt">Cama de 150 en el dormitorio principal · dos camas de 90 · litera de 90 sobre cama de 135.</p>
 <p class="lbl">Equipamiento</p>
 <p class="txt" style="margin-bottom:24px">Cocina con horno, vitrocerámica, microondas y cafetera · lavadora · wifi de 244 Mbps · smart TV · zona de trabajo · secador de pelo · balcón a la calle.</p>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-<a href="#disponibilidad" data-ver="figo1" class="btn btn-verde">Ver disponibilidad de El Figo 1</a>
+<a href="#disponibilidad" data-ver="figo1" class="btn btn-osc">Ver disponibilidad de El Figo 1</a>
 <span style="font-size:13px;color:var(--suave)">Registro VUT.7598.AS</span>
 </div>
 </div>
@@ -175,17 +183,17 @@ h1,h2,h3{text-wrap:balance}
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h3>El Figo 2</h3><span class="nota">Booking <strong>9,6</strong> · Airbnb <strong>5,0</strong></span></div>
 <p class="sub">Con terraza y vistas al mar</p>
 <ul class="datos">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg>Hasta 4 personas</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg>3 dormitorios</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>1 baño con ducha</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a6b5e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg>Garaje incluido</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg>Hasta 4 personas</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg>3 dormitorios</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>1 baño con ducha</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg>Garaje incluido</li>
 </ul>
 <p class="lbl">Camas</p>
 <p class="txt">Cama de 150 en el dormitorio principal · dos camas de 90 · litera de 90 sobre cama de 135.</p>
 <p class="lbl">Equipamiento</p>
 <p class="txt" style="margin-bottom:24px">Terraza amueblada con sombrilla y vistas al mar · cocina con horno, lavavajillas, microondas, cafetera y tostadora · lavadora · wifi de 249 Mbps · TV · ropa de cama y toallas.</p>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-<a href="#disponibilidad" data-ver="figo2" class="btn btn-verde">Ver disponibilidad de El Figo 2</a>
+<a href="#disponibilidad" data-ver="figo2" class="btn btn-osc">Ver disponibilidad de El Figo 2</a>
 <span style="font-size:13px;color:var(--suave)">Registro VUT.7597.AS</span>
 </div>
 </div>
@@ -204,7 +212,7 @@ h1,h2,h3{text-wrap:balance}
 <!-- BUENO SABER -->
 <section style="background:var(--arena)">
 <div class="wrap" style="padding-block:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 32px;font-size:15px">
-<strong class="serif" style="font-style:italic;font-size:20px;color:var(--marron)">Bueno saber</strong>
+<strong class="serif" style="font-style:italic;font-size:20px;color:var(--tur-osc)">Bueno saber</strong>
 <span>No se fuma dentro</span><span>Sin fiestas ni eventos</span><span>Silencio de 23:00 a 9:00</span><span>Sin cuna ni cama supletoria</span><span>¿Vienes con mascota? Pregúntanos</span>
 </div>
 </section>
@@ -244,7 +252,7 @@ h1,h2,h3{text-wrap:balance}
 .lugar div{overflow:hidden}
 .lugar img{width:100%;height:140px;object-fit:cover;display:block;transition:transform .5s}
 .lugar:hover img{transform:scale(1.04)}
-.lugar h3{margin:12px 16px 2px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;color:var(--marron)}
+.lugar h3{margin:12px 16px 2px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;color:var(--tur-osc)}
 .lugar p{margin:0 16px 16px;font-size:14px;color:var(--suave)}
 .dist{margin:0 0 24px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
 .dist dt{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.1;white-space:nowrap}
@@ -282,30 +290,36 @@ h1,h2,h3{text-wrap:balance}
 <style>
 .tabs{display:inline-flex;background:#fff;border:1px solid var(--linea);border-radius:6px;padding:4px;gap:4px;flex-wrap:wrap}
 .tab{min-height:44px;padding:0 20px;border:0;border-radius:4px;background:transparent;font:700 15px Lato,sans-serif;color:var(--texto);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--verde);color:#fff}
+.tab[aria-selected="true"]{background:var(--osc);color:#fff}
 .cal-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
 .flecha{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:#fff;color:var(--texto);cursor:pointer;font-size:20px;line-height:1}
 .flecha:disabled{opacity:.35;cursor:default}
 .meses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.mes h3{margin:0 0 10px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--marron);text-transform:capitalize}
+.mes h3{margin:0 0 10px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:20px;color:var(--tur-osc);text-transform:capitalize}
 .dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .dow{font-size:12px;font-weight:700;color:var(--suave);text-align:center;padding-bottom:4px}
-.dia{min-height:44px;border:0;border-radius:4px;background:#fff;font:400 16px Lato,sans-serif;color:var(--texto);cursor:pointer;padding:0}
-.dia:hover{box-shadow:inset 0 0 0 2px var(--verde)}
-.dia.ocu{background:#e3d9cb;color:#5f5348;text-decoration:line-through}
-.dia.pas{background:transparent;color:#a89c90;cursor:default;box-shadow:none}
-.dia.sel{background:var(--verde);color:#fff;text-decoration:none}
-.dia.ent{background:#cfe3dd}
+.dia{min-height:54px;border:0;border-radius:4px;background:#fff;font:400 16px Lato,sans-serif;color:var(--texto);cursor:pointer;padding:2px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.05}
+.dia small{font-size:11px;font-weight:400;color:var(--suave);white-space:nowrap}
+.dia.sel small{color:var(--osc);font-weight:700}
+.dia:hover{box-shadow:inset 0 0 0 2px var(--tur-osc)}
+.dia.ocu{background:#e6e9e8;color:#5A6463;text-decoration:line-through}
+.dia.pas{background:transparent;color:#a3acab;cursor:default;box-shadow:none}
+.dia.sel{background:var(--tur);color:var(--osc);font-weight:700;text-decoration:none}
+.dia.ent{background:var(--tur-cl)}
 .leyenda{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--suave);margin-top:16px}
 .leyenda i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px}
-@media (max-width:640px){.meses{grid-template-columns:minmax(0,1fr)}}
+.cal-pie{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;background:#fff;border:1px solid var(--linea);border-radius:6px}
+#cal-precio{margin:8px 0 0;font-size:15px;color:var(--suave)}
+#cal-precio strong{font-size:24px;color:var(--osc);font-family:'Playfair Display',Georgia,serif;font-weight:600}
+.cal-nota{margin:14px 0 0;font-size:14px;color:var(--suave);max-width:62em}
+@media (max-width:640px){.meses{grid-template-columns:minmax(0,1fr)}.dia small{font-size:10.5px}}
 </style>
 <section id="disponibilidad" class="wrap" style="padding-block:clamp(56px,7vw,96px)">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px">
 <div style="min-width:0">
-<h2 class="titulo">Disponibilidad</h2>
+<h2 class="titulo">Disponibilidad y precios</h2>
 <div class="raya"></div>
-<p style="margin:0;font-size:17px;color:var(--suave);max-width:36em">Pulsa el día de llegada y después el de salida: las fechas pasan a tu consulta.</p>
+<p style="margin:0;font-size:17px;color:var(--suave);max-width:36em">Pulsa el día de llegada y después el de salida: verás el precio total y las fechas pasarán a tu consulta.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Apartamento">
 <button class="tab" role="tab" id="tab-figo1" aria-selected="true" data-k="figo1">El Figo 1</button>
@@ -318,33 +332,38 @@ h1,h2,h3{text-wrap:balance}
 <button class="flecha" id="cal-next" aria-label="Meses siguientes">›</button>
 </div>
 <div class="meses" id="cal-meses" role="tabpanel" aria-labelledby="tab-figo1"></div>
-<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i>Libre</span><span><i style="background:#e3d9cb"></i>Ocupado</span><span><i style="background:var(--verde)"></i>Tus fechas</span></div>
-<div style="margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i>Libre</span><span><i style="background:#e6e9e8"></i>Ocupado</span><span><i style="background:var(--tur)"></i>Tus fechas</span></div>
+<div class="cal-pie">
+<div style="min-width:0">
 <p id="cal-sel" style="margin:0;font-weight:700">Elige el día de llegada.</p>
-<a href="#contacto" id="cal-ir" class="btn btn-verde" hidden>Consultar estas fechas</a>
+<p id="cal-precio" hidden></p>
 </div>
+<a href="#contacto" id="cal-ir" class="btn btn-osc" hidden>Consultar estas fechas</a>
+</div>
+<p id="cal-nota" class="cal-nota" hidden>Precio por noche reservando directamente con nosotros: ya lleva descontada la comisión que cobran las plataformas. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
 </section>
 
 <!-- CONTACTO -->
 <style>
-.contacto{background:var(--verde);color:#fff}
+.contacto{background:var(--tur);color:var(--osc)}
 .form{flex:1.3 1 440px;min-width:0;background:var(--crema);color:var(--texto);border-radius:6px;padding:clamp(22px,3vw,36px);box-shadow:0 18px 50px rgba(0,0,0,.2);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fld{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700}
-.fld input,.fld select,.fld textarea{font:400 16px Lato,sans-serif;padding:10px 12px;border:1px solid #9c8b7a;border-radius:4px;background:#fff;color:var(--texto);min-height:46px;width:100%}
+.fld input,.fld select,.fld textarea{font:400 16px Lato,sans-serif;padding:10px 12px;border:1px solid #7d8988;border-radius:4px;background:#fff;color:var(--texto);min-height:46px;width:100%}
 .full{grid-column:1/-1}
 .cinfo{display:flex;gap:14px;align-items:flex-start}
 .cinfo svg{flex:none;margin-top:2px}
-.cinfo small{display:block;color:rgba(255,255,255,.78);font-size:14px}
+.cinfo small{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.contacto a:not(.btn){color:var(--osc)}
 </style>
 <section id="contacto" class="contacto">
 <div class="wrap" style="padding-block:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
 <div style="flex:1 1 320px;min-width:0">
-<h2 class="titulo" style="color:#fff">Consulta fechas y precio</h2>
+<h2 class="titulo">Consulta fechas y precio</h2>
 <div class="raya"></div>
-<p style="margin:0 0 32px;font-size:18px;color:rgba(255,255,255,.9)">Escríbenos con tus fechas y te respondemos con la disponibilidad y el precio final. Trato directo con nosotros, sin intermediarios.</p>
+<p style="margin:0 0 32px;font-size:18px">Escríbenos con tus fechas y te respondemos con la disponibilidad y el precio final. Trato directo con nosotros, sin intermediarios.</p>
 <div style="display:flex;flex-direction:column;gap:18px">
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><small>Teléfono y WhatsApp</small><a href="tel:+34616146753" style="color:#fff;white-space:nowrap">+34 616 146 753</a><br><a href="tel:+34699475220" style="color:#fff;white-space:nowrap">+34 699 475 220</a></div></div>
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>Correo</small><a href="mailto:apartamentoselfigo@gmail.com" style="color:#fff;overflow-wrap:anywhere">apartamentoselfigo@gmail.com</a></div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><small>Teléfono y WhatsApp</small><a href="tel:+34616146753" style="white-space:nowrap">+34 616 146 753</a><br><a href="tel:+34699475220" style="white-space:nowrap">+34 699 475 220</a></div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>Correo</small><a href="mailto:apartamentoselfigo@gmail.com" style="overflow-wrap:anywhere">apartamentoselfigo@gmail.com</a></div></div>
 <div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><div><small>Dirección</small>Calle Amor de Dios 9<br>33740 Tapia de Casariego, Asturias</div></div>
 </div>
 </div>
@@ -361,16 +380,16 @@ h1,h2,h3{text-wrap:balance}
 <label class="fld">Adultos<input type="number" id="f-ad" min="1" max="8" value="2" inputmode="numeric"></label>
 <label class="fld">Niños<input type="number" id="f-ni" min="0" max="6" value="0" inputmode="numeric"></label>
 <label class="fld full">Tu nombre<input type="text" id="f-nom" autocomplete="given-name"></label>
-<label class="full" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer"><input type="checkbox" id="f-masc" style="width:22px;height:22px;accent-color:#2a6b5e;margin:0">Viajo con mascota</label>
+<label class="full" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer"><input type="checkbox" id="f-masc" style="width:22px;height:22px;accent-color:#0B5F5A;margin:0">Viajo con mascota</label>
 <label class="fld full">Algo más que debamos saber (opcional)<textarea id="f-msg" rows="3" style="resize:vertical"></textarea></label>
 <p id="aviso" class="full" role="status" hidden style="margin:0;padding:10px 14px;background:#fbeee0;border-left:3px solid #b5651d;border-radius:0 4px 4px 0;font-size:14px;color:#5a3a1a"></p>
 <div class="full">
 <div style="font-size:13px;font-weight:700;color:var(--suave);margin-bottom:6px">Tu mensaje</div>
-<p id="preview" style="margin:0;padding:14px 16px;background:#fff;border:1px dashed #c8b8a6;border-radius:4px;font-size:15px;line-height:1.55;white-space:pre-line">Hola. Me gustaría consultar disponibilidad y precio en Apartamentos El Figo, para 2 adultos.</p>
+<p id="preview" style="margin:0;padding:14px 16px;background:#fff;border:1px dashed #9aa4a3;border-radius:4px;font-size:15px;line-height:1.55;white-space:pre-line">Hola. Me gustaría consultar disponibilidad y precio en Apartamentos El Figo, para 2 adultos.</p>
 </div>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:12px">
-<a id="wa" href="https://wa.me/34616146753" target="_blank" rel="noopener" class="btn btn-verde" style="flex:1 1 200px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Enviar por WhatsApp</a>
-<a id="mail" href="mailto:apartamentoselfigo@gmail.com" class="btn" style="flex:1 1 200px;border:1.5px solid var(--verde);color:var(--verde)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Enviar por correo</a>
+<a id="wa" href="https://wa.me/34616146753" target="_blank" rel="noopener" class="btn btn-osc" style="flex:1 1 200px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Enviar por WhatsApp</a>
+<a id="mail" href="mailto:apartamentoselfigo@gmail.com" class="btn" style="flex:1 1 200px;border:1.5px solid var(--osc);color:var(--osc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Enviar por correo</a>
 </div>
 <p class="full" style="margin:0;font-size:13px;color:var(--suave)">Los botones abren WhatsApp o tu correo con el mensaje ya escrito. Esta web no guarda tus datos.</p>
 </form>
@@ -378,10 +397,10 @@ h1,h2,h3{text-wrap:balance}
 </section>
 
 <!-- PIE -->
-<footer style="background:#2b2520;color:rgba(255,255,255,.78);font-size:14px">
+<footer style="background:var(--osc);color:rgba(255,255,255,.8);font-size:14px">
 <div class="wrap" style="padding-block:48px 36px;display:flex;flex-wrap:wrap;gap:32px 56px;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:14px">
-<span style="border:2px solid rgba(255,255,255,.5);padding:6px 14px;display:inline-flex;flex-direction:column;align-items:center;align-self:flex-start;line-height:1.15"><b style="font-size:18px;letter-spacing:5px;color:#fff">EL FIGO</b><span style="font-size:10px;letter-spacing:2.5px">APARTAMENTOS · TAPIA</span></span>
+<img src="img/logo/logo-blanco.svg" alt="El Figo · Apartamentos turísticos" width="160" height="120" style="align-self:flex-start">
 <span>Calle Amor de Dios 9 · 33740 Tapia de Casariego, Asturias</span>
 </div>
 <div style="flex:1 1 380px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:8px;font-size:13px">
@@ -406,6 +425,47 @@ h1,h2,h3{text-wrap:balance}
   const esFecha = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
   const ahora = new Date();
   const HOY = iso(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
+  const eur = (x) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' }).format(Math.round(x)) + ' €';
+
+  /* ---------- Precios (web/precios.json, generado desde la hoja de precios) ---------- */
+  let P = null;
+  function tramo(d) {
+    if (!P) return null;
+    for (const t of P.tramos) if (t.desde <= d && d <= t.hasta) return t;
+    return null;
+  }
+  const precioNoche = (k, d) => { const t = tramo(d); return t ? t[k] * (1 - P.descuento_directo / 100) : null; };
+  // Cada noche, a su precio y con el descuento por duración de SU temporada (según las noches totales).
+  // La estancia mínima es la más exigente de los tramos que toca.
+  function estancia(k, a, b) {
+    const n = noches(a, b);
+    let base = 0, minimo = 1, sinPrecio = false, conDto = false, guarda = 0;
+    for (let d = a; d < b && guarda++ < 400; d = masDias(d, 1)) {
+      const t = tramo(d);
+      if (!t) { sinPrecio = true; continue; }
+      if (t.minimo > minimo) minimo = t.minimo;
+      let pct = 0;
+      for (const r of t.dto || []) if (n >= r[0] && r[1] > pct) pct = r[1];
+      if (pct > 0) conDto = true;
+      base += t[k] * (1 - pct / 100);
+    }
+    base += (P && P.limpieza && P.limpieza[k]) || 0;
+    const directo = P ? base * (1 - P.descuento_directo / 100) : base;
+    return { n, minimo, sinPrecio, conDto, plataforma: base, directo };
+  }
+  function precioConsulta(apto, a, b, n) {
+    if (!P || !a || !b || n <= 0) return null;
+    const ks = apto === 'El Figo 1' ? ['figo1'] : apto === 'El Figo 2' ? ['figo2'] : apto === 'Los dos' ? ['figo1', 'figo2'] : [];
+    if (!ks.length) return null;
+    let total = 0;
+    for (const k of ks) {
+      const e = estancia(k, a, b);
+      if (e.sinPrecio) return null;
+      if (n < e.minimo) return { aviso: 'En esas fechas la estancia mínima es de ' + e.minimo + ' noches.' };
+      total += e.directo;
+    }
+    return { texto: 'En la web me sale un total de ' + eur(total) + ' reservando directamente.' };
+  }
 
   /* ---------- Formulario: arma el mensaje para WhatsApp y correo ---------- */
   const F = { apto: $('#f-apto'), lleg: $('#f-lleg'), sal: $('#f-sal'), ad: $('#f-ad'), ni: $('#f-ni'), nom: $('#f-nom'), masc: $('#f-masc'), msg: $('#f-msg') };
@@ -431,6 +491,9 @@ h1,h2,h3{text-wrap:balance}
     if (ni > 0) t += ' y ' + ni + (ni === 1 ? ' niño' : ' niños');
     if (F.masc.checked) t += ', con mascota';
     t += '.';
+    const pr = aviso ? null : precioConsulta(apto, ll, sa, n);
+    if (pr && pr.aviso) aviso = pr.aviso;
+    if (pr && pr.texto) t += ' ' + pr.texto;
     const extra = F.msg.value.trim();
     if (extra) t += '\n\n' + extra;
 
@@ -447,7 +510,9 @@ h1,h2,h3{text-wrap:balance}
   /* ---------- Calendario de disponibilidad ---------- */
   const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const NOMBRE = { figo1: 'El Figo 1', figo2: 'El Figo 2' };
-  const FUENTES = ['https://raw.githubusercontent.com/aptoselfigo/aptoselfigo.github.io/main/web/calendario.json', 'calendario.json'];
+  const RAW = 'https://raw.githubusercontent.com/aptoselfigo/aptoselfigo.github.io/main/web/';
+  const FUENTES = [RAW + 'calendario.json', 'calendario.json'];
+  const FUENTES_PRECIOS = [RAW + 'precios.json', 'precios.json'];
   let datos = { comprobado: null, conectado: {}, ocupado: { figo1: [], figo2: [] } };
   let tab = 'figo1', desfase = 0, sel = { a: null, b: null }, ocupados = new Set();
   const movil = window.matchMedia('(max-width: 640px)');
@@ -479,8 +544,10 @@ h1,h2,h3{text-wrap:balance}
         if (pasado) c += ' pas'; else if (ocu) c += ' ocu';
         if (sel.a && (k === sel.a || k === sel.b)) c += ' sel';
         else if (sel.a && sel.b && k > sel.a && k < sel.b) c += ' ent';
+        const pn = !pasado && !ocu ? precioNoche(tab, k) : null;
         html += '<button type="button" class="' + c + '" data-d="' + k + '"' + (pasado ? ' disabled' : '') +
-          ' aria-label="' + d + ' de ' + MESES[m] + (ocu ? ', ocupado' : '') + '">' + d + '</button>';
+          ' aria-label="' + d + ' de ' + MESES[m] + (ocu ? ', ocupado' : '') + (pn ? ', ' + eur(pn) + ' por noche' : '') + '">' +
+          d + (pn ? '<small aria-hidden="true">' + eur(pn) + '</small>' : '') + '</button>';
       }
       html += '</div></div>';
     }
@@ -498,13 +565,42 @@ h1,h2,h3{text-wrap:balance}
 
   function textoSel(t) { $('#cal-sel').textContent = t; }
 
+  // Primer día de salida que cumple la estancia mínima sin pisar noches ocupadas.
+  function primeraSalida(a) {
+    for (let m = 1; m <= 60; m++) {
+      const b = masDias(a, m);
+      if (ocupados.has(masDias(b, -1))) return null;
+      if (m >= estancia(tab, a, b).minimo) return b;
+    }
+    return null;
+  }
+
+  function mostrarSel() {
+    const pr = $('#cal-precio');
+    pr.hidden = true; $('#cal-ir').hidden = true;
+    if (!sel.a) { textoSel('Elige el día de llegada en ' + NOMBRE[tab] + '.'); return; }
+    if (!sel.b) {
+      const t = tramo(sel.a);
+      textoSel('Llegada el ' + fmt(sel.a) + '. Ahora elige el día de salida' + (t && t.minimo > 1 ? ' (mínimo ' + t.minimo + ' noches).' : '.'));
+      return;
+    }
+    const n = noches(sel.a, sel.b);
+    textoSel(NOMBRE[tab] + ': del ' + fmt(sel.a) + ' al ' + fmt(sel.b) + ', ' + n + (n === 1 ? ' noche.' : ' noches.'));
+    $('#cal-ir').hidden = false;
+    if (!P) return;
+    const e = estancia(tab, sel.a, sel.b);
+    pr.hidden = false;
+    if (e.sinPrecio) { pr.textContent = 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.'; return; }
+    pr.innerHTML = '<strong>' + eur(e.directo) + '</strong> en total reservando directamente<br>' +
+      'Ya lleva descontados ' + eur(e.plataforma - e.directo) + ' por reservar sin plataformas' +
+      (e.conDto ? ', además del descuento por estancia larga.' : '.');
+  }
+
   function elegirTab(k) {
     tab = k; sel = { a: null, b: null };
     document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === k)));
     $('#cal-meses').setAttribute('aria-labelledby', 'tab-' + k);
-    $('#cal-ir').hidden = true;
-    textoSel('Elige el día de llegada en ' + NOMBRE[k] + '.');
-    calcularOcupados(); pintar(); estado();
+    calcularOcupados(); pintar(); estado(); mostrarSel();
   }
 
   $('#cal-meses').addEventListener('click', (e) => {
@@ -512,22 +608,26 @@ h1,h2,h3{text-wrap:balance}
     if (!b || b.disabled) return;
     const k = b.dataset.d;
     if (sel.a && !sel.b && k > sel.a) {
-      if (libre(sel.a, k)) {
-        sel.b = k;
-        F.apto.value = NOMBRE[tab]; F.lleg.value = sel.a; F.sal.value = sel.b; mensaje();
-        const n = noches(sel.a, sel.b);
-        textoSel(NOMBRE[tab] + ': del ' + fmt(sel.a) + ' al ' + fmt(sel.b) + ', ' + n + (n === 1 ? ' noche.' : ' noches.'));
-        $('#cal-ir').hidden = false;
-      } else {
+      if (!libre(sel.a, k)) {
         textoSel('Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la llegada.');
+        return;
       }
+      const e = P ? estancia(tab, sel.a, k) : null;
+      if (e && e.n < e.minimo) {
+        const prim = primeraSalida(sel.a);
+        textoSel('En estas fechas la estancia mínima es de ' + e.minimo + ' noches. ' +
+          (prim ? 'Elige una salida a partir del ' + fmt(prim) + '.' : 'Desde ese día no hay hueco suficiente: prueba otra llegada.'));
+        return;
+      }
+      sel.b = k;
+      F.apto.value = NOMBRE[tab]; F.lleg.value = sel.a; F.sal.value = sel.b; mensaje();
     } else if (!ocupados.has(k)) {
-      sel = { a: k, b: null }; $('#cal-ir').hidden = true;
-      textoSel('Llegada el ' + fmt(k) + '. Ahora elige el día de salida.');
+      sel = { a: k, b: null };
     } else {
       textoSel('Ese día está ocupado. Elige un día libre para llegar.');
+      return;
     }
-    pintar();
+    mostrarSel(); pintar();
   });
   $('#cal-prev').addEventListener('click', () => { desfase = Math.max(0, desfase - (movil.matches ? 1 : 2)); pintar(); });
   $('#cal-next').addEventListener('click', () => { desfase = Math.min(16, desfase + (movil.matches ? 1 : 2)); pintar(); });
@@ -536,16 +636,29 @@ h1,h2,h3{text-wrap:balance}
   movil.addEventListener('change', pintar);
 
   calcularOcupados(); pintar();
-  (async () => {
-    for (const url of FUENTES) {
+  async function cargar(fuentes, valido) {
+    for (const url of fuentes) {
       try {
         const r = await fetch(url + '?v=' + Date.now(), { cache: 'no-store' });
         if (!r.ok) continue;
         const j = await r.json();
-        if (j && j.ocupado) { datos = j; break; }
+        if (valido(j)) return j;
       } catch (_) { /* se prueba la siguiente fuente */ }
     }
+    return null;
+  }
+  (async () => {
+    const j = await cargar(FUENTES, (x) => x && x.ocupado);
+    if (j) datos = j;
     calcularOcupados(); pintar(); estado();
+  })();
+  (async () => {
+    const j = await cargar(FUENTES_PRECIOS, (x) => x && typeof x.descuento_directo === 'number' && Array.isArray(x.tramos) &&
+      x.tramos.every((t) => esFecha(t.desde) && esFecha(t.hasta) && t.figo1 > 0 && t.figo2 > 0 && Array.isArray(t.dto)));
+    if (!j) return;
+    P = j;
+    $('#cal-nota').hidden = false;
+    pintar(); mostrarSel(); mensaje();
   })();
 }
 </script>
