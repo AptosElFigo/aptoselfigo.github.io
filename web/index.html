@@ -340,7 +340,7 @@ h1,h2,h3{text-wrap:balance}
 </div>
 <a href="#contacto" id="cal-ir" class="btn btn-osc" hidden>Consultar estas fechas</a>
 </div>
-<p id="cal-nota" class="cal-nota" hidden>Precio por noche reservando directamente con nosotros: ya lleva descontada la comisión que cobran las plataformas. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
+<p id="cal-nota" class="cal-nota" hidden>Precio por noche reservando directamente con nosotros, IVA y limpieza incluidos: ya lleva descontada la comisión que cobran las plataformas. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
 </section>
 
 <!-- CONTACTO -->
@@ -591,7 +591,7 @@ h1,h2,h3{text-wrap:balance}
     const e = estancia(tab, sel.a, sel.b);
     pr.hidden = false;
     if (e.sinPrecio) { pr.textContent = 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.'; return; }
-    pr.innerHTML = '<strong>' + eur(e.directo) + '</strong> en total reservando directamente<br>' +
+    pr.innerHTML = '<strong>' + eur(e.directo) + '</strong> en total reservando directamente, IVA incluido<br>' +
       'Ya lleva descontados ' + eur(e.plataforma - e.directo) + ' por reservar sin plataformas' +
       (e.conDto ? ', además del descuento por estancia larga.' : '.');
   }
