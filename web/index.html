@@ -10,6 +10,30 @@
 <link rel="icon" href="img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
 <meta name="theme-color" content="#3ED6CA">
+<style>html.i18n-espera body{visibility:hidden}</style>
+<script>
+/* Idioma: el elegido antes (botones ES/EN) › ?lang=es|en › idioma del navegador (español, catalán, gallego, euskera o asturiano → ES; el resto → EN). */
+(function () {
+  var l = null;
+  try { l = localStorage.getItem('elfigo-idioma'); } catch (e) {}
+  var q = /[?&]lang=(es|en)\b/.exec(location.search);
+  if (q) l = q[1];
+  if (l !== 'es' && l !== 'en') {
+    l = 'en';
+    var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'es'];
+    for (var i = 0; i < ls.length; i++) {
+      var c = String(ls[i]).toLowerCase().split('-')[0];
+      if (['es', 'ca', 'gl', 'eu', 'ast'].indexOf(c) >= 0) { l = 'es'; break; }
+      if (c === 'en') break;
+    }
+  }
+  document.documentElement.lang = l;
+  if (l === 'en') {
+    document.documentElement.classList.add('i18n-espera');
+    setTimeout(function () { document.documentElement.classList.remove('i18n-espera'); }, 2500);
+  }
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -38,7 +62,7 @@ h1,h2,h3{text-wrap:balance}
 </head>
 <body>
 
-<div style="background:var(--osc);color:#fff;font-size:13px;text-align:center;padding:6px 16px">Versión de prueba · aún no es la web definitiva</div>
+<div style="background:var(--osc);color:#fff;font-size:13px;text-align:center;padding:6px 16px" data-t="prueba">Versión de prueba · aún no es la web definitiva</div>
 
 <!-- CABECERA -->
 <style>
@@ -49,16 +73,25 @@ h1,h2,h3{text-wrap:balance}
 .logo small{display:block;margin-top:6px;font-size:10.5px;letter-spacing:2.6px;line-height:1;color:var(--suave)}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;font-size:15px}
 .nav a:not(.btn){color:var(--texto);text-decoration:none;padding:10px 2px}.nav a:not(.btn):hover{color:var(--tur-osc)}
+.idiomas{display:inline-flex;border:1px solid var(--linea);border-radius:4px;overflow:hidden;background:#fff}
+.idiomas button{min-width:44px;min-height:40px;padding:0 10px;border:0;background:transparent;font:700 13px Lato,sans-serif;letter-spacing:.5px;color:var(--suave);cursor:pointer}
+.idiomas button+button{border-left:1px solid var(--linea)}
+.idiomas button[aria-pressed="true"]{background:var(--osc);color:#fff}
+@media (max-width:640px){.cab .nav{order:3;flex-basis:100%}}
 </style>
 <header style="border-bottom:1px solid var(--linea)">
 <div class="wrap cab">
-<a class="logo" href="#inicio" aria-label="Apartamentos El Figo, inicio"><img class="ojo" src="img/logo/ojo.svg" alt="" width="48" height="48"><span><img class="marca" src="img/logo/el-figo.svg" alt="" width="113" height="25"><small>APARTAMENTOS · TAPIA</small></span></a>
-<nav class="nav" aria-label="Secciones">
-<a href="#apartamentos">Apartamentos</a>
-<a href="#opiniones">Opiniones</a>
-<a href="#entorno">Tapia y alrededores</a>
-<a href="#disponibilidad" class="btn btn-osc" style="min-height:44px;padding:0 18px">Ver disponibilidad</a>
+<a class="logo" href="#inicio" aria-label="Apartamentos El Figo, inicio" data-t-aria="logo_aria"><img class="ojo" src="img/logo/ojo.svg" alt="" width="48" height="48"><span><img class="marca" src="img/logo/el-figo.svg" alt="" width="113" height="25"><small data-t="logo_sub">APARTAMENTOS · TAPIA</small></span></a>
+<nav class="nav" aria-label="Secciones" data-t-aria="nav_aria">
+<a href="#apartamentos" data-t="nav_aptos">Apartamentos</a>
+<a href="#opiniones" data-t="nav_ops">Opiniones</a>
+<a href="#entorno" data-t="nav_entorno">Tapia y alrededores</a>
+<a href="#disponibilidad" class="btn btn-osc" style="min-height:44px;padding:0 18px" data-t="nav_disp">Ver disponibilidad</a>
 </nav>
+<div class="idiomas" role="group" aria-label="Idioma / Language">
+<button type="button" data-idioma="es" lang="es" aria-pressed="true" aria-label="Español">ES</button>
+<button type="button" data-idioma="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+</div>
 </div>
 </header>
 
@@ -78,21 +111,21 @@ h1,h2,h3{text-wrap:balance}
 <section id="inicio" class="hero">
 <div class="wrap">
 <div style="flex:1 1 420px;min-width:0">
-<img class="logo-g" src="img/logo/logo.svg" alt="El Figo · Apartamentos turísticos" width="220" height="165">
-<p style="margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:.5px">Tapia de Casariego · Asturias</p>
-<h1>Dos apartamentos a un paso de la playa de Tapia</h1>
-<p style="margin:0 0 32px;font-size:18px;line-height:1.65;max-width:34em">En pleno centro del pueblo y en una calle tranquila, a 300 metros de la playa y con garaje en el propio edificio. Cada apartamento tiene tres dormitorios, salón, cocina y baño. El Figo 1 tiene un despacho para trabajar y El Figo 2, una terraza con vistas al mar.</p>
+<img class="logo-g" src="img/logo/logo.svg" alt="El Figo · Apartamentos turísticos" data-t-alt="logo_alt" width="220" height="165">
+<p style="margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:.5px" data-t="hero_lugar">Tapia de Casariego · Asturias</p>
+<h1 data-t="hero_h1">Dos apartamentos a un paso de la playa de Tapia</h1>
+<p style="margin:0 0 32px;font-size:18px;line-height:1.65;max-width:34em" data-t="hero_p">En pleno centro del pueblo y en una calle tranquila, a 300 metros de la playa y con garaje en el propio edificio. Cada apartamento tiene tres dormitorios, salón, cocina y baño. El Figo 1 tiene un despacho para trabajar y El Figo 2, una terraza con vistas al mar.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px">
-<a href="#disponibilidad" class="btn btn-osc">Ver precios y disponibilidad</a>
-<a href="https://wa.me/34616146753?text=Hola%2C%20quer%C3%ADa%20consultar%20disponibilidad%20en%20Apartamentos%20El%20Figo." target="_blank" rel="noopener" class="btn" style="border:1.5px solid var(--osc);color:var(--osc)">
-<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>WhatsApp 616 146 753</a>
+<a href="#disponibilidad" class="btn btn-osc" data-t="hero_btn">Ver precios y disponibilidad</a>
+<a id="wa-hero" href="https://wa.me/34616146753?text=Hola%2C%20quer%C3%ADa%20consultar%20disponibilidad%20en%20Apartamentos%20El%20Figo." target="_blank" rel="noopener" class="btn" style="border:1.5px solid var(--osc);color:var(--osc)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span data-t="hero_wa">WhatsApp 616 146 753</span></a>
 </div>
-<div class="notas"><span><strong>9,6</strong> y <strong>9,4</strong> sobre 10 en Booking.com</span><span><strong>5</strong> sobre 5 en Airbnb</span></div>
+<div class="notas"><span data-t="nota_booking"><strong>9,6</strong> y <strong>9,4</strong> sobre 10 en Booking.com</span><span data-t="nota_airbnb"><strong>5</strong> sobre 5 en Airbnb</span></div>
 </div>
 <div class="hero-fotos">
-<img class="g" src="img/f2-vistas.jpg" alt="Vista del mar sobre los tejados de Tapia desde la terraza de El Figo 2" width="811" height="607">
-<img class="p" src="img/f1-salon.jpg" alt="Salón comedor de El Figo 1 con suelo de madera" width="589" height="785">
-<p style="position:absolute;right:0;bottom:4px;margin:0;font-size:13px;font-style:italic">Vistas desde la terraza de El Figo 2</p>
+<img class="g" src="img/f2-vistas.jpg" alt="Vista del mar sobre los tejados de Tapia desde la terraza de El Figo 2" data-t-alt="alt_hero_g" width="811" height="607">
+<img class="p" src="img/f1-salon.jpg" alt="Salón comedor de El Figo 1 con suelo de madera" data-t-alt="alt_hero_p" width="589" height="785">
+<p style="position:absolute;right:0;bottom:4px;margin:0;font-size:13px;font-style:italic" data-t="hero_pie">Vistas desde la terraza de El Figo 2</p>
 </div>
 </div>
 </section>
@@ -108,22 +141,22 @@ h1,h2,h3{text-wrap:balance}
 <section style="background:var(--arena)">
 <div class="wrap fuertes">
 <div class="fuerte"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 10c2 0 2-1.6 4-1.6s2 1.6 4 1.6 2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 4-1.6"/><path d="M2 15c2 0 2-1.6 4-1.6s2 1.6 4 1.6 2-1.6 4-1.6 2 1.6 4 1.6 2-1.6 4-1.6"/></svg></i>
-<div><h3>Inmejorable ubicación</h3><p>La playa a 300 m; el centro y el supermercado, a 200 m. Todo se hace a pie.</p></div></div>
+<div><h3 data-t="f1_h">Inmejorable ubicación</h3><p data-t="f1_p">La playa a 300 m; el centro y el supermercado, a 200 m. Todo se hace a pie.</p></div></div>
 <div class="fuerte"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg></i>
-<div><h3>Céntrico pero tranquilo</h3><p>Una calle residencial a dos pasos del puerto, del paseo y de los restaurantes.</p></div></div>
+<div><h3 data-t="f2_h">Céntrico pero tranquilo</h3><p data-t="f2_p">Una calle residencial a dos pasos del puerto, del paseo y de los restaurantes.</p></div></div>
 <div class="fuerte"><i><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg></i>
-<div><h3>Aparcamiento incluido</h3><p>Plaza de garaje en el mismo edificio: llegas, aparcas y te olvidas del coche.</p></div></div>
+<div><h3 data-t="f3_h">Aparcamiento incluido</h3><p data-t="f3_p">Plaza de garaje en el mismo edificio: llegas, aparcas y te olvidas del coche.</p></div></div>
 </div>
 </section>
 
 <!-- NOSOTROS -->
 <section class="wrap" style="padding-block:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap-reverse;align-items:center;gap:48px">
-<img src="img/f2-terraza.jpg" alt="Terraza de El Figo 2 con mesa, sillas y sombrilla, y el mar al fondo" width="455" height="607" style="flex:1 1 260px;max-width:380px;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.12)">
+<img src="img/f2-terraza.jpg" alt="Terraza de El Figo 2 con mesa, sillas y sombrilla, y el mar al fondo" data-t-alt="alt_nos" width="455" height="607" style="flex:1 1 260px;max-width:380px;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.12)">
 <div style="flex:1 1 420px;min-width:0">
-<h2 class="titulo">Una casa familiar junto al Cantábrico</h2>
+<h2 class="titulo" data-t="nos_h">Una casa familiar junto al Cantábrico</h2>
 <div class="raya" style="margin-bottom:24px"></div>
-<p style="margin:0 0 16px;font-size:18px;max-width:36em">Somos Dani y Edu, dos hermanos a los que nos encanta el mar: surfear, pescar, navegar a vela… Hemos reformado dos pisos en el edificio que construyó nuestro abuelo en Tapia, y los cuidamos como si fueran nuestra casa.</p>
-<p style="margin:0;font-size:18px;color:var(--suave);max-width:36em">Te contamos nuestros rincones favoritos de la comarca y estamos a un WhatsApp para lo que necesites durante tu estancia.</p>
+<p style="margin:0 0 16px;font-size:18px;max-width:36em" data-t="nos_p1">Somos Dani y Edu, dos hermanos a los que nos encanta el mar: surfear, pescar, navegar a vela… Hemos reformado dos pisos en el edificio que construyó nuestro abuelo en Tapia, y los cuidamos como si fueran nuestra casa.</p>
+<p style="margin:0;font-size:18px;color:var(--suave);max-width:36em" data-t="nos_p2">Te contamos nuestros rincones favoritos de la comarca y estamos a un WhatsApp para lo que necesites durante tu estancia.</p>
 </div>
 </section>
 
@@ -145,65 +178,65 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section id="apartamentos" style="background:#fff;border-top:1px solid var(--linea)">
 <div class="wrap" style="padding-block:clamp(56px,7vw,96px)">
-<h2 class="titulo">Los apartamentos</h2>
+<h2 class="titulo" data-t="ap_h">Los apartamentos</h2>
 <div class="raya"></div>
-<p style="margin:0 0 48px;font-size:18px;color:var(--suave);max-width:40em">Dos pisos en el mismo edificio, cada uno con tres dormitorios, salón comedor, cocina equipada y baño con ducha. Pensados para familias y parejas, y para teletrabajar junto al mar. Si venís dos familias, podéis reservar los dos.</p>
+<p style="margin:0 0 48px;font-size:18px;color:var(--suave);max-width:40em" data-t="ap_p">Dos pisos en el mismo edificio, cada uno con tres dormitorios, salón comedor, cocina equipada y baño con ducha. Pensados para familias y parejas, y para teletrabajar junto al mar. Si venís dos familias, podéis reservar los dos.</p>
 
 <article class="apto" style="padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid var(--linea)">
 <div class="mos">
-<img class="big" src="img/f1-salon.jpg" alt="Salón comedor de El Figo 1" loading="lazy">
-<img src="img/f1-dorm-doble.jpg" alt="Dormitorio principal con cama de 150" loading="lazy">
-<img src="img/f1-dorm-twin.jpg" alt="Dormitorio con dos camas de 90" loading="lazy">
-<img src="img/f1-litera.jpg" alt="Dormitorio con litera" loading="lazy">
-<img src="img/f1-cocina.jpg" alt="Cocina equipada" loading="lazy">
-<img src="img/f1-bano.jpg" alt="Baño con ducha" loading="lazy">
+<img class="big" src="img/f1-salon.jpg" alt="Salón comedor de El Figo 1" data-t-alt="alt_f1_salon" loading="lazy">
+<img src="img/f1-dorm-doble.jpg" alt="Dormitorio principal con cama de 150" data-t-alt="alt_dorm_doble" loading="lazy">
+<img src="img/f1-dorm-twin.jpg" alt="Dormitorio con dos camas de 90" data-t-alt="alt_f1_twin" loading="lazy">
+<img src="img/f1-litera.jpg" alt="Dormitorio con litera" data-t-alt="alt_f1_litera" loading="lazy">
+<img src="img/f1-cocina.jpg" alt="Cocina equipada" data-t-alt="alt_f1_cocina" loading="lazy">
+<img src="img/f1-bano.jpg" alt="Baño con ducha" data-t-alt="alt_bano" loading="lazy">
 </div>
 <div class="ficha">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h3>El Figo 1</h3><span class="nota">Booking <strong>9,4</strong> sobre 10 · Airbnb <strong>5</strong> sobre 5</span></div>
-<p class="sub">Luminoso, con suelos de madera y balcón</p>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h3>El Figo 1</h3><span class="nota" data-t="nota_f1">Booking <strong>9,4</strong> sobre 10 · Airbnb <strong>5</strong> sobre 5</span></div>
+<p class="sub" data-t="f1_sub">Luminoso, con suelos de madera y balcón</p>
 <ul class="datos">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg>Hasta 4 personas</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg>3 dormitorios</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>1 baño con ducha</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg>Garaje incluido</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg><span data-t="d_pers">Hasta 4 personas</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg><span data-t="d_dorm">3 dormitorios</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg><span data-t="d_bano">1 baño con ducha</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg><span data-t="d_garaje">Garaje incluido</span></li>
 </ul>
-<p class="lbl">Camas</p>
-<p class="txt">Cama de 150 en el dormitorio principal · dos camas de 90 · litera de 90 sobre cama de 135.</p>
-<p class="lbl">Equipamiento</p>
-<p class="txt" style="margin-bottom:24px">Despacho para trabajar · cocina con horno, placa de inducción, lavavajillas, microondas, nevera, cafetera italiana y menaje · lavadora · calefacción de gas ciudad · wifi · smart TV · secador de pelo · ropa de cama y toallas.</p>
+<p class="lbl" data-t="lbl_camas">Camas</p>
+<p class="txt" data-t="camas">Cama de 150 en el dormitorio principal · dos camas de 90 · litera de 90 sobre cama de 135.</p>
+<p class="lbl" data-t="lbl_equipo">Equipamiento</p>
+<p class="txt" style="margin-bottom:24px" data-t="equipo_f1">Despacho para trabajar · cocina con horno, placa de inducción, lavavajillas, microondas, nevera, cafetera italiana y menaje · lavadora · calefacción de gas ciudad · wifi · smart TV · secador de pelo · ropa de cama y toallas.</p>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-<a href="#disponibilidad" data-ver="figo1" class="btn btn-osc">Ver disponibilidad de El Figo 1</a>
-<span style="font-size:13px;color:var(--suave)">Registro VUT.7598.AS</span>
+<a href="#disponibilidad" data-ver="figo1" class="btn btn-osc" data-t="ver_f1">Ver disponibilidad de El Figo 1</a>
+<span style="font-size:13px;color:var(--suave)" data-t="reg_f1">Registro VUT.7598.AS</span>
 </div>
 </div>
 </article>
 
 <article class="apto" style="flex-wrap:wrap-reverse">
 <div class="ficha">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h3>El Figo 2</h3><span class="nota">Booking <strong>9,6</strong> sobre 10 · Airbnb <strong>5</strong> sobre 5</span></div>
-<p class="sub">Con terraza y vistas al mar</p>
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px"><h3>El Figo 2</h3><span class="nota" data-t="nota_f2">Booking <strong>9,6</strong> sobre 10 · Airbnb <strong>5</strong> sobre 5</span></div>
+<p class="sub" data-t="f2_sub">Con terraza y vistas al mar</p>
 <ul class="datos">
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg>Hasta 4 personas</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg>3 dormitorios</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg>1 baño con ducha</li>
-<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg>Garaje incluido</li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14c2.4.2 4 1.7 4.5 4.5"/></svg><span data-t="d_pers">Hasta 4 personas</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.8"/></svg><span data-t="d_dorm">3 dormitorios</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M6 12V6a2 2 0 0 1 4 0"/><path d="M7 19l-1 2M17 19l1 2"/></svg><span data-t="d_bano">1 baño con ducha</span></li>
+<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B5F5A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17v-4.5L6.5 7h11l2.5 5.5V17z"/><path d="M4 12.5h16"/><path d="M6 17v2M18 17v2"/></svg><span data-t="d_garaje">Garaje incluido</span></li>
 </ul>
-<p class="lbl">Camas</p>
-<p class="txt">Cama de 150 en el dormitorio principal · dos camas de 90 · litera de 90 sobre cama de 135.</p>
-<p class="lbl">Equipamiento</p>
-<p class="txt" style="margin-bottom:24px">Terraza amueblada con sombrilla y vistas al mar · cocina con horno, placa de inducción, lavavajillas, microondas, nevera, cafetera italiana y menaje · lavadora · calefacción de gas ciudad · wifi · smart TV · secador de pelo · ropa de cama y toallas.</p>
+<p class="lbl" data-t="lbl_camas">Camas</p>
+<p class="txt" data-t="camas">Cama de 150 en el dormitorio principal · dos camas de 90 · litera de 90 sobre cama de 135.</p>
+<p class="lbl" data-t="lbl_equipo">Equipamiento</p>
+<p class="txt" style="margin-bottom:24px" data-t="equipo_f2">Terraza amueblada con sombrilla y vistas al mar · cocina con horno, placa de inducción, lavavajillas, microondas, nevera, cafetera italiana y menaje · lavadora · calefacción de gas ciudad · wifi · smart TV · secador de pelo · ropa de cama y toallas.</p>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
-<a href="#disponibilidad" data-ver="figo2" class="btn btn-osc">Ver disponibilidad de El Figo 2</a>
-<span style="font-size:13px;color:var(--suave)">Registro VUT.7597.AS</span>
+<a href="#disponibilidad" data-ver="figo2" class="btn btn-osc" data-t="ver_f2">Ver disponibilidad de El Figo 2</a>
+<span style="font-size:13px;color:var(--suave)" data-t="reg_f2">Registro VUT.7597.AS</span>
 </div>
 </div>
 <div class="mos">
-<img class="big" src="img/f2-vistas.jpg" alt="Vistas al mar desde la terraza de El Figo 2" loading="lazy">
-<img src="img/f2-terraza.jpg" alt="Terraza con mesa y sombrilla" loading="lazy">
-<img src="img/f2-salon.jpg" alt="Salón comedor de El Figo 2" loading="lazy">
-<img src="img/f2-dorm-doble.jpg" alt="Dormitorio principal con cama de 150" loading="lazy">
-<img src="img/f2-cocina.jpg" alt="Cocina equipada con lavavajillas" loading="lazy">
-<img src="img/f2-bano.jpg" alt="Baño con ducha" loading="lazy">
+<img class="big" src="img/f2-vistas.jpg" alt="Vistas al mar desde la terraza de El Figo 2" data-t-alt="alt_f2_vistas" loading="lazy">
+<img src="img/f2-terraza.jpg" alt="Terraza con mesa y sombrilla" data-t-alt="alt_f2_terraza" loading="lazy">
+<img src="img/f2-salon.jpg" alt="Salón comedor de El Figo 2" data-t-alt="alt_f2_salon" loading="lazy">
+<img src="img/f2-dorm-doble.jpg" alt="Dormitorio principal con cama de 150" data-t-alt="alt_dorm_doble" loading="lazy">
+<img src="img/f2-cocina.jpg" alt="Cocina equipada con lavavajillas" data-t-alt="alt_f2_cocina" loading="lazy">
+<img src="img/f2-bano.jpg" alt="Baño con ducha" data-t-alt="alt_bano" loading="lazy">
 </div>
 </article>
 </div>
@@ -212,8 +245,8 @@ h1,h2,h3{text-wrap:balance}
 <!-- BUENO SABER -->
 <section style="background:var(--arena)">
 <div class="wrap" style="padding-block:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 32px;font-size:15px">
-<strong class="serif" style="font-style:italic;font-size:20px;color:var(--tur-osc)">Bueno saber</strong>
-<span>No se fuma dentro</span><span>Sin fiestas ni eventos</span><span>Silencio de 23:00 a 9:00</span><span>Sin cuna ni cama supletoria</span><span>¿Vienes con mascota? Pregúntanos</span>
+<strong class="serif" style="font-style:italic;font-size:20px;color:var(--tur-osc)" data-t="bs_h">Bueno saber</strong>
+<span data-t="bs_1">No se fuma dentro</span><span data-t="bs_2">Sin fiestas ni eventos</span><span data-t="bs_3">Silencio de 23:00 a 9:00</span><span data-t="bs_4">Sin cuna ni cama supletoria</span><span data-t="bs_5">¿Vienes con mascota? Pregúntanos</span>
 </div>
 </section>
 
@@ -230,20 +263,20 @@ h1,h2,h3{text-wrap:balance}
 </style>
 <section id="opiniones" class="wrap" style="padding-block:clamp(56px,7vw,96px)">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-bottom:40px">
-<div><h2 class="titulo">Lo que dicen nuestros huéspedes</h2><div class="raya" style="margin-bottom:0"></div></div>
+<div><h2 class="titulo" data-t="op_h">Lo que dicen nuestros huéspedes</h2><div class="raya" style="margin-bottom:0"></div></div>
 <div class="notas-op">
-<div><b>9,6<small>sobre 10</small></b><span>Booking · El Figo 2 · 14 opiniones</span></div>
-<div><b>9,4<small>sobre 10</small></b><span>Booking · El Figo 1 · 12 opiniones</span></div>
-<div><b>5<small>sobre 5</small></b><span>Airbnb · los dos · 9 opiniones</span></div>
+<div><b data-t="op_n1">9,6<small>sobre 10</small></b><span data-t="op_s1">Booking · El Figo 2 · 14 opiniones</span></div>
+<div><b data-t="op_n2">9,4<small>sobre 10</small></b><span data-t="op_s2">Booking · El Figo 1 · 12 opiniones</span></div>
+<div><b data-t="op_n3">5<small>sobre 5</small></b><span data-t="op_s3">Airbnb · los dos · 9 opiniones</span></div>
 </div>
 </div>
 <div class="ops">
-<figure class="op"><blockquote>“El apartamento es ideal!! Super bien ubicado, no le falta de nada, muy muy limpio y las vistas son de 10.”</blockquote><figcaption><strong>Azahara</strong> · Booking.com · El Figo 2</figcaption></figure>
-<figure class="op"><blockquote>“Ubicación, andando al paseo y a la playa y al centro. Tenía toda clase de utensilios y limpieza absoluta.”</blockquote><figcaption><strong>Manuel</strong> · Booking.com · El Figo 1</figcaption></figure>
-<figure class="op"><blockquote>“Dani y Edu han sido encantadores y responden super rápido! Agradecemos mucho la flexibilidad de entrada y salida.”</blockquote><figcaption><strong>Alexia</strong> · Airbnb · El Figo 2 · octubre 2026</figcaption></figure>
-<figure class="op"><blockquote>“La casa es muy cómoda, tiene de todo lo que puedas necesitar. Reformada con gusto y amor. Las camas muy cómodas, descansamos todos.”</blockquote><figcaption><strong>Elvira</strong> · Booking.com · El Figo 1</figcaption></figure>
+<figure class="op"><blockquote data-t="op_q1">“El apartamento es ideal!! Super bien ubicado, no le falta de nada, muy muy limpio y las vistas son de 10.”</blockquote><figcaption><strong>Azahara</strong> · Booking.com · El Figo 2</figcaption></figure>
+<figure class="op"><blockquote data-t="op_q2">“Ubicación, andando al paseo y a la playa y al centro. Tenía toda clase de utensilios y limpieza absoluta.”</blockquote><figcaption><strong>Manuel</strong> · Booking.com · El Figo 1</figcaption></figure>
+<figure class="op"><blockquote data-t="op_q3">“Dani y Edu han sido encantadores y responden super rápido! Agradecemos mucho la flexibilidad de entrada y salida.”</blockquote><figcaption data-t="op_c3"><strong>Alexia</strong> · Airbnb · El Figo 2 · octubre 2026</figcaption></figure>
+<figure class="op"><blockquote data-t="op_q4">“La casa es muy cómoda, tiene de todo lo que puedas necesitar. Reformada con gusto y amor. Las camas muy cómodas, descansamos todos.”</blockquote><figcaption><strong>Elvira</strong> · Booking.com · El Figo 1</figcaption></figure>
 </div>
-<p style="margin:18px 0 0;font-size:13px;color:var(--suave)">Opiniones reales publicadas en Booking.com y Airbnb.</p>
+<p style="margin:18px 0 0;font-size:13px;color:var(--suave)" data-t="op_nota">Opiniones reales publicadas en Booking.com y Airbnb.</p>
 </section>
 
 <!-- ENTORNO -->
@@ -262,29 +295,29 @@ h1,h2,h3{text-wrap:balance}
 <section id="entorno" style="background:var(--arena)">
 <div class="wrap" style="padding-block:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;gap:48px">
 <div style="flex:1 1 320px;min-width:0">
-<h2 class="titulo">Tapia y alrededores</h2>
+<h2 class="titulo" data-t="en_h">Tapia y alrededores</h2>
 <div class="raya"></div>
-<p style="margin:0 0 24px;font-size:17px;color:var(--suave)">Un pueblo marinero del occidente de Asturias, con playas a un paseo, puerto y buen producto del Cantábrico. Lo que más valoran nuestros huéspedes: la playa, la gastronomía y la cantidad de planes que hay cerca.</p>
+<p style="margin:0 0 24px;font-size:17px;color:var(--suave)" data-t="en_p">Un pueblo marinero del occidente de Asturias, con playas a un paseo, puerto y buen producto del Cantábrico. Lo que más valoran nuestros huéspedes: la playa, la gastronomía y la cantidad de planes que hay cerca.</p>
 <dl class="dist">
-<dt>300 m</dt><dd>a la playa, a pie</dd>
-<dt>200 m</dt><dd>al centro y al supermercado</dd>
-<dt>45 min</dt><dd>en coche al aeropuerto de Asturias (OVD)</dd>
+<dt>300 m</dt><dd data-t="dist_1">a la playa, a pie</dd>
+<dt>200 m</dt><dd data-t="dist_2">al centro y al supermercado</dd>
+<dt>45 min</dt><dd data-t="dist_3">en coche al aeropuerto de Asturias (OVD)</dd>
 </dl>
-<p style="margin:0 0 8px;font-weight:700">Dónde comer</p>
-<p style="margin:0 0 20px;color:var(--suave)">La Terraza, Nordestada y El Pilón, nuestros favoritos en el pueblo.</p>
-<p style="margin:0 0 8px;font-weight:700">Qué hacer</p>
-<p style="margin:0 0 20px;color:var(--suave)">Disfruta del surf con Escuela de Surf Picante.</p>
-<p style="margin:0 0 8px;font-weight:700">Cómo llegar</p>
-<p style="margin:0 0 28px;color:var(--suave)">En coche o en autobús. Al llegar, el coche se queda en el garaje.</p>
-<a href="https://aptoselfigo.github.io/" target="_blank" rel="noopener" style="font-weight:700">Ver nuestra guía de actividades completa →</a>
+<p style="margin:0 0 8px;font-weight:700" data-t="comer_h">Dónde comer</p>
+<p style="margin:0 0 20px;color:var(--suave)" data-t="comer_p">La Terraza, Nordestada y El Pilón, nuestros favoritos en el pueblo.</p>
+<p style="margin:0 0 8px;font-weight:700" data-t="hacer_h">Qué hacer</p>
+<p style="margin:0 0 20px;color:var(--suave)" data-t="hacer_p">Disfruta del surf con Escuela de Surf Picante.</p>
+<p style="margin:0 0 8px;font-weight:700" data-t="llegar_h">Cómo llegar</p>
+<p style="margin:0 0 28px;color:var(--suave)" data-t="llegar_p">En coche o en autobús. Al llegar, el coche se queda en el garaje.</p>
+<a href="https://aptoselfigo.github.io/" target="_blank" rel="noopener" style="font-weight:700" data-t="guia" data-t-href="guia_href">Ver nuestra guía de actividades completa →</a>
 </div>
 <div class="lugares">
-<div class="lugar"><div><img src="img/playa-tapia.jpg" alt="Playa de Tapia" loading="lazy"></div><h3>Playa de Tapia</h3><p>En el corazón del pueblo, a 300 m</p></div>
-<div class="lugar"><div><img src="img/playa-catedrales.jpg" alt="Playa de las Catedrales" loading="lazy"></div><h3>Playa de las Catedrales</h3><p>A 15 minutos en coche, ya en Galicia</p></div>
-<div class="lugar"><div><img src="img/playa-penarronda.jpg" alt="Playa de Peñarronda" loading="lazy"></div><h3>Playa de Peñarronda</h3><p>El arenal más grande de la zona, con escuela de surf</p></div>
-<div class="lugar"><div><img src="img/playa-barayo.jpg" alt="Playa de Barayo" loading="lazy"></div><h3>Playa de Barayo</h3><p>Reserva natural: dunas, marismas y silencio</p></div>
-<div class="lugar"><div><img src="img/cascada-cioyo.jpg" alt="Cascada del Cioyo" loading="lazy"></div><h3>Cascada del Cioyo</h3><p>Nuestra ruta favorita, de menos de dos horas</p></div>
-<div class="lugar"><div><img src="img/castro-coana.jpg" alt="Castro de Coaña" loading="lazy"></div><h3>Castro de Coaña</h3><p>Uno de los castros prerromanos mejor conservados</p></div>
+<div class="lugar"><div><img src="img/playa-tapia.jpg" alt="Playa de Tapia" loading="lazy"></div><h3>Playa de Tapia</h3><p data-t="lugar_1">En el corazón del pueblo, a 300 m</p></div>
+<div class="lugar"><div><img src="img/playa-catedrales.jpg" alt="Playa de las Catedrales" loading="lazy"></div><h3>Playa de las Catedrales</h3><p data-t="lugar_2">A 15 minutos en coche, ya en Galicia</p></div>
+<div class="lugar"><div><img src="img/playa-penarronda.jpg" alt="Playa de Peñarronda" loading="lazy"></div><h3>Playa de Peñarronda</h3><p data-t="lugar_3">El arenal más grande de la zona, con escuela de surf</p></div>
+<div class="lugar"><div><img src="img/playa-barayo.jpg" alt="Playa de Barayo" loading="lazy"></div><h3>Playa de Barayo</h3><p data-t="lugar_4">Reserva natural: dunas, marismas y silencio</p></div>
+<div class="lugar"><div><img src="img/cascada-cioyo.jpg" alt="Cascada del Cioyo" loading="lazy"></div><h3>Cascada del Cioyo</h3><p data-t="lugar_5">Nuestra ruta favorita, de menos de dos horas</p></div>
+<div class="lugar"><div><img src="img/castro-coana.jpg" alt="Castro de Coaña" loading="lazy"></div><h3>Castro de Coaña</h3><p data-t="lugar_6">Uno de los castros prerromanos mejor conservados</p></div>
 </div>
 </div>
 </section>
@@ -320,30 +353,30 @@ h1,h2,h3{text-wrap:balance}
 <section id="disponibilidad" class="wrap" style="padding-block:clamp(56px,7vw,96px)">
 <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px">
 <div style="min-width:0">
-<h2 class="titulo">Disponibilidad y precios</h2>
+<h2 class="titulo" data-t="cal_h">Disponibilidad y precios</h2>
 <div class="raya"></div>
-<p style="margin:0;font-size:17px;color:var(--suave);max-width:36em">Pulsa el día de llegada y después el de salida: verás el precio total y las fechas pasarán a tu consulta.</p>
+<p style="margin:0;font-size:17px;color:var(--suave);max-width:36em" data-t="cal_p">Pulsa el día de llegada y después el de salida: verás el precio total y las fechas pasarán a tu consulta.</p>
 </div>
-<div class="tabs" role="tablist" aria-label="Apartamento">
+<div class="tabs" role="tablist" aria-label="Apartamento" data-t-aria="tabs_aria">
 <button class="tab" role="tab" id="tab-figo1" aria-selected="true" data-k="figo1">El Figo 1</button>
 <button class="tab" role="tab" id="tab-figo2" aria-selected="false" data-k="figo2">El Figo 2</button>
 </div>
 </div>
 <div class="cal-cab">
-<button class="flecha" id="cal-prev" aria-label="Meses anteriores">‹</button>
-<p id="cal-estado" role="status" style="margin:0;font-size:14px;color:var(--suave);text-align:center">Cargando calendario…</p>
-<button class="flecha" id="cal-next" aria-label="Meses siguientes">›</button>
+<button class="flecha" id="cal-prev" aria-label="Meses anteriores" data-t-aria="cal_prev">‹</button>
+<p id="cal-estado" role="status" style="margin:0;font-size:14px;color:var(--suave);text-align:center" data-t="cal_cargando">Cargando calendario…</p>
+<button class="flecha" id="cal-next" aria-label="Meses siguientes" data-t-aria="cal_next">›</button>
 </div>
 <div class="meses" id="cal-meses" role="tabpanel" aria-labelledby="tab-figo1"></div>
-<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i>Libre</span><span><i style="background:#e6e9e8"></i>Ocupado</span><span><i style="background:var(--tur)"></i>Tus fechas</span></div>
+<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_libre">Libre</span></span><span><i style="background:#e6e9e8"></i><span data-t="ley_ocupado">Ocupado</span></span><span><i style="background:var(--tur)"></i><span data-t="ley_tus">Tus fechas</span></span></div>
 <div class="cal-pie">
 <div style="min-width:0">
 <p id="cal-sel" style="margin:0;font-weight:700">Elige el día de llegada.</p>
 <p id="cal-precio" hidden></p>
 </div>
-<a href="#contacto" id="cal-ir" class="btn btn-osc" hidden>Consultar estas fechas</a>
+<a href="#contacto" id="cal-ir" class="btn btn-osc" hidden data-t="cal_ir">Consultar estas fechas</a>
 </div>
-<p id="cal-nota" class="cal-nota" hidden>Precio por noche reservando directamente con nosotros, IVA y limpieza incluidos. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
+<p id="cal-nota" class="cal-nota" hidden data-t="cal_nota">Precio por noche reservando directamente con nosotros, IVA y limpieza incluidos. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
 </section>
 
 <!-- CONTACTO -->
@@ -361,40 +394,40 @@ h1,h2,h3{text-wrap:balance}
 <section id="contacto" class="contacto">
 <div class="wrap" style="padding-block:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
 <div style="flex:1 1 320px;min-width:0">
-<h2 class="titulo">Consulta fechas y precio</h2>
+<h2 class="titulo" data-t="co_h">Consulta fechas y precio</h2>
 <div class="raya"></div>
-<p style="margin:0 0 32px;font-size:18px">Escríbenos con tus fechas y te respondemos con la disponibilidad y el precio final.</p>
+<p style="margin:0 0 32px;font-size:18px" data-t="co_p">Escríbenos con tus fechas y te respondemos con la disponibilidad y el precio final.</p>
 <div style="display:flex;flex-direction:column;gap:18px">
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><small>Teléfono y WhatsApp</small><a href="tel:+34616146753" style="white-space:nowrap">+34 616 146 753</a><br><a href="tel:+34699475220" style="white-space:nowrap">+34 699 475 220</a></div></div>
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small>Correo</small><a href="mailto:apartamentoselfigo@gmail.com" style="overflow-wrap:anywhere">apartamentoselfigo@gmail.com</a></div></div>
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><div><small>Dirección</small>Calle Amor de Dios 9<br>33740 Tapia de Casariego, Asturias</div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><small data-t="co_tel">Teléfono y WhatsApp</small><a href="tel:+34616146753" style="white-space:nowrap">+34 616 146 753</a><br><a href="tel:+34699475220" style="white-space:nowrap">+34 699 475 220</a></div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small data-t="co_mail">Correo</small><a href="mailto:apartamentoselfigo@gmail.com" style="overflow-wrap:anywhere">apartamentoselfigo@gmail.com</a></div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><div><small data-t="co_dir">Dirección</small>Calle Amor de Dios 9<br>33740 Tapia de Casariego, Asturias</div></div>
 </div>
 </div>
 <form class="form" id="consulta" novalidate>
-<label class="fld full">Apartamento
+<label class="fld full"><span data-t="f_apto">Apartamento</span>
 <select id="f-apto">
-<option value="Cualquiera">Cualquiera de los dos</option>
-<option value="El Figo 1">El Figo 1 · con balcón</option>
-<option value="El Figo 2">El Figo 2 · con terraza y vistas</option>
-<option value="Los dos">Los dos (hasta 8 personas)</option>
+<option value="Cualquiera" data-t="op_cual">Cualquiera de los dos</option>
+<option value="El Figo 1" data-t="op_f1">El Figo 1 · con balcón</option>
+<option value="El Figo 2" data-t="op_f2">El Figo 2 · con terraza y vistas</option>
+<option value="Los dos" data-t="op_dos">Los dos (hasta 8 personas)</option>
 </select></label>
-<label class="fld">Llegada<input type="date" id="f-lleg"></label>
-<label class="fld">Salida<input type="date" id="f-sal"></label>
-<label class="fld">Adultos<input type="number" id="f-ad" min="1" max="8" value="2" inputmode="numeric"></label>
-<label class="fld">Niños<input type="number" id="f-ni" min="0" max="6" value="0" inputmode="numeric"></label>
-<label class="fld full">Tu nombre<input type="text" id="f-nom" autocomplete="given-name"></label>
-<label class="full" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer"><input type="checkbox" id="f-masc" style="width:22px;height:22px;accent-color:#0B5F5A;margin:0">Viajo con mascota</label>
-<label class="fld full">Algo más que debamos saber (opcional)<textarea id="f-msg" rows="3" style="resize:vertical"></textarea></label>
+<label class="fld"><span data-t="f_lleg">Llegada</span><input type="date" id="f-lleg"></label>
+<label class="fld"><span data-t="f_sal">Salida</span><input type="date" id="f-sal"></label>
+<label class="fld"><span data-t="f_ad">Adultos</span><input type="number" id="f-ad" min="1" max="8" value="2" inputmode="numeric"></label>
+<label class="fld"><span data-t="f_ni">Niños</span><input type="number" id="f-ni" min="0" max="6" value="0" inputmode="numeric"></label>
+<label class="fld full"><span data-t="f_nom">Tu nombre</span><input type="text" id="f-nom" autocomplete="given-name"></label>
+<label class="full" style="display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;cursor:pointer"><input type="checkbox" id="f-masc" style="width:22px;height:22px;accent-color:#0B5F5A;margin:0"><span data-t="f_masc">Viajo con mascota</span></label>
+<label class="fld full"><span data-t="f_msg">Algo más que debamos saber (opcional)</span><textarea id="f-msg" rows="3" style="resize:vertical"></textarea></label>
 <p id="aviso" class="full" role="status" hidden style="margin:0;padding:10px 14px;background:#fbeee0;border-left:3px solid #b5651d;border-radius:0 4px 4px 0;font-size:14px;color:#5a3a1a"></p>
 <div class="full">
-<div style="font-size:13px;font-weight:700;color:var(--suave);margin-bottom:6px">Tu mensaje</div>
+<div style="font-size:13px;font-weight:700;color:var(--suave);margin-bottom:6px" data-t="f_tu">Tu mensaje</div>
 <p id="preview" style="margin:0;padding:14px 16px;background:#fff;border:1px dashed #9aa4a3;border-radius:4px;font-size:15px;line-height:1.55;white-space:pre-line">Hola. Me gustaría consultar disponibilidad y precio en Apartamentos El Figo, para 2 adultos.</p>
 </div>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:12px">
-<a id="wa" href="https://wa.me/34616146753" target="_blank" rel="noopener" class="btn btn-osc" style="flex:1 1 200px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Enviar por WhatsApp</a>
-<a id="mail" href="mailto:apartamentoselfigo@gmail.com" class="btn" style="flex:1 1 200px;border:1.5px solid var(--osc);color:var(--osc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Enviar por correo</a>
+<a id="wa" href="https://wa.me/34616146753" target="_blank" rel="noopener" class="btn btn-osc" style="flex:1 1 200px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span data-t="f_wa">Enviar por WhatsApp</span></a>
+<a id="mail" href="mailto:apartamentoselfigo@gmail.com" class="btn" style="flex:1 1 200px;border:1.5px solid var(--osc);color:var(--osc)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-t="f_correo">Enviar por correo</span></a>
 </div>
-<p class="full" style="margin:0;font-size:13px;color:var(--suave)">Los botones abren WhatsApp o tu correo con el mensaje ya escrito. Esta web no guarda tus datos.</p>
+<p class="full" style="margin:0;font-size:13px;color:var(--suave)" data-t="f_pie">Los botones abren WhatsApp o tu correo con el mensaje ya escrito. Esta web no guarda tus datos.</p>
 </form>
 </div>
 </section>
@@ -403,16 +436,16 @@ h1,h2,h3{text-wrap:balance}
 <footer style="background:var(--osc);color:rgba(255,255,255,.8);font-size:14px">
 <div class="wrap" style="padding-block:48px 36px;display:flex;flex-wrap:wrap;gap:32px 56px;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:14px">
-<img src="img/logo/logo-blanco.svg" alt="El Figo · Apartamentos turísticos" width="160" height="120" style="align-self:flex-start">
+<img src="img/logo/logo-blanco.svg" alt="El Figo · Apartamentos turísticos" data-t-alt="logo_alt" width="160" height="120" style="align-self:flex-start">
 <span>Calle Amor de Dios 9 · 33740 Tapia de Casariego, Asturias</span>
 </div>
 <div style="flex:1 1 380px;min-width:0;max-width:560px;display:flex;flex-direction:column;gap:8px;font-size:13px">
-<span><strong style="color:#fff">El Figo 1</strong> · Registro autonómico VUT.7598.AS · NRA <span style="overflow-wrap:anywhere">ESFCTU00B03300500079868900000000000000000VUT.7598.AS2</span></span>
-<span><strong style="color:#fff">El Figo 2</strong> · Registro autonómico VUT.7597.AS · NRA <span style="overflow-wrap:anywhere">ESFCTU00003300500079869600000000000000000VUT.7597.AS3</span></span>
+<span><strong style="color:#fff">El Figo 1</strong> · <span data-t="pie_reg">Registro autonómico</span> VUT.7598.AS · NRA <span style="overflow-wrap:anywhere">ESFCTU00B03300500079868900000000000000000VUT.7598.AS2</span></span>
+<span><strong style="color:#fff">El Figo 2</strong> · <span data-t="pie_reg">Registro autonómico</span> VUT.7597.AS · NRA <span style="overflow-wrap:anywhere">ESFCTU00003300500079869600000000000000000VUT.7597.AS3</span></span>
 </div>
 </div>
 <div class="wrap" style="padding-block:16px 28px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px">
-<span>© Apartamentos El Figo</span><span>Aviso legal (pendiente)</span><span>Política de privacidad (pendiente)</span><span>Cookies (pendiente)</span>
+<span>© Apartamentos El Figo</span><span data-t="pie_legal">Aviso legal (pendiente)</span><span data-t="pie_priv">Política de privacidad (pendiente)</span><span data-t="pie_cookies">Cookies (pendiente)</span>
 </div>
 </footer>
 
@@ -424,33 +457,299 @@ h1,h2,h3{text-wrap:balance}
   const ymd = (s) => s.split('-').map(Number);
   const masDias = (s, n) => { const [y, m, d] = ymd(s); const t = new Date(y, m - 1, d + n); return iso(t.getFullYear(), t.getMonth(), t.getDate()); };
   const noches = (a, b) => { const [y1, m1, d1] = ymd(a), [y2, m2, d2] = ymd(b); return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 864e5); };
-  const fmt = (s) => (s ? s.split('-').reverse().join('/') : '');
   const esFecha = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
   const ahora = new Date();
   const HOY = iso(ahora.getFullYear(), ahora.getMonth(), ahora.getDate());
-  const eur = (x) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' }).format(Math.round(x)) + ' €';
+
+  /* ---------- Idiomas ----------
+     El español está escrito en el HTML. Cada texto lleva una clave (data-t, o data-t-alt / data-t-aria /
+     data-t-href para atributos) y aquí está su traducción al inglés. Para cambiar un texto en inglés,
+     busca su clave en EN. Los textos que se generan al usar el calendario y el formulario están en T. */
+  const EN = {
+    titulo: 'El Figo Apartments · Tapia de Casariego',
+    descripcion: 'Two apartments a short walk from the beach in Tapia de Casariego (Asturias, Spain), with three bedrooms and parking.',
+    prueba: 'Test version · not the final website yet',
+    logo_aria: 'El Figo Apartments, home',
+    logo_sub: 'APARTMENTS · TAPIA',
+    logo_alt: 'El Figo · Tourist apartments',
+    nav_aria: 'Sections',
+    nav_aptos: 'Apartments',
+    nav_ops: 'Reviews',
+    nav_entorno: 'Tapia and around',
+    nav_disp: 'Check availability',
+
+    hero_lugar: 'Tapia de Casariego · Asturias · Spain',
+    hero_h1: 'Two apartments a short walk from Tapia beach',
+    hero_p: 'Right in the centre of town, on a quiet street, 300 metres from the beach and with parking in the building itself. Each apartment has three bedrooms, a living room, a kitchen and a bathroom. El Figo 1 has a study to work from and El Figo 2, a terrace with sea views.',
+    hero_btn: 'See prices and availability',
+    hero_wa: 'WhatsApp +34 616 146 753',
+    nota_booking: '<strong>9.6</strong> and <strong>9.4</strong> out of 10 on Booking.com',
+    nota_airbnb: '<strong>5</strong> out of 5 on Airbnb',
+    alt_hero_g: 'Sea view over the rooftops of Tapia from the terrace of El Figo 2',
+    alt_hero_p: 'Living and dining room of El Figo 1 with wooden floors',
+    hero_pie: 'Views from the terrace of El Figo 2',
+
+    f1_h: 'Unbeatable location',
+    f1_p: 'The beach is 300 m away; the town centre and the supermarket, 200 m. You can walk everywhere.',
+    f2_h: 'Central but quiet',
+    f2_p: 'A residential street a stone’s throw from the harbour, the seafront and the restaurants.',
+    f3_h: 'Parking included',
+    f3_p: 'A garage space in the same building: arrive, park and forget about the car.',
+
+    alt_nos: 'Terrace of El Figo 2 with table, chairs and parasol, and the sea in the background',
+    nos_h: 'A family home by the Cantabrian Sea',
+    nos_p1: 'We’re Dani and Edu, two brothers who love the sea: surfing, fishing, sailing… We’ve renovated two flats in the building our grandfather built in Tapia, and we look after them as if they were our own home.',
+    nos_p2: 'We’ll tell you about our favourite spots in the area, and we’re just a WhatsApp message away for anything you need during your stay.',
+
+    ap_h: 'The apartments',
+    ap_p: 'Two flats in the same building, each with three bedrooms, a living and dining room, a fully equipped kitchen and a bathroom with a shower. Ideal for families and couples, and for working remotely by the sea. If you’re two families, you can book both.',
+    alt_f1_salon: 'Living and dining room of El Figo 1',
+    alt_dorm_doble: 'Main bedroom with a 150 cm bed',
+    alt_f1_twin: 'Bedroom with two 90 cm beds',
+    alt_f1_litera: 'Bedroom with a bunk bed',
+    alt_f1_cocina: 'Fully equipped kitchen',
+    alt_bano: 'Bathroom with shower',
+    alt_f2_vistas: 'Sea views from the terrace of El Figo 2',
+    alt_f2_terraza: 'Terrace with table and parasol',
+    alt_f2_salon: 'Living and dining room of El Figo 2',
+    alt_f2_cocina: 'Fully equipped kitchen with dishwasher',
+    nota_f1: 'Booking <strong>9.4</strong> out of 10 · Airbnb <strong>5</strong> out of 5',
+    nota_f2: 'Booking <strong>9.6</strong> out of 10 · Airbnb <strong>5</strong> out of 5',
+    f1_sub: 'Bright, with wooden floors and a balcony',
+    f2_sub: 'With a terrace and sea views',
+    d_pers: 'Up to 4 guests',
+    d_dorm: '3 bedrooms',
+    d_bano: '1 bathroom with shower',
+    d_garaje: 'Parking included',
+    lbl_camas: 'Beds',
+    lbl_equipo: 'Amenities',
+    camas: '150 cm bed in the main bedroom · two 90 cm beds · 90 cm bunk bed over a 135 cm bed.',
+    equipo_f1: 'Study to work from · kitchen with oven, induction hob, dishwasher, microwave, fridge, moka coffee pot and kitchenware · washing machine · gas heating · wifi · smart TV · hairdryer · bed linen and towels.',
+    equipo_f2: 'Furnished terrace with parasol and sea views · kitchen with oven, induction hob, dishwasher, microwave, fridge, moka coffee pot and kitchenware · washing machine · gas heating · wifi · smart TV · hairdryer · bed linen and towels.',
+    ver_f1: 'Check availability of El Figo 1',
+    ver_f2: 'Check availability of El Figo 2',
+    reg_f1: 'Registration VUT.7598.AS',
+    reg_f2: 'Registration VUT.7597.AS',
+
+    bs_h: 'Good to know',
+    bs_1: 'No smoking indoors',
+    bs_2: 'No parties or events',
+    bs_3: 'Quiet hours from 11 pm to 9 am',
+    bs_4: 'No cot or extra bed',
+    bs_5: 'Travelling with a pet? Ask us',
+
+    op_h: 'What our guests say',
+    op_n1: '9.6<small>out of 10</small>',
+    op_n2: '9.4<small>out of 10</small>',
+    op_n3: '5<small>out of 5</small>',
+    op_s1: 'Booking · El Figo 2 · 14 reviews',
+    op_s2: 'Booking · El Figo 1 · 12 reviews',
+    op_s3: 'Airbnb · both · 9 reviews',
+    op_q1: '“The apartment is ideal!! Really well located, it has everything you need, very, very clean and the views are a 10.”',
+    op_q2: '“The location: you can walk to the seafront, the beach and the centre. It had every kind of utensil and was spotlessly clean.”',
+    op_q3: '“Dani and Edu were lovely and reply super fast! We really appreciated the flexible check-in and check-out.”',
+    op_q4: '“The house is very comfortable, it has everything you could need. Renovated with taste and love. Very comfortable beds, we all slept well.”',
+    op_c3: '<strong>Alexia</strong> · Airbnb · El Figo 2 · October 2026',
+    op_nota: 'Real reviews published on Booking.com and Airbnb, translated from Spanish.',
+
+    en_h: 'Tapia and around',
+    en_p: 'A fishing town in western Asturias, with beaches within walking distance, a harbour and excellent seafood from the Cantabrian Sea. What our guests value most: the beach, the food and the many things to do nearby.',
+    dist_1: 'to the beach, on foot',
+    dist_2: 'to the town centre and the supermarket',
+    dist_3: 'by car to Asturias Airport (OVD)',
+    comer_h: 'Where to eat',
+    comer_p: 'La Terraza, Nordestada and El Pilón, our favourites in town.',
+    hacer_h: 'What to do',
+    hacer_p: 'Go surfing with the Escuela de Surf Picante.',
+    llegar_h: 'Getting here',
+    llegar_p: 'By car or by bus. When you arrive, the car stays in the garage.',
+    guia: 'See our full activity guide →',
+    guia_href: 'https://aptoselfigo.github.io/en/',
+    lugar_1: 'In the heart of town, 300 m away',
+    lugar_2: '15 minutes by car, just over the border in Galicia',
+    lugar_3: 'The largest beach in the area, with a surf school',
+    lugar_4: 'Nature reserve: dunes, marshes and peace and quiet',
+    lugar_5: 'Our favourite walk, under two hours',
+    lugar_6: 'One of the best-preserved pre-Roman hillforts',
+
+    cal_h: 'Availability and prices',
+    cal_p: 'Tap your arrival day and then your departure day: you’ll see the total price and the dates will go into your enquiry.',
+    tabs_aria: 'Apartment',
+    cal_prev: 'Previous months',
+    cal_next: 'Next months',
+    cal_cargando: 'Loading calendar…',
+    ley_libre: 'Available',
+    ley_ocupado: 'Booked',
+    ley_tus: 'Your dates',
+    cal_ir: 'Ask about these dates',
+    cal_nota: 'Price per night when booking directly with us, VAT and cleaning included. Longer stays also get a length-of-stay discount, shown in the total. We’ll confirm the price when we reply.',
+
+    co_h: 'Ask about dates and prices',
+    co_p: 'Send us your dates and we’ll reply with availability and the final price.',
+    co_tel: 'Phone and WhatsApp',
+    co_mail: 'Email',
+    co_dir: 'Address',
+    f_apto: 'Apartment',
+    op_cual: 'Either one',
+    op_f1: 'El Figo 1 · with balcony',
+    op_f2: 'El Figo 2 · with terrace and views',
+    op_dos: 'Both (up to 8 guests)',
+    f_lleg: 'Arrival',
+    f_sal: 'Departure',
+    f_ad: 'Adults',
+    f_ni: 'Children',
+    f_nom: 'Your name',
+    f_masc: 'I’m travelling with a pet',
+    f_msg: 'Anything else we should know (optional)',
+    f_tu: 'Your message',
+    f_wa: 'Send via WhatsApp',
+    f_correo: 'Send by email',
+    f_pie: 'The buttons open WhatsApp or your email with the message already written. This website doesn’t store your data.',
+
+    pie_reg: 'Regional registration',
+    pie_legal: 'Legal notice (pending)',
+    pie_priv: 'Privacy policy (pending)',
+    pie_cookies: 'Cookies (pending)',
+  };
+
+  const MESES = {
+    es: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
+    en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  };
+  const DOW = { es: ['L', 'M', 'X', 'J', 'V', 'S', 'D'], en: ['M', 'T', 'W', 'T', 'F', 'S', 'S'] };
+  let L = document.documentElement.lang === 'en' ? 'en' : 'es';
+
+  // Fechas: 18/03/2027 en español, 18 Mar 2027 en inglés. Precios: 1.311 € / €1,311.
+  const fmt = (s) => {
+    if (!s) return '';
+    const [y, m, d] = ymd(s);
+    return L === 'en' ? d + ' ' + MESES.en[m - 1].slice(0, 3) + ' ' + y : pad(d) + '/' + pad(m) + '/' + y;
+  };
+  const eur = (x) => {
+    const n = new Intl.NumberFormat(L === 'en' ? 'en-GB' : 'es-ES', { maximumFractionDigits: 0, useGrouping: 'always' }).format(Math.round(x));
+    return L === 'en' ? '€' + n : n + ' €';
+  };
+  const plural = (n, uno, varios) => n + ' ' + (n === 1 ? uno : varios);
+
+  const T = {
+    es: {
+      titulo: 'Apartamentos El Figo · Tapia de Casariego',
+      descripcion: 'Dos apartamentos a un paso de la playa de Tapia de Casariego (Asturias), con tres dormitorios y garaje.',
+      waHero: 'Hola, quería consultar disponibilidad en Apartamentos El Figo.',
+      asunto: 'Consulta de disponibilidad · Apartamentos El Figo',
+      msg: (o) => {
+        const donde = o.apto === 'Cualquiera' ? 'en Apartamentos El Figo'
+          : o.apto === 'Los dos' ? 'de los dos apartamentos (El Figo 1 y El Figo 2)' : 'en ' + o.apto;
+        let t = 'Hola' + (o.nom ? ', soy ' + o.nom : '') + '. Me gustaría consultar disponibilidad y precio ' + donde;
+        if (o.n > 0) t += ' del ' + fmt(o.ll) + ' al ' + fmt(o.sa) + ' (' + plural(o.n, 'noche', 'noches') + ')';
+        else if (o.ll) t += ' con llegada el ' + fmt(o.ll);
+        t += ', para ' + plural(o.ad, 'adulto', 'adultos');
+        if (o.ni > 0) t += ' y ' + plural(o.ni, 'niño', 'niños');
+        if (o.masc) t += ', con mascota';
+        return t + '.';
+      },
+      totalWeb: (x) => 'En la web me sale un total de ' + x + ' reservando directamente.',
+      fechaMal: 'La fecha de salida tiene que ser posterior a la de llegada.',
+      cap4: 'Cada apartamento admite hasta 4 personas. Para grupos más grandes, elige «Los dos».',
+      cap8: 'Entre los dos apartamentos caben hasta 8 personas.',
+      minimo: (n) => 'En esas fechas la estancia mínima es de ' + n + ' noches.',
+      diaAria: (d, m) => d + ' de ' + MESES.es[m],
+      ocupado: ', ocupado',
+      porNoche: ' por noche',
+      actualizado: (f) => 'Última actualización: ' + f,
+      noConectado: 'Calendario de prueba: aún no está conectado, así que todas las fechas salen libres.',
+      elegirLlegada: (a) => 'Elige el día de llegada en ' + a + '.',
+      llegada: (f, min) => 'Llegada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.'),
+      seleccion: (a, f1, f2, n) => a + ': del ' + f1 + ' al ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
+      sinPrecio: 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.',
+      precio: (total, ahorro, dto) => '<strong>' + total + '</strong> en total reservando directamente, IVA incluido<br>' +
+        'Ya lleva descontados ' + ahorro + ' por reservar sin plataformas' + (dto ? ', además del descuento por estancia larga.' : '.'),
+      ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la llegada.',
+      minimoCal: (n, prim) => 'En estas fechas la estancia mínima es de ' + n + ' noches. ' +
+        (prim ? 'Elige una salida a partir del ' + prim + '.' : 'Desde ese día no hay hueco suficiente: prueba otra llegada.'),
+      diaOcupado: 'Ese día está ocupado. Elige un día libre para llegar.',
+    },
+    en: {
+      titulo: EN.titulo,
+      descripcion: EN.descripcion,
+      waHero: 'Hello, I’d like to ask about availability at El Figo Apartments.',
+      asunto: 'Availability enquiry · El Figo Apartments',
+      msg: (o) => {
+        const donde = o.apto === 'Cualquiera' ? 'at El Figo Apartments'
+          : o.apto === 'Los dos' ? 'for both apartments (El Figo 1 and El Figo 2)' : 'for ' + o.apto;
+        let t = 'Hello' + (o.nom ? ', this is ' + o.nom : '') + '. I’d like to check availability and prices ' + donde;
+        if (o.n > 0) t += ' from ' + fmt(o.ll) + ' to ' + fmt(o.sa) + ' (' + plural(o.n, 'night', 'nights') + ')';
+        else if (o.ll) t += ', arriving on ' + fmt(o.ll);
+        t += ', for ' + plural(o.ad, 'adult', 'adults');
+        if (o.ni > 0) t += ' and ' + plural(o.ni, 'child', 'children');
+        if (o.masc) t += ', with a pet';
+        return t + '.';
+      },
+      totalWeb: (x) => 'The website shows a total of ' + x + ' when booking direct.',
+      fechaMal: 'The departure date must be after the arrival date.',
+      cap4: 'Each apartment sleeps up to 4 guests. For larger groups, choose “Both”.',
+      cap8: 'The two apartments together sleep up to 8 guests.',
+      minimo: (n) => 'The minimum stay for those dates is ' + n + ' nights.',
+      diaAria: (d, m) => d + ' ' + MESES.en[m],
+      ocupado: ', booked',
+      porNoche: ' per night',
+      actualizado: (f) => 'Last updated: ' + f,
+      noConectado: 'Test calendar: not connected yet, so all dates show as available.',
+      elegirLlegada: (a) => 'Choose your arrival day at ' + a + '.',
+      llegada: (f, min) => 'Arrival on ' + f + '. Now choose your departure day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.'),
+      seleccion: (a, f1, f2, n) => a + ': from ' + f1 + ' to ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
+      sinPrecio: 'Some of these nights don’t have a published price yet: we’ll give it to you when we reply.',
+      precio: (total, ahorro, dto) => '<strong>' + total + '</strong> in total booking direct, VAT included<br>' +
+        'You save ' + ahorro + ' by booking without a platform' + (dto ? ', on top of the long-stay discount.' : '.'),
+      ocupadasEntre: 'Some nights between those dates are booked. Choose another departure day or change your arrival.',
+      minimoCal: (n, prim) => 'The minimum stay for these dates is ' + n + ' nights. ' +
+        (prim ? 'Choose a departure day from ' + prim + ' onwards.' : 'There aren’t enough free nights from that day: try another arrival day.'),
+      diaOcupado: 'That day is booked. Choose an available day to arrive.',
+    },
+  };
+  const t = (k, ...a) => { const v = T[L][k]; return typeof v === 'function' ? v(...a) : v; };
+
+  // Guarda el texto español original de cada elemento y pone el del idioma elegido.
+  const ORIG = new WeakMap();
+  const CAMPOS = [['t', null], ['tAlt', 'alt'], ['tAria', 'aria-label'], ['tHref', 'href']];
+  function traducir() {
+    document.querySelectorAll('[data-t],[data-t-alt],[data-t-aria],[data-t-href]').forEach((el) => {
+      let o = ORIG.get(el);
+      if (!o) {
+        o = { html: el.innerHTML, alt: el.getAttribute('alt'), 'aria-label': el.getAttribute('aria-label'), href: el.getAttribute('href') };
+        ORIG.set(el, o);
+      }
+      for (const [campo, attr] of CAMPOS) {
+        const clave = el.dataset[campo];
+        if (!clave) continue;
+        const v = L === 'en' && clave in EN ? EN[clave] : null;
+        if (attr) el.setAttribute(attr, v === null ? o[attr] : v);
+        else el.innerHTML = v === null ? o.html : v;
+      }
+    });
+  }
 
   /* ---------- Precios (web/precios.json, generado desde la hoja de precios) ---------- */
   let P = null;
   function tramo(d) {
     if (!P) return null;
-    for (const t of P.tramos) if (t.desde <= d && d <= t.hasta) return t;
+    for (const r of P.tramos) if (r.desde <= d && d <= r.hasta) return r;
     return null;
   }
-  const precioNoche = (k, d) => { const t = tramo(d); return t ? t[k] * (1 - P.descuento_directo / 100) : null; };
+  const precioNoche = (k, d) => { const r = tramo(d); return r ? r[k] * (1 - P.descuento_directo / 100) : null; };
   // Cada noche, a su precio y con el descuento por duración de SU temporada (según las noches totales).
   // La estancia mínima es la más exigente de los tramos que toca.
   function estancia(k, a, b) {
     const n = noches(a, b);
     let base = 0, minimo = 1, sinPrecio = false, conDto = false, guarda = 0;
     for (let d = a; d < b && guarda++ < 400; d = masDias(d, 1)) {
-      const t = tramo(d);
-      if (!t) { sinPrecio = true; continue; }
-      if (t.minimo > minimo) minimo = t.minimo;
+      const r = tramo(d);
+      if (!r) { sinPrecio = true; continue; }
+      if (r.minimo > minimo) minimo = r.minimo;
       let pct = 0;
-      for (const r of t.dto || []) if (n >= r[0] && r[1] > pct) pct = r[1];
+      for (const x of r.dto || []) if (n >= x[0] && x[1] > pct) pct = x[1];
       if (pct > 0) conDto = true;
-      base += t[k] * (1 - pct / 100);
+      base += r[k] * (1 - pct / 100);
     }
     base += (P && P.limpieza && P.limpieza[k]) || 0;
     const directo = P ? base * (1 - P.descuento_directo / 100) : base;
@@ -464,10 +763,10 @@ h1,h2,h3{text-wrap:balance}
     for (const k of ks) {
       const e = estancia(k, a, b);
       if (e.sinPrecio) return null;
-      if (n < e.minimo) return { aviso: 'En esas fechas la estancia mínima es de ' + e.minimo + ' noches.' };
+      if (n < e.minimo) return { aviso: t('minimo', e.minimo) };
       total += e.directo;
     }
-    return { texto: 'En la web me sale un total de ' + eur(total) + ' reservando directamente.' };
+    return { texto: t('totalWeb', eur(total)) };
   }
 
   /* ---------- Formulario: arma el mensaje para WhatsApp y correo ---------- */
@@ -480,43 +779,33 @@ h1,h2,h3{text-wrap:balance}
     const ni = Math.max(0, parseInt(F.ni.value, 10) || 0);
     const n = ll && sa ? noches(ll, sa) : 0;
     let aviso = '';
-    if (ll && sa && n <= 0) aviso = 'La fecha de salida tiene que ser posterior a la de llegada.';
-    else if (apto !== 'Los dos' && ad + ni > 4) aviso = 'Cada apartamento admite hasta 4 personas. Para grupos más grandes, elige «Los dos».';
-    else if (ad + ni > 8) aviso = 'Entre los dos apartamentos caben hasta 8 personas.';
+    if (ll && sa && n <= 0) aviso = t('fechaMal');
+    else if (apto !== 'Los dos' && ad + ni > 4) aviso = t('cap4');
+    else if (ad + ni > 8) aviso = t('cap8');
 
-    const donde = apto === 'Cualquiera' ? 'en Apartamentos El Figo'
-      : apto === 'Los dos' ? 'de los dos apartamentos (El Figo 1 y El Figo 2)' : 'en ' + apto;
-    const nom = F.nom.value.trim();
-    let t = 'Hola' + (nom ? ', soy ' + nom : '') + '. Me gustaría consultar disponibilidad y precio ' + donde;
-    if (ll && sa && n > 0) t += ' del ' + fmt(ll) + ' al ' + fmt(sa) + ' (' + n + (n === 1 ? ' noche)' : ' noches)');
-    else if (ll) t += ' con llegada el ' + fmt(ll);
-    t += ', para ' + ad + (ad === 1 ? ' adulto' : ' adultos');
-    if (ni > 0) t += ' y ' + ni + (ni === 1 ? ' niño' : ' niños');
-    if (F.masc.checked) t += ', con mascota';
-    t += '.';
+    let txt = t('msg', { apto, nom: F.nom.value.trim(), ll, sa, n, ad, ni, masc: F.masc.checked });
     const pr = aviso ? null : precioConsulta(apto, ll, sa, n);
     if (pr && pr.aviso) aviso = pr.aviso;
-    if (pr && pr.texto) t += ' ' + pr.texto;
+    if (pr && pr.texto) txt += ' ' + pr.texto;
     const extra = F.msg.value.trim();
-    if (extra) t += '\n\n' + extra;
+    if (extra) txt += '\n\n' + extra;
 
-    $('#preview').textContent = t;
+    $('#preview').textContent = txt;
     const av = $('#aviso'); av.textContent = aviso; av.hidden = !aviso;
     const enc = encodeURIComponent;
-    $('#wa').href = 'https://wa.me/34616146753?text=' + enc(t);
-    $('#mail').href = 'mailto:apartamentoselfigo@gmail.com?subject=' + enc('Consulta de disponibilidad · Apartamentos El Figo') + '&body=' + enc(t);
+    $('#wa').href = 'https://wa.me/34616146753?text=' + enc(txt);
+    $('#mail').href = 'mailto:apartamentoselfigo@gmail.com?subject=' + enc(t('asunto')) + '&body=' + enc(txt);
   }
   Object.values(F).forEach((el) => { el.addEventListener('input', mensaje); el.addEventListener('change', mensaje); });
   $('#consulta').addEventListener('submit', (e) => e.preventDefault());
-  mensaje();
 
   /* ---------- Calendario de disponibilidad ---------- */
-  const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const NOMBRE = { figo1: 'El Figo 1', figo2: 'El Figo 2' };
   const RAW = 'https://raw.githubusercontent.com/aptoselfigo/aptoselfigo.github.io/main/web/';
   const FUENTES = [RAW + 'calendario.json', 'calendario.json'];
   const FUENTES_PRECIOS = [RAW + 'precios.json', 'precios.json'];
   let datos = { comprobado: null, conectado: {}, ocupado: { figo1: [], figo2: [] } };
+  let cargado = false;
   let tab = 'figo1', desfase = 0, sel = { a: null, b: null }, ocupados = new Set();
   const movil = window.matchMedia('(max-width: 640px)');
 
@@ -536,8 +825,8 @@ h1,h2,h3{text-wrap:balance}
     for (let i = 0; i < n; i++) {
       const base = new Date(ahora.getFullYear(), ahora.getMonth() + desfase + i, 1);
       const y = base.getFullYear(), m = base.getMonth();
-      html += '<div class="mes"><h3>' + MESES[m] + ' ' + y + '</h3><div class="dias">';
-      html += ['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d) => '<span class="dow" aria-hidden="true">' + d + '</span>').join('');
+      html += '<div class="mes"><h3>' + MESES[L][m] + ' ' + y + '</h3><div class="dias">';
+      html += DOW[L].map((d) => '<span class="dow" aria-hidden="true">' + d + '</span>').join('');
       html += '<span></span>'.repeat((base.getDay() + 6) % 7);
       const total = new Date(y, m + 1, 0).getDate();
       for (let d = 1; d <= total; d++) {
@@ -549,7 +838,7 @@ h1,h2,h3{text-wrap:balance}
         else if (sel.a && sel.b && k > sel.a && k < sel.b) c += ' ent';
         const pn = !pasado && !ocu ? precioNoche(tab, k) : null;
         html += '<button type="button" class="' + c + '" data-d="' + k + '"' + (pasado ? ' disabled' : '') +
-          ' aria-label="' + d + ' de ' + MESES[m] + (ocu ? ', ocupado' : '') + (pn ? ', ' + eur(pn) + ' por noche' : '') + '">' +
+          ' aria-label="' + t('diaAria', d, m) + (ocu ? t('ocupado') : '') + (pn ? ', ' + eur(pn) + t('porNoche') : '') + '">' +
           d + (pn ? '<small aria-hidden="true">' + eur(pn) + '</small>' : '') + '</button>';
       }
       html += '</div></div>';
@@ -560,13 +849,14 @@ h1,h2,h3{text-wrap:balance}
   }
 
   function estado() {
+    if (!cargado) return;
     const conectado = datos.conectado && datos.conectado[tab];
     $('#cal-estado').textContent = conectado
-      ? (esFecha(datos.comprobado) ? 'Última actualización: ' + fmt(datos.comprobado) : '')
-      : 'Calendario de prueba: aún no está conectado, así que todas las fechas salen libres.';
+      ? (esFecha(datos.comprobado) ? t('actualizado', fmt(datos.comprobado)) : '')
+      : t('noConectado');
   }
 
-  function textoSel(t) { $('#cal-sel').textContent = t; }
+  function textoSel(x) { $('#cal-sel').textContent = x; }
 
   // Primer día de salida que cumple la estancia mínima sin pisar noches ocupadas.
   function primeraSalida(a) {
@@ -581,22 +871,19 @@ h1,h2,h3{text-wrap:balance}
   function mostrarSel() {
     const pr = $('#cal-precio');
     pr.hidden = true; $('#cal-ir').hidden = true;
-    if (!sel.a) { textoSel('Elige el día de llegada en ' + NOMBRE[tab] + '.'); return; }
+    if (!sel.a) { textoSel(t('elegirLlegada', NOMBRE[tab])); return; }
     if (!sel.b) {
-      const t = tramo(sel.a);
-      textoSel('Llegada el ' + fmt(sel.a) + '. Ahora elige el día de salida' + (t && t.minimo > 1 ? ' (mínimo ' + t.minimo + ' noches).' : '.'));
+      const r = tramo(sel.a);
+      textoSel(t('llegada', fmt(sel.a), r ? r.minimo : 1));
       return;
     }
-    const n = noches(sel.a, sel.b);
-    textoSel(NOMBRE[tab] + ': del ' + fmt(sel.a) + ' al ' + fmt(sel.b) + ', ' + n + (n === 1 ? ' noche.' : ' noches.'));
+    textoSel(t('seleccion', NOMBRE[tab], fmt(sel.a), fmt(sel.b), noches(sel.a, sel.b)));
     $('#cal-ir').hidden = false;
     if (!P) return;
     const e = estancia(tab, sel.a, sel.b);
     pr.hidden = false;
-    if (e.sinPrecio) { pr.textContent = 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.'; return; }
-    pr.innerHTML = '<strong>' + eur(e.directo) + '</strong> en total reservando directamente, IVA incluido<br>' +
-      'Ya lleva descontados ' + eur(e.plataforma - e.directo) + ' por reservar sin plataformas' +
-      (e.conDto ? ', además del descuento por estancia larga.' : '.');
+    if (e.sinPrecio) { pr.textContent = t('sinPrecio'); return; }
+    pr.innerHTML = t('precio', eur(e.directo), eur(e.plataforma - e.directo), e.conDto);
   }
 
   function elegirTab(k) {
@@ -611,15 +898,11 @@ h1,h2,h3{text-wrap:balance}
     if (!b || b.disabled) return;
     const k = b.dataset.d;
     if (sel.a && !sel.b && k > sel.a) {
-      if (!libre(sel.a, k)) {
-        textoSel('Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la llegada.');
-        return;
-      }
-      const e = P ? estancia(tab, sel.a, k) : null;
-      if (e && e.n < e.minimo) {
+      if (!libre(sel.a, k)) { textoSel(t('ocupadasEntre')); return; }
+      const est = P ? estancia(tab, sel.a, k) : null;
+      if (est && est.n < est.minimo) {
         const prim = primeraSalida(sel.a);
-        textoSel('En estas fechas la estancia mínima es de ' + e.minimo + ' noches. ' +
-          (prim ? 'Elige una salida a partir del ' + fmt(prim) + '.' : 'Desde ese día no hay hueco suficiente: prueba otra llegada.'));
+        textoSel(t('minimoCal', est.minimo, prim ? fmt(prim) : null));
         return;
       }
       sel.b = k;
@@ -627,7 +910,7 @@ h1,h2,h3{text-wrap:balance}
     } else if (!ocupados.has(k)) {
       sel = { a: k, b: null };
     } else {
-      textoSel('Ese día está ocupado. Elige un día libre para llegar.');
+      textoSel(t('diaOcupado'));
       return;
     }
     mostrarSel(); pintar();
@@ -638,7 +921,24 @@ h1,h2,h3{text-wrap:balance}
   document.querySelectorAll('[data-ver]').forEach((a) => a.addEventListener('click', () => elegirTab(a.dataset.ver)));
   movil.addEventListener('change', pintar);
 
-  calcularOcupados(); pintar();
+  /* ---------- Cambio de idioma ---------- */
+  function idioma(l, guardar) {
+    L = l === 'en' ? 'en' : 'es';
+    document.documentElement.lang = L;
+    traducir();
+    document.title = t('titulo');
+    const md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute('content', t('descripcion'));
+    $('#wa-hero').href = 'https://wa.me/34616146753?text=' + encodeURIComponent(t('waHero'));
+    document.querySelectorAll('[data-idioma]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.idioma === L)));
+    if (guardar) { try { localStorage.setItem('elfigo-idioma', L); } catch (_) { /* sin almacenamiento */ } }
+    pintar(); estado(); mostrarSel(); mensaje();
+    document.documentElement.classList.remove('i18n-espera');
+  }
+  document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => idioma(b.dataset.idioma, true)));
+
+  calcularOcupados(); idioma(L, false);
+
   async function cargar(fuentes, valido) {
     for (const url of fuentes) {
       try {
@@ -653,11 +953,12 @@ h1,h2,h3{text-wrap:balance}
   (async () => {
     const j = await cargar(FUENTES, (x) => x && x.ocupado);
     if (j) datos = j;
+    cargado = true;
     calcularOcupados(); pintar(); estado();
   })();
   (async () => {
     const j = await cargar(FUENTES_PRECIOS, (x) => x && typeof x.descuento_directo === 'number' && Array.isArray(x.tramos) &&
-      x.tramos.every((t) => esFecha(t.desde) && esFecha(t.hasta) && t.figo1 > 0 && t.figo2 > 0 && Array.isArray(t.dto)));
+      x.tramos.every((r) => esFecha(r.desde) && esFecha(r.hasta) && r.figo1 > 0 && r.figo2 > 0 && Array.isArray(r.dto)));
     if (!j) return;
     P = j;
     $('#cal-nota').hidden = false;
