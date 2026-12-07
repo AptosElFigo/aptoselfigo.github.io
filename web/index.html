@@ -423,7 +423,7 @@ h1,h2,h3{text-wrap:balance}
 </div>
 <a href="#contacto" id="cal-ir" class="btn btn-osc" hidden data-t="cal_ir">Consultar estas fechas</a>
 </div>
-<p id="cal-nota" class="cal-nota" hidden data-t="cal_nota">Precio por noche reservando directamente con nosotros, IVA y limpieza incluidos. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
+<p id="cal-nota" class="cal-nota" hidden data-t="cal_nota">Precio por noche, IVA y limpieza incluidos. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
 </section>
 
 <!-- CONTACTO -->
@@ -628,7 +628,7 @@ h1,h2,h3{text-wrap:balance}
     ley_ocupado: 'Booked',
     ley_tus: 'Your dates',
     cal_ir: 'Ask about these dates',
-    cal_nota: 'Price per night when booking directly with us, VAT and cleaning included. Longer stays also get a length-of-stay discount, shown in the total. We’ll confirm the price when we reply.',
+    cal_nota: 'Price per night, VAT and cleaning included. Longer stays also get a length-of-stay discount, shown in the total. We’ll confirm the price when we reply.',
 
     co_h: 'Ask about dates and prices',
     co_p: 'Send us your dates and we’ll reply with availability and the final price.',
@@ -694,7 +694,7 @@ h1,h2,h3{text-wrap:balance}
         if (o.masc) t += ', con mascota';
         return t + '.';
       },
-      totalWeb: (x) => 'En la web me sale un total de ' + x + ' reservando directamente.',
+      totalWeb: (x) => 'En la web me sale un total de ' + x + '.',
       fechaMal: 'La fecha de salida tiene que ser posterior a la de llegada.',
       cap4: 'Cada apartamento admite hasta 4 personas. Para grupos más grandes, elige «Los dos».',
       cap8: 'Entre los dos apartamentos caben hasta 8 personas.',
@@ -708,8 +708,8 @@ h1,h2,h3{text-wrap:balance}
       llegada: (f, min) => 'Llegada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.'),
       seleccion: (a, f1, f2, n) => a + ': del ' + f1 + ' al ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
       sinPrecio: 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.',
-      precio: (total, ahorro, dto) => '<strong>' + total + '</strong> en total reservando directamente, IVA incluido<br>' +
-        'Ya lleva descontados ' + ahorro + ' por reservar sin plataformas' + (dto ? ', además del descuento por estancia larga.' : '.'),
+      precio: (total, dto) => '<strong>' + total + '</strong> en total, IVA y limpieza incluidos.' +
+        (dto ? '<br>Incluye el descuento por estancia larga.' : ''),
       ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la llegada.',
       minimoCal: (n, prim) => 'En estas fechas la estancia mínima es de ' + n + ' noches. ' +
         (prim ? 'Elige una salida a partir del ' + prim + '.' : 'Desde ese día no hay hueco suficiente: prueba otra llegada.'),
@@ -731,7 +731,7 @@ h1,h2,h3{text-wrap:balance}
         if (o.masc) t += ', with a pet';
         return t + '.';
       },
-      totalWeb: (x) => 'The website shows a total of ' + x + ' when booking direct.',
+      totalWeb: (x) => 'The website shows a total of ' + x + '.',
       fechaMal: 'The departure date must be after the arrival date.',
       cap4: 'Each apartment sleeps up to 4 guests. For larger groups, choose “Both”.',
       cap8: 'The two apartments together sleep up to 8 guests.',
@@ -745,8 +745,8 @@ h1,h2,h3{text-wrap:balance}
       llegada: (f, min) => 'Arrival on ' + f + '. Now choose your departure day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.'),
       seleccion: (a, f1, f2, n) => a + ': from ' + f1 + ' to ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
       sinPrecio: 'Some of these nights don’t have a published price yet: we’ll give it to you when we reply.',
-      precio: (total, ahorro, dto) => '<strong>' + total + '</strong> in total booking direct, VAT included<br>' +
-        'You save ' + ahorro + ' by booking without a platform' + (dto ? ', on top of the long-stay discount.' : '.'),
+      precio: (total, dto) => '<strong>' + total + '</strong> in total, VAT and cleaning included.' +
+        (dto ? '<br>Includes the long-stay discount.' : ''),
       ocupadasEntre: 'Some nights between those dates are booked. Choose another departure day or change your arrival.',
       minimoCal: (n, prim) => 'The minimum stay for these dates is ' + n + ' nights. ' +
         (prim ? 'Choose a departure day from ' + prim + ' onwards.' : 'There aren’t enough free nights from that day: try another arrival day.'),
@@ -929,7 +929,7 @@ h1,h2,h3{text-wrap:balance}
     const e = estancia(tab, sel.a, sel.b);
     pr.hidden = false;
     if (e.sinPrecio) { pr.textContent = t('sinPrecio'); return; }
-    pr.innerHTML = t('precio', eur(e.directo), eur(e.plataforma - e.directo), e.conDto);
+    pr.innerHTML = t('precio', eur(e.directo), e.conDto);
   }
 
   function elegirTab(k) {
