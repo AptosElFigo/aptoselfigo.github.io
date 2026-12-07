@@ -3,9 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* La dirección de la web es https://elfigo.es: la antigua (aptoselfigo.github.io/web) y www.elfigo.es llevan allí. */
+if (/(^|\.)github\.io$|^www\.elfigo\.es$/.test(location.hostname)) location.replace('https://elfigo.es/' + location.search + location.hash);
+</script>
 <meta name="robots" content="noindex, nofollow">
 <title>Apartamentos El Figo · Tapia de Casariego</title>
 <meta name="description" content="Dos apartamentos a un paso de la playa de Tapia de Casariego (Asturias), con tres dormitorios y garaje.">
+<link rel="canonical" href="https://elfigo.es/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apartamentos El Figo">
+<meta property="og:title" content="Apartamentos El Figo · Tapia de Casariego">
+<meta property="og:description" content="Dos apartamentos a un paso de la playa de Tapia de Casariego (Asturias), con tres dormitorios y garaje.">
+<meta property="og:url" content="https://elfigo.es/">
+<meta property="og:image" content="https://elfigo.es/img/f2-vistas.jpg">
+<meta property="og:image:width" content="811">
+<meta property="og:image:height" content="607">
+<meta property="og:image:alt" content="Vista del mar sobre los tejados de Tapia desde la terraza de El Figo 2">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
 <link rel="icon" href="img/logo/ojo.svg" type="image/svg+xml">
 <link rel="icon" href="img/logo/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
@@ -34,9 +50,42 @@
   }
 })();
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/playfair-display-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fuentes.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  "name": "Apartamentos El Figo",
+  "alternateName": "El Figo Apartments",
+  "description": "Dos apartamentos turísticos en el centro de Tapia de Casariego (Asturias), a 300 metros de la playa, con tres dormitorios y garaje en el propio edificio.",
+  "url": "https://elfigo.es/",
+  "logo": "https://elfigo.es/img/logo/apple-touch-icon.png",
+  "image": ["https://elfigo.es/img/f2-vistas.jpg", "https://elfigo.es/img/f1-salon.jpg", "https://elfigo.es/img/f2-salon.jpg"],
+  "telephone": "+34 616 146 753",
+  "email": "apartamentoselfigo@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Calle Amor de Dios 9",
+    "postalCode": "33740",
+    "addressLocality": "Tapia de Casariego",
+    "addressRegion": "Asturias",
+    "addressCountry": "ES"
+  },
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "Garaje en el edificio", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Wifi", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Cocina equipada", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Lavadora", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "Calefacción", "value": true}
+  ],
+  "containsPlace": [
+    {"@type": "Apartment", "name": "El Figo 1", "numberOfBedrooms": 3, "numberOfBathroomsTotal": 1, "description": "Tres dormitorios, salón, cocina, baño y despacho para trabajar. Registro VUT.7598.AS."},
+    {"@type": "Apartment", "name": "El Figo 2", "numberOfBedrooms": 3, "numberOfBathroomsTotal": 1, "description": "Tres dormitorios, salón, cocina, baño y terraza con vistas al mar. Registro VUT.7597.AS."}
+  ]
+}
+</script>
 <style>
 /* Apartamentos El Figo · web (versión de prueba)
    Colores del logotipo: turquesa #3ED6CA y gris oscuro #262C2C, con arena de fondo.
@@ -445,7 +494,7 @@ h1,h2,h3{text-wrap:balance}
 </div>
 </div>
 <div class="wrap" style="padding-block:16px 28px;border-top:1px solid rgba(255,255,255,.15);display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px">
-<span>© Apartamentos El Figo</span><span data-t="pie_legal">Aviso legal (pendiente)</span><span data-t="pie_priv">Política de privacidad (pendiente)</span><span data-t="pie_cookies">Cookies (pendiente)</span>
+<span>© Apartamentos El Figo</span><a href="legal/#aviso" data-t="pie_legal" style="color:inherit">Aviso legal</a><a href="legal/#privacidad" data-t="pie_priv" style="color:inherit">Política de privacidad</a><a href="legal/#cookies" data-t="pie_cookies" style="color:inherit">Cookies</a>
 </div>
 </footer>
 
@@ -607,9 +656,9 @@ h1,h2,h3{text-wrap:balance}
     f_pie: 'The buttons open WhatsApp or your email with the message already written. This website doesn’t store your data.',
 
     pie_reg: 'Regional registration',
-    pie_legal: 'Legal notice (pending)',
-    pie_priv: 'Privacy policy (pending)',
-    pie_cookies: 'Cookies (pending)',
+    pie_legal: 'Legal notice',
+    pie_priv: 'Privacy policy',
+    pie_cookies: 'Cookies',
   };
 
   const MESES = {
