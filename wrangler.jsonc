@@ -1,0 +1,10 @@
+// Publicación de la web de Apartamentos El Figo en Cloudflare (Workers con archivos estáticos).
+// Cloudflare publica solo la carpeta web/ cada vez que hay un cambio en la rama main.
+// La guía de actividades (raíz del repositorio) sigue en GitHub Pages: esto no la toca.
+{
+  "name": "elfigo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web"
+  }
+}
