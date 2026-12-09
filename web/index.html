@@ -707,7 +707,8 @@ h1,h2,h3{text-wrap:balance}
       llegada: (f, min) => 'Llegada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.'),
       seleccion: (a, f1, f2, n) => a + ': del ' + f1 + ' al ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
       sinPrecio: 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.',
-      precio: (total, dto) => '<strong>' + total + '</strong> en total, IVA y limpieza incluidos.' +
+      // Más de 30 noches: estancia exenta de IVA, así que el texto no lo menciona.
+      precio: (total, dto, n) => '<strong>' + total + '</strong> en total, ' + (n > 30 ? 'limpieza incluida.' : 'IVA y limpieza incluidos.') +
         (dto ? '<br>Incluye el descuento por estancia larga.' : ''),
       ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la llegada.',
       minimoCal: (n, prim) => 'En estas fechas la estancia mínima es de ' + n + ' noches. ' +
@@ -744,7 +745,7 @@ h1,h2,h3{text-wrap:balance}
       llegada: (f, min) => 'Arrival on ' + f + '. Now choose your departure day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.'),
       seleccion: (a, f1, f2, n) => a + ': from ' + f1 + ' to ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
       sinPrecio: 'Some of these nights don’t have a published price yet: we’ll give it to you when we reply.',
-      precio: (total, dto) => '<strong>' + total + '</strong> in total, VAT and cleaning included.' +
+      precio: (total, dto, n) => '<strong>' + total + '</strong> in total, ' + (n > 30 ? 'cleaning included.' : 'VAT and cleaning included.') +
         (dto ? '<br>Includes the long-stay discount.' : ''),
       ocupadasEntre: 'Some nights between those dates are booked. Choose another departure day or change your arrival.',
       minimoCal: (n, prim) => 'The minimum stay for these dates is ' + n + ' nights. ' +
@@ -928,7 +929,7 @@ h1,h2,h3{text-wrap:balance}
     const e = estancia(tab, sel.a, sel.b);
     pr.hidden = false;
     if (e.sinPrecio) { pr.textContent = t('sinPrecio'); return; }
-    pr.innerHTML = t('precio', eur(e.directo), e.conDto);
+    pr.innerHTML = t('precio', eur(e.directo), e.conDto, e.n);
   }
 
   function elegirTab(k) {
