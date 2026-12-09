@@ -11,7 +11,7 @@
   {"desde": "2027-03-29", "hasta": "2027-05-27", "figo1": 196, "figo2": 214, "minimo": 2, "temporada": "Baja", "dto": [[7, 60], [14, 65], [21, 70], [28, 75], [42, 77]]},
   {"desde": "2027-05-28", "hasta": "2027-06-30", "figo1": 208, "figo2": 227, "minimo": 3, "temporada": "Media", "dto": [[6, 40], [14, 50], [21, 60], [28, 70], [42, 75]]},
   {"desde": "2027-07-01", "hasta": "2027-07-15", "figo1": 225, "figo2": 246, "minimo": 5, "temporada": "Alta", "dto": [[7, 5], [14, 5]]},
-  {"desde": "2027-07-16", "hasta": "2027-08-31", "figo1": 243, "figo2": 265, "minimo": 7, "temporada": "Super alta", "dto": [[14, 5]]},
+  {"desde": "2027-07-16", "hasta": "2027-08-31", "figo1": 243, "figo2": 265, "minimo": 7, "temporada": "Super alta", "dto": [[14, 10]]},
   {"desde": "2027-09-01", "hasta": "2027-09-11", "figo1": 208, "figo2": 227, "minimo": 3, "temporada": "Media", "dto": [[6, 40], [14, 50], [21, 60], [28, 70], [42, 75]]},
   {"desde": "2027-09-12", "hasta": "2027-12-02", "figo1": 196, "figo2": 214, "minimo": 2, "temporada": "Baja", "dto": [[7, 60], [14, 65], [21, 70], [28, 75], [42, 77]]},
   {"desde": "2027-12-03", "hasta": "2027-12-11", "figo1": 208, "figo2": 227, "minimo": 3, "temporada": "Media", "dto": [[6, 40], [14, 50], [21, 60], [28, 70], [42, 75]]},
