@@ -961,8 +961,8 @@ h1,h2,h3{text-wrap:balance}
     }
     mostrarSel(); pintar();
   });
-  $('#cal-prev').addEventListener('click', () => { desfase = Math.max(0, desfase - (movil.matches ? 1 : 2)); pintar(); });
-  $('#cal-next').addEventListener('click', () => { desfase = Math.min(16, desfase + (movil.matches ? 1 : 2)); pintar(); });
+  $('#cal-prev').addEventListener('click', () => { desfase = Math.max(0, desfase - 1); pintar(); });
+  $('#cal-next').addEventListener('click', () => { desfase = Math.min(16, desfase + 1); pintar(); });
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => elegirTab(b.dataset.k)));
   document.querySelectorAll('[data-ver]').forEach((a) => a.addEventListener('click', () => elegirTab(a.dataset.ver)));
   movil.addEventListener('change', pintar);
