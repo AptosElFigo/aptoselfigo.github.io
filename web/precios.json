@@ -3,8 +3,8 @@
  "limpieza": {"figo1": 0, "figo2": 0},
  "tramos": [
   {"desde": "2026-12-01", "hasta": "2026-12-22", "figo1": 186, "figo2": 186, "minimo": 2, "temporada": "Baja", "dto": [[7, 60], [14, 65], [21, 70], [28, 75], [42, 77]]},
-  {"desde": "2026-12-23", "hasta": "2026-12-31", "figo1": 196, "figo2": 196, "minimo": 3, "temporada": "Navidad y Semana Santa", "dto": [[5, 15]]},
-  {"desde": "2027-01-01", "hasta": "2027-01-05", "figo1": 196, "figo2": 196, "minimo": 3, "temporada": "Navidad y Semana Santa", "dto": [[5, 15]]},
+  {"desde": "2026-12-23", "hasta": "2026-12-31", "figo1": 188, "figo2": 196, "minimo": 3, "temporada": "Navidad y Semana Santa", "dto": [[5, 15]]},
+  {"desde": "2027-01-01", "hasta": "2027-01-05", "figo1": 188, "figo2": 196, "minimo": 3, "temporada": "Navidad y Semana Santa", "dto": [[5, 15]]},
   {"desde": "2027-01-06", "hasta": "2027-02-28", "figo1": 186, "figo2": 186, "minimo": 2, "temporada": "Baja", "dto": [[7, 60], [14, 65], [21, 70], [28, 75], [42, 77]]},
   {"desde": "2027-03-01", "hasta": "2027-03-18", "figo1": 196, "figo2": 214, "minimo": 2, "temporada": "Baja", "dto": [[7, 60], [14, 65], [21, 70], [28, 75], [42, 77]]},
   {"desde": "2027-03-19", "hasta": "2027-03-28", "figo1": 202, "figo2": 220, "minimo": 3, "temporada": "Navidad y Semana Santa", "dto": [[5, 15]]},
