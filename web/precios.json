@@ -1,5 +1,5 @@
 {
- "descuento_directo": 18.76,
+ "descuento_directo": 12,
  "limpieza": {"figo1": 0, "figo2": 0},
  "tramos": [
   {"desde": "2026-12-01", "hasta": "2026-12-22", "figo1": 186, "figo2": 186, "minimo": 2, "temporada": "Baja", "dto": [[7, 60], [14, 65], [21, 70], [28, 75], [42, 77]]},
