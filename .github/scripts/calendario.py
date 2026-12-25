@@ -1,8 +1,9 @@
 """Actualiza web/calendario.json con las noches ocupadas de El Figo 1 y El Figo 2.
 
-Lee los enlaces de exportación de calendario (iCal) de Airbnb y Booking desde dos
-secretos del repositorio: ICAL_FIGO1 e ICAL_FIGO2. Cada secreto puede llevar uno o
-varios enlaces, uno por línea (p. ej. el de Airbnb y el de Booking del mismo piso).
+Lee los enlaces de exportación de calendario (iCal) desde secretos del repositorio:
+ICAL_FIGO1 e ICAL_FIGO2 (Airbnb) e ICAL_FIGO1_BOOKING e ICAL_FIGO2_BOOKING (Booking).
+Hacen falta los de Booking porque Airbnb no incluye en su exportación lo que importa
+de Booking. Cada secreto puede llevar uno o varios enlaces, uno por línea.
 
 Solo se guardan fechas: nada de nombres, teléfonos ni enlaces de reservas.
 """
@@ -15,7 +16,7 @@ import urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SALIDA = os.path.join(RAIZ, "web", "calendario.json")
-APARTAMENTOS = {"figo1": "ICAL_FIGO1", "figo2": "ICAL_FIGO2"}
+APARTAMENTOS = {"figo1": ["ICAL_FIGO1", "ICAL_FIGO1_BOOKING"], "figo2": ["ICAL_FIGO2", "ICAL_FIGO2_BOOKING"]}
 MESES_VISTA = 18
 
 
@@ -74,10 +75,10 @@ def main():
     alguno = False
     fallos = 0
 
-    for clave, secreto in APARTAMENTOS.items():
-        urls = [u.strip() for u in os.environ.get(secreto, "").split() if u.strip().startswith("http")]
+    for clave, secretos in APARTAMENTOS.items():
+        urls = [u.strip() for s in secretos for u in os.environ.get(s, "").split() if u.strip().startswith("http")]
         if not urls:
-            print(f"{clave}: sin enlaces en el secreto {secreto}; se deja como estaba")
+            print(f"{clave}: sin enlaces en los secretos {', '.join(secretos)}; se deja como estaba")
             datos["conectado"].setdefault(clave, False)
             datos["ocupado"].setdefault(clave, [])
             continue
@@ -93,7 +94,7 @@ def main():
             datos["ocupado"][clave] = fusionar(rangos, hoy, limite)
             datos["conectado"][clave] = True
             alguno = True
-            print(f"{clave}: {len(datos['ocupado'][clave])} periodos ocupados")
+            print(f"{clave}: {len(urls)} calendario(s) leído(s), {len(datos['ocupado'][clave])} periodos ocupados")
 
     if alguno:
         datos["comprobado"] = hoy.isoformat()

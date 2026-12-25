@@ -33,6 +33,8 @@ jobs:
         env:
           ICAL_FIGO1: ${{ secrets.ICAL_FIGO1 }}
           ICAL_FIGO2: ${{ secrets.ICAL_FIGO2 }}
+          ICAL_FIGO1_BOOKING: ${{ secrets.ICAL_FIGO1_BOOKING }}
+          ICAL_FIGO2_BOOKING: ${{ secrets.ICAL_FIGO2_BOOKING }}
 
       - name: Leer la hoja de precios
         if: always()
