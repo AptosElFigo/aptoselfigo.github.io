@@ -293,7 +293,7 @@ h1,h2,h3{text-wrap:balance}
 <section style="background:var(--arena)">
 <div class="wrap" style="padding-block:32px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 32px;font-size:15px">
 <strong class="serif" style="font-style:italic;font-size:20px;color:var(--tur-osc)" data-t="bs_h">Bueno saber</strong>
-<span data-t="bs_1">No se fuma dentro</span><span data-t="bs_2">Sin fiestas ni eventos</span><span data-t="bs_3">Silencio de 23:00 a 9:00</span><span data-t="bs_5">¿Vienes con mascota? Pregúntanos</span>
+<span data-t="bs_6">Entrada desde las 17:00 y salida hasta las 11:00</span><span data-t="bs_1">No se fuma dentro</span><span data-t="bs_2">Sin fiestas ni eventos</span><span data-t="bs_3">Silencio de 23:00 a 9:00</span><span data-t="bs_5">¿Vienes con mascota? Pregúntanos</span>
 </div>
 </section>
 
@@ -389,11 +389,17 @@ h1,h2,h3{text-wrap:balance}
 .dia.pas{background:transparent;color:#a3acab;cursor:default;box-shadow:none}
 .dia.sel{background:var(--tur);color:var(--osc);font-weight:700;text-decoration:none}
 .dia.ent{background:var(--tur-cl)}
+/* Día de entrada: solo el triángulo inferior derecho. Día de salida: solo el superior izquierdo. */
+.dia.sel-e{background:linear-gradient(to bottom right,#fff 50%,var(--tur) 50.5%)}
+.dia.sel-s small{font-weight:400}
+.dia.sel-s{background:linear-gradient(to bottom right,var(--tur) 49.5%,#fff 50%)}
+.dia.sel-s.ocu{background:linear-gradient(to bottom right,var(--tur) 49.5%,#e6e9e8 50%)}
 .leyenda{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--suave);margin-top:16px}
 .leyenda i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px}
 .cal-pie{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;background:#fff;border:1px solid var(--linea);border-radius:6px}
 #cal-precio{margin:8px 0 0;font-size:15px;color:var(--suave)}
 #cal-precio strong{font-size:24px;color:var(--osc);font-family:'Playfair Display',Georgia,serif;font-weight:600}
+.cal-hora{margin:10px 0 0;font-size:14px;color:var(--suave)}
 .cal-nota{margin:14px 0 0;font-size:14px;color:var(--suave);max-width:62em}
 @media (max-width:640px){.meses{grid-template-columns:minmax(0,1fr)}.dia small{font-size:10.5px}}
 </style>
@@ -402,7 +408,7 @@ h1,h2,h3{text-wrap:balance}
 <div style="min-width:0">
 <h2 class="titulo" data-t="cal_h">Disponibilidad y precios</h2>
 <div class="raya"></div>
-<p style="margin:0;font-size:17px;color:var(--suave);max-width:36em" data-t="cal_p">Pulsa el día de llegada y después el de salida: verás el precio total y las fechas pasarán a tu consulta.</p>
+<p style="margin:0;font-size:17px;color:var(--suave);max-width:36em" data-t="cal_p">Pulsa el día de entrada y después el de salida: verás el precio total y las fechas pasarán a tu consulta.</p>
 </div>
 <div class="tabs" role="tablist" aria-label="Apartamento" data-t-aria="tabs_aria">
 <button class="tab" role="tab" id="tab-figo1" aria-selected="true" data-k="figo1">El Figo 1</button>
@@ -415,11 +421,12 @@ h1,h2,h3{text-wrap:balance}
 <button class="flecha" id="cal-next" aria-label="Meses siguientes" data-t-aria="cal_next">›</button>
 </div>
 <div class="meses" id="cal-meses" role="tabpanel" aria-labelledby="tab-figo1"></div>
-<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_libre">Libre</span></span><span><i style="background:#e6e9e8"></i><span data-t="ley_ocupado">Ocupado</span></span><span><i style="background:var(--tur)"></i><span data-t="ley_tus">Tus fechas</span></span></div>
+<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_libre">Libre</span></span><span><i style="background:#e6e9e8"></i><span data-t="ley_ocupado">Ocupado</span></span><span><i style="background:linear-gradient(to bottom right,#fff 50%,var(--tur) 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_entrada">Entrada</span></span><span><i style="background:var(--tur-cl)"></i><span data-t="ley_tus">Tus noches</span></span><span><i style="background:linear-gradient(to bottom right,var(--tur) 50%,#fff 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_salida">Salida</span></span></div>
 <div class="cal-pie">
 <div style="min-width:0">
-<p id="cal-sel" style="margin:0;font-weight:700">Elige el día de llegada.</p>
+<p id="cal-sel" style="margin:0;font-weight:700">Elige el día de entrada.</p>
 <p id="cal-precio" hidden></p>
+<p class="cal-hora" data-t="cal_hora"><strong>Entrada a partir de las 17:00 · Salida hasta las 11:00.</strong><br>¿Necesitas otro horario? Pídenoslo: somos flexibles siempre que sea posible, con confirmación previa.</p>
 </div>
 <a href="#contacto" id="cal-ir" class="btn btn-osc" hidden data-t="cal_ir">Consultar estas fechas</a>
 </div>
@@ -458,7 +465,7 @@ h1,h2,h3{text-wrap:balance}
 <option value="El Figo 2" data-t="op_f2">El Figo 2 · con terraza y vistas</option>
 <option value="Los dos" data-t="op_dos">Los dos (hasta 8 personas)</option>
 </select></label>
-<label class="fld"><span data-t="f_lleg">Llegada</span><input type="date" id="f-lleg"></label>
+<label class="fld"><span data-t="f_lleg">Entrada</span><input type="date" id="f-lleg"></label>
 <label class="fld"><span data-t="f_sal">Salida</span><input type="date" id="f-sal"></label>
 <label class="fld"><span data-t="f_ad">Adultos</span><input type="number" id="f-ad" min="1" max="8" value="2" inputmode="numeric"></label>
 <label class="fld"><span data-t="f_ni">Niños</span><input type="number" id="f-ni" min="0" max="6" value="0" inputmode="numeric"></label>
@@ -578,6 +585,7 @@ h1,h2,h3{text-wrap:balance}
     reg_f2: 'Registration VUT.7597.AS',
 
     bs_h: 'Good to know',
+    bs_6: 'Check-in from 17:00, check-out by 11:00',
     bs_1: 'No smoking indoors',
     bs_2: 'No parties or events',
     bs_3: 'Quiet hours from 11 pm to 9 am',
@@ -618,15 +626,18 @@ h1,h2,h3{text-wrap:balance}
     lugar_6: 'One of the best-preserved pre-Roman hillforts',
 
     cal_h: 'Availability and prices',
-    cal_p: 'Tap your arrival day and then your departure day: you’ll see the total price and the dates will go into your enquiry.',
+    cal_p: 'Tap your check-in day and then your check-out day: you’ll see the total price and the dates will go into your enquiry.',
     tabs_aria: 'Apartment',
     cal_prev: 'Previous months',
     cal_next: 'Next months',
     cal_cargando: 'Loading calendar…',
     ley_libre: 'Available',
     ley_ocupado: 'Booked',
-    ley_tus: 'Your dates',
+    ley_entrada: 'Check-in',
+    ley_tus: 'Your nights',
+    ley_salida: 'Check-out',
     cal_ir: 'Ask about these dates',
+    cal_hora: '<strong>Check-in from 17:00 · Check-out by 11:00.</strong><br>Need a different time? Just ask: we’re flexible whenever possible, subject to prior confirmation.',
     cal_nota: 'Price per night, VAT and cleaning included. Longer stays also get a length-of-stay discount, shown in the total. We’ll confirm the price when we reply.',
 
     co_h: 'Ask about dates and prices',
@@ -639,8 +650,8 @@ h1,h2,h3{text-wrap:balance}
     op_f1: 'El Figo 1 · with balcony',
     op_f2: 'El Figo 2 · with terrace and views',
     op_dos: 'Both (up to 8 guests)',
-    f_lleg: 'Arrival',
-    f_sal: 'Departure',
+    f_lleg: 'Check-in',
+    f_sal: 'Check-out',
     f_ad: 'Adults',
     f_ni: 'Children',
     f_nom: 'Your name',
@@ -686,34 +697,36 @@ h1,h2,h3{text-wrap:balance}
         const donde = o.apto === 'Cualquiera' ? 'en Apartamentos El Figo'
           : o.apto === 'Los dos' ? 'de los dos apartamentos (El Figo 1 y El Figo 2)' : 'en ' + o.apto;
         let t = 'Hola' + (o.nom ? ', soy ' + o.nom : '') + '. Me gustaría consultar disponibilidad y precio ' + donde;
-        if (o.n > 0) t += ' del ' + fmt(o.ll) + ' al ' + fmt(o.sa) + ' (' + plural(o.n, 'noche', 'noches') + ')';
-        else if (o.ll) t += ' con llegada el ' + fmt(o.ll);
+        if (o.n > 0) t += ', con entrada el ' + fmt(o.ll) + ' y salida el ' + fmt(o.sa) + ' (' + plural(o.n, 'noche', 'noches') + ')';
+        else if (o.ll) t += ', con entrada el ' + fmt(o.ll);
         t += ', para ' + plural(o.ad, 'adulto', 'adultos');
         if (o.ni > 0) t += ' y ' + plural(o.ni, 'niño', 'niños');
         if (o.masc) t += ', con mascota';
         return t + '.';
       },
       totalWeb: (x) => 'En la web me sale un total de ' + x + '.',
-      fechaMal: 'La fecha de salida tiene que ser posterior a la de llegada.',
+      fechaMal: 'La fecha de salida tiene que ser posterior a la de entrada.',
       cap4: 'Cada apartamento admite hasta 4 personas. Para grupos más grandes, elige «Los dos».',
       cap8: 'Entre los dos apartamentos caben hasta 8 personas.',
       minimo: (n) => 'En esas fechas la estancia mínima es de ' + n + ' noches.',
       diaAria: (d, m) => d + ' de ' + MESES.es[m],
       ocupado: ', ocupado',
+      diaEntrada: ', entrada',
+      diaSalida: ', salida',
       porNoche: ' por noche',
       actualizado: (f) => 'Última actualización: ' + f,
       noConectado: 'Calendario de prueba: aún no está conectado, así que todas las fechas salen libres.',
-      elegirLlegada: (a) => 'Elige el día de llegada en ' + a + '.',
-      llegada: (f, min) => 'Llegada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.'),
-      seleccion: (a, f1, f2, n) => a + ': del ' + f1 + ' al ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
+      elegirLlegada: (a) => 'Elige el día de entrada en ' + a + '.',
+      llegada: (f, min) => 'Entrada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.'),
+      seleccion: (a, f1, f2, n) => a + ': entrada el ' + f1 + ' y salida el ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
       sinPrecio: 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.',
       // Más de 30 noches: estancia exenta de IVA, así que el texto no lo menciona.
       precio: (total, dto, n) => '<strong>' + total + '</strong> en total, ' + (n > 30 ? 'limpieza incluida.' : 'IVA y limpieza incluidos.') +
         (dto ? '<br>Incluye el descuento por estancia larga.' : ''),
-      ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la llegada.',
+      ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la entrada.',
       minimoCal: (n, prim) => 'En estas fechas la estancia mínima es de ' + n + ' noches. ' +
-        (prim ? 'Elige una salida a partir del ' + prim + '.' : 'Desde ese día no hay hueco suficiente: prueba otra llegada.'),
-      diaOcupado: 'Ese día está ocupado. Elige un día libre para llegar.',
+        (prim ? 'Elige una salida a partir del ' + prim + '.' : 'Desde ese día no hay hueco suficiente: prueba otra entrada.'),
+      diaOcupado: 'Ese día está ocupado. Elige un día libre para entrar.',
     },
     en: {
       titulo: EN.titulo,
@@ -724,33 +737,35 @@ h1,h2,h3{text-wrap:balance}
         const donde = o.apto === 'Cualquiera' ? 'at El Figo Apartments'
           : o.apto === 'Los dos' ? 'for both apartments (El Figo 1 and El Figo 2)' : 'for ' + o.apto;
         let t = 'Hello' + (o.nom ? ', this is ' + o.nom : '') + '. I’d like to check availability and prices ' + donde;
-        if (o.n > 0) t += ' from ' + fmt(o.ll) + ' to ' + fmt(o.sa) + ' (' + plural(o.n, 'night', 'nights') + ')';
-        else if (o.ll) t += ', arriving on ' + fmt(o.ll);
+        if (o.n > 0) t += ', with check-in on ' + fmt(o.ll) + ' and check-out on ' + fmt(o.sa) + ' (' + plural(o.n, 'night', 'nights') + ')';
+        else if (o.ll) t += ', with check-in on ' + fmt(o.ll);
         t += ', for ' + plural(o.ad, 'adult', 'adults');
         if (o.ni > 0) t += ' and ' + plural(o.ni, 'child', 'children');
         if (o.masc) t += ', with a pet';
         return t + '.';
       },
       totalWeb: (x) => 'The website shows a total of ' + x + '.',
-      fechaMal: 'The departure date must be after the arrival date.',
+      fechaMal: 'The check-out date must be after the check-in date.',
       cap4: 'Each apartment sleeps up to 4 guests. For larger groups, choose “Both”.',
       cap8: 'The two apartments together sleep up to 8 guests.',
       minimo: (n) => 'The minimum stay for those dates is ' + n + ' nights.',
       diaAria: (d, m) => d + ' ' + MESES.en[m],
       ocupado: ', booked',
+      diaEntrada: ', check-in',
+      diaSalida: ', check-out',
       porNoche: ' per night',
       actualizado: (f) => 'Last updated: ' + f,
       noConectado: 'Test calendar: not connected yet, so all dates show as available.',
-      elegirLlegada: (a) => 'Choose your arrival day at ' + a + '.',
-      llegada: (f, min) => 'Arrival on ' + f + '. Now choose your departure day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.'),
-      seleccion: (a, f1, f2, n) => a + ': from ' + f1 + ' to ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
+      elegirLlegada: (a) => 'Choose your check-in day at ' + a + '.',
+      llegada: (f, min) => 'Check-in on ' + f + '. Now choose your check-out day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.'),
+      seleccion: (a, f1, f2, n) => a + ': check-in on ' + f1 + ' and check-out on ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
       sinPrecio: 'Some of these nights don’t have a published price yet: we’ll give it to you when we reply.',
       precio: (total, dto, n) => '<strong>' + total + '</strong> in total, ' + (n > 30 ? 'cleaning included.' : 'VAT and cleaning included.') +
         (dto ? '<br>Includes the long-stay discount.' : ''),
-      ocupadasEntre: 'Some nights between those dates are booked. Choose another departure day or change your arrival.',
+      ocupadasEntre: 'Some nights between those dates are booked. Choose another check-out day or change your check-in.',
       minimoCal: (n, prim) => 'The minimum stay for these dates is ' + n + ' nights. ' +
-        (prim ? 'Choose a departure day from ' + prim + ' onwards.' : 'There aren’t enough free nights from that day: try another arrival day.'),
-      diaOcupado: 'That day is booked. Choose an available day to arrive.',
+        (prim ? 'Choose a check-out day from ' + prim + ' onwards.' : 'There aren’t enough free nights from that day: try another check-in day.'),
+      diaOcupado: 'That day is booked. Choose an available day to check in.',
     },
   };
   const t = (k, ...a) => { const v = T[L][k]; return typeof v === 'function' ? v(...a) : v; };
@@ -880,11 +895,11 @@ h1,h2,h3{text-wrap:balance}
         const pasado = k < HOY, ocu = ocupados.has(k);
         let c = 'dia';
         if (pasado) c += ' pas'; else if (ocu) c += ' ocu';
-        if (sel.a && (k === sel.a || k === sel.b)) c += ' sel';
+        if (sel.a && (k === sel.a || k === sel.b)) c += k === sel.a ? ' sel sel-e' : ' sel sel-s';
         else if (sel.a && sel.b && k > sel.a && k < sel.b) c += ' ent';
         const pn = !pasado && !ocu ? precioNoche(tab, k) : null;
         html += '<button type="button" class="' + c + '" data-d="' + k + '"' + (pasado ? ' disabled' : '') +
-          ' aria-label="' + t('diaAria', d, m) + (ocu ? t('ocupado') : '') + (pn ? ', ' + eur(pn) + t('porNoche') : '') + '">' +
+          ' aria-label="' + t('diaAria', d, m) + (ocu ? t('ocupado') : '') + (k === sel.a ? t('diaEntrada') : k === sel.b ? t('diaSalida') : '') + (pn ? ', ' + eur(pn) + t('porNoche') : '') + '">' +
           d + (pn ? '<small aria-hidden="true">' + eur(pn) + '</small>' : '') + '</button>';
       }
       html += '</div></div>';
