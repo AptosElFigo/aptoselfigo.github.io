@@ -387,13 +387,15 @@ h1,h2,h3{text-wrap:balance}
 .dia:hover{box-shadow:inset 0 0 0 2px var(--tur-osc)}
 .dia.ocu{background:#e6e9e8;color:#5A6463;text-decoration:line-through}
 .dia.pas{background:transparent;color:#a3acab;cursor:default;box-shadow:none}
-.dia.sel{background:var(--tur);color:var(--osc);font-weight:700;text-decoration:none}
+.dia.sel{color:var(--osc);font-weight:700;text-decoration:none}
 .dia.ent{background:var(--tur-cl)}
-/* Día de entrada: solo el triángulo inferior derecho. Día de salida: solo el superior izquierdo. */
-.dia.sel-e{background:linear-gradient(to bottom right,#fff 50%,var(--tur) 50.5%)}
+/* Días partidos: --m1 es el triángulo superior izquierdo (la mañana, hasta la salida) y --m2 el inferior derecho (desde la entrada). */
+.dia.ini,.dia.fin,.dia.sel{--m1:#fff;--m2:#fff;background:linear-gradient(to bottom right,var(--m1) 49.7%,var(--m2) 50.3%)}
+.dia.ini{--m2:#dce0df;color:var(--texto);text-decoration:none}
+.dia.fin{--m1:#dce0df}
+.dia.sel-e{--m2:var(--tur)}
+.dia.sel-s{--m1:var(--tur)}
 .dia.sel-s small{font-weight:400}
-.dia.sel-s{background:linear-gradient(to bottom right,var(--tur) 49.5%,#fff 50%)}
-.dia.sel-s.ocu{background:linear-gradient(to bottom right,var(--tur) 49.5%,#e6e9e8 50%)}
 .leyenda{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--suave);margin-top:16px}
 .leyenda i{display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:-3px;margin-right:6px}
 .cal-pie{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;background:#fff;border:1px solid var(--linea);border-radius:6px}
@@ -421,7 +423,7 @@ h1,h2,h3{text-wrap:balance}
 <button class="flecha" id="cal-next" aria-label="Meses siguientes" data-t-aria="cal_next">›</button>
 </div>
 <div class="meses" id="cal-meses" role="tabpanel" aria-labelledby="tab-figo1"></div>
-<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_libre">Libre</span></span><span><i style="background:#e6e9e8"></i><span data-t="ley_ocupado">Ocupado</span></span><span><i style="background:linear-gradient(to bottom right,#fff 50%,var(--tur) 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_entrada">Entrada</span></span><span><i style="background:var(--tur-cl)"></i><span data-t="ley_tus">Tus noches</span></span><span><i style="background:linear-gradient(to bottom right,var(--tur) 50%,#fff 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_salida">Salida</span></span></div>
+<div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_libre">Libre</span></span><span><i style="background:#e6e9e8"></i><span data-t="ley_ocupado">Ocupado</span></span><span><i style="background:linear-gradient(to bottom right,#fff 50%,#dce0df 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_solo">Solo salida</span></span><span><i style="background:linear-gradient(to bottom right,#fff 50%,var(--tur) 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_entrada">Entrada</span></span><span><i style="background:var(--tur-cl)"></i><span data-t="ley_tus">Tus noches</span></span><span><i style="background:linear-gradient(to bottom right,var(--tur) 50%,#fff 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_salida">Salida</span></span></div>
 <div class="cal-pie">
 <div style="min-width:0">
 <p id="cal-sel" style="margin:0;font-weight:700">Elige el día de entrada.</p>
@@ -633,6 +635,7 @@ h1,h2,h3{text-wrap:balance}
     cal_cargando: 'Loading calendar…',
     ley_libre: 'Available',
     ley_ocupado: 'Booked',
+    ley_solo: 'Check-out only',
     ley_entrada: 'Check-in',
     ley_tus: 'Your nights',
     ley_salida: 'Check-out',
@@ -711,21 +714,23 @@ h1,h2,h3{text-wrap:balance}
       minimo: (n) => 'En esas fechas la estancia mínima es de ' + n + ' noches.',
       diaAria: (d, m) => d + ' de ' + MESES.es[m],
       ocupado: ', ocupado',
+      soloSalida: ', solo salida',
       diaEntrada: ', entrada',
       diaSalida: ', salida',
       porNoche: ' por noche',
       actualizado: (f) => 'Última actualización: ' + f,
       noConectado: 'Calendario de prueba: aún no está conectado, así que todas las fechas salen libres.',
       elegirLlegada: (a) => 'Elige el día de entrada en ' + a + '.',
-      llegada: (f, min) => 'Entrada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.'),
+      llegada: (f, min) => 'Entrada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.') + ' Para cambiar la entrada, vuelve a pulsarla.',
       seleccion: (a, f1, f2, n) => a + ': entrada el ' + f1 + ' y salida el ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
       sinPrecio: 'Aún no hay precio publicado para alguna de estas noches: te lo damos al responder.',
       // Más de 30 noches: estancia exenta de IVA, así que el texto no lo menciona.
       precio: (total, dto, n) => '<strong>' + total + '</strong> en total, ' + (n > 30 ? 'limpieza incluida.' : 'IVA y limpieza incluidos.') +
         (dto ? '<br>Incluye el descuento por estancia larga.' : ''),
-      ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o cambia la entrada.',
+      ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o, para cambiar la entrada, vuelve a pulsarla.',
       minimoCal: (n, prim) => 'En estas fechas la estancia mínima es de ' + n + ' noches. ' +
-        (prim ? 'Elige una salida a partir del ' + prim + '.' : 'Desde ese día no hay hueco suficiente: prueba otra entrada.'),
+        (prim ? 'Elige una salida a partir del ' + prim + ' o, para cambiar la entrada, vuelve a pulsarla.' : 'Desde ese día no hay hueco suficiente: vuelve a pulsar la entrada para quitarla y prueba otra.'),
+      diaSoloSalida: 'Ese día solo puede ser de salida, porque esa noche ya está reservada. Elige antes un día de entrada.',
       diaOcupado: 'Ese día está ocupado. Elige un día libre para entrar.',
     },
     en: {
@@ -751,20 +756,22 @@ h1,h2,h3{text-wrap:balance}
       minimo: (n) => 'The minimum stay for those dates is ' + n + ' nights.',
       diaAria: (d, m) => d + ' ' + MESES.en[m],
       ocupado: ', booked',
+      soloSalida: ', check-out only',
       diaEntrada: ', check-in',
       diaSalida: ', check-out',
       porNoche: ' per night',
       actualizado: (f) => 'Last updated: ' + f,
       noConectado: 'Test calendar: not connected yet, so all dates show as available.',
       elegirLlegada: (a) => 'Choose your check-in day at ' + a + '.',
-      llegada: (f, min) => 'Check-in on ' + f + '. Now choose your check-out day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.'),
+      llegada: (f, min) => 'Check-in on ' + f + '. Now choose your check-out day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.') + ' To change your check-in, tap it again.',
       seleccion: (a, f1, f2, n) => a + ': check-in on ' + f1 + ' and check-out on ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
       sinPrecio: 'Some of these nights don’t have a published price yet: we’ll give it to you when we reply.',
       precio: (total, dto, n) => '<strong>' + total + '</strong> in total, ' + (n > 30 ? 'cleaning included.' : 'VAT and cleaning included.') +
         (dto ? '<br>Includes the long-stay discount.' : ''),
-      ocupadasEntre: 'Some nights between those dates are booked. Choose another check-out day or change your check-in.',
+      ocupadasEntre: 'Some nights between those dates are booked. Choose another check-out day or, to change your check-in, tap it again.',
       minimoCal: (n, prim) => 'The minimum stay for these dates is ' + n + ' nights. ' +
-        (prim ? 'Choose a check-out day from ' + prim + ' onwards.' : 'There aren’t enough free nights from that day: try another check-in day.'),
+        (prim ? 'Choose a check-out day from ' + prim + ' onwards or, to change your check-in, tap it again.' : 'There aren’t enough free nights from that day: tap your check-in again to clear it and try another.'),
+      diaSoloSalida: 'That day is check-out only, as that night is already booked. Choose an earlier check-in day first.',
       diaOcupado: 'That day is booked. Choose an available day to check in.',
     },
   };
@@ -880,6 +887,9 @@ h1,h2,h3{text-wrap:balance}
   }
   const libre = (a, b) => { let d = a; while (d < b) { if (ocupados.has(d)) return false; d = masDias(d, 1); } return true; };
 
+  // Primer día de una reserva: esa noche está ocupada, pero la anterior no, así que se puede salir ese día.
+  const soloSalida = (k) => k > HOY && ocupados.has(k) && !ocupados.has(masDias(k, -1));
+
   function pintar() {
     const n = movil.matches ? 1 : 2;
     let html = '';
@@ -894,12 +904,13 @@ h1,h2,h3{text-wrap:balance}
         const k = iso(y, m, d);
         const pasado = k < HOY, ocu = ocupados.has(k);
         let c = 'dia';
-        if (pasado) c += ' pas'; else if (ocu) c += ' ocu';
+        if (pasado) c += ' pas'; else if (ocu) c += soloSalida(k) ? ' ocu ini' : ' ocu';
+        else if (ocupados.has(masDias(k, -1))) c += ' fin';
         if (sel.a && (k === sel.a || k === sel.b)) c += k === sel.a ? ' sel sel-e' : ' sel sel-s';
         else if (sel.a && sel.b && k > sel.a && k < sel.b) c += ' ent';
         const pn = !pasado && !ocu ? precioNoche(tab, k) : null;
         html += '<button type="button" class="' + c + '" data-d="' + k + '"' + (pasado ? ' disabled' : '') +
-          ' aria-label="' + t('diaAria', d, m) + (ocu ? t('ocupado') : '') + (k === sel.a ? t('diaEntrada') : k === sel.b ? t('diaSalida') : '') + (pn ? ', ' + eur(pn) + t('porNoche') : '') + '">' +
+          ' aria-label="' + t('diaAria', d, m) + (ocu ? t(soloSalida(k) ? 'soloSalida' : 'ocupado') : '') + (k === sel.a ? t('diaEntrada') : k === sel.b ? t('diaSalida') : '') + (pn ? ', ' + eur(pn) + t('porNoche') : '') + '">' +
           d + (pn ? '<small aria-hidden="true">' + eur(pn) + '</small>' : '') + '</button>';
       }
       html += '</div></div>';
@@ -958,7 +969,9 @@ h1,h2,h3{text-wrap:balance}
     const b = e.target.closest('button[data-d]');
     if (!b || b.disabled) return;
     const k = b.dataset.d;
-    if (sel.a && !sel.b && k > sel.a) {
+    if (k === sel.a && !sel.b) {
+      sel = { a: null, b: null };
+    } else if (sel.a && !sel.b && k > sel.a) {
       if (!libre(sel.a, k)) { textoSel(t('ocupadasEntre')); return; }
       const est = P ? estancia(tab, sel.a, k) : null;
       if (est && est.n < est.minimo) {
@@ -971,7 +984,7 @@ h1,h2,h3{text-wrap:balance}
     } else if (!ocupados.has(k)) {
       sel = { a: k, b: null };
     } else {
-      textoSel(t('diaOcupado'));
+      textoSel(t(soloSalida(k) ? 'diaSoloSalida' : 'diaOcupado'));
       return;
     }
     mostrarSel(); pintar();
