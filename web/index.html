@@ -152,6 +152,12 @@ h1,h2,h3{text-wrap:balance}
 .hero-fotos .g{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .hero-fotos .p{position:absolute;left:-12px;bottom:0;width:38%;height:auto;aspect-ratio:3/4;object-fit:cover;border:6px solid var(--crema);border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 @media (max-width:640px){.hero-fotos .p{left:0}}
+@media (max-width:640px){
+.cab .nav .btn,.hero .logo-g,.hero-fotos .p{display:none}
+.hero .wrap{padding-block:16px 48px;gap:24px}
+.hero-fotos{order:-1;flex-basis:100%;padding-bottom:26px}
+.hero-fotos .g{aspect-ratio:16/10}
+}
 .notas{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:22px;border-top:1px solid rgba(38,44,44,.3);font-size:15px}
 .notas strong{font-size:22px}
 </style>
@@ -212,6 +218,17 @@ h1,h2,h3{text-wrap:balance}
 .apto{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
 .mos{flex:1.25 1 460px;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
 .mos img{width:100%;height:100%;object-fit:cover;display:block;border-radius:4px}
+.mos .foto{padding:0;border:0;background:none;border-radius:4px;overflow:hidden;cursor:zoom-in;min-width:0}
+.mos .foto:hover img{filter:brightness(1.06)}
+.visor{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(20,24,24,.96);color:#fff}
+.visor[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.visor img{max-width:min(96vw,1100px);max-height:calc(100dvh - 170px);object-fit:contain;border-radius:4px;touch-action:pan-y pinch-zoom}
+.visor p{margin:0;padding:0 16px;text-align:center;font-size:15px}
+.visor div{display:flex;gap:16px;align-items:center}
+.visor button{min-width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.visor button:hover{background:rgba(255,255,255,.15)}
+.visor :focus-visible{outline-color:var(--tur)}
+.visor .cerrar{position:absolute;top:12px;right:12px;background:rgba(20,24,24,.85)}
 .mos .big{grid-column:span 2;grid-row:span 2}
 .ficha{flex:1 1 340px;min-width:0}
 .ficha h3{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:34px}
@@ -335,6 +352,10 @@ h1,h2,h3{text-wrap:balance}
 .lugar:hover img{transform:scale(1.04)}
 .lugar h3{margin:12px 16px 2px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:18px;color:var(--tur-osc)}
 .lugar p{margin:0 16px 16px;font-size:14px;color:var(--suave)}
+@media (max-width:640px){
+.lugares{display:flex!important;flex:0 0 auto!important;width:calc(100% + 2*max(4vw,16px));margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scroll-padding-inline:max(4vw,16px);overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}
+.lugar{flex:0 0 74%;scroll-snap-align:start}
+}
 .dist{margin:0 0 24px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px}
 .dist dt{font-family:'Playfair Display',Georgia,serif;font-size:24px;line-height:1.1;white-space:nowrap}
 .dist dd{margin:0;color:var(--suave);align-self:center}
@@ -375,6 +396,17 @@ h1,h2,h3{text-wrap:balance}
 .tab{min-height:44px;padding:0 20px;border:0;border-radius:4px;background:transparent;font:700 15px Lato,sans-serif;color:var(--texto);cursor:pointer}
 .tab[aria-selected="true"]{background:var(--osc);color:#fff}
 .cal-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.cal-mes{min-height:44px;padding:0 12px;border:1px solid var(--linea);border-radius:6px;background:#fff;font:700 16px Lato,sans-serif;color:var(--texto);cursor:pointer;max-width:70%}
+@media (max-width:640px){.tab{padding:0 14px}}
+.barra{display:none}
+@media (max-width:640px){
+html{scroll-padding-bottom:96px}
+.barra:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;inset:auto 0 0 0;z-index:20;background:#fff;border-top:1px solid var(--linea);box-shadow:0 -6px 20px rgba(0,0,0,.12);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.barra p{margin:0;font-size:14px;line-height:1.4;min-width:0}
+.barra strong{display:block;font-size:18px}
+.barra .btn{flex:none;min-height:46px}
+.barra.sola .btn{flex:1}
+}
 .flecha{width:44px;height:44px;border-radius:50%;border:1px solid var(--linea);background:#fff;color:var(--texto);cursor:pointer;font-size:20px;line-height:1}
 .flecha:disabled{opacity:.35;cursor:default}
 .meses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
@@ -419,25 +451,29 @@ h1,h2,h3{text-wrap:balance}
 <div class="tabs" role="tablist" aria-label="Apartamento" data-t-aria="tabs_aria">
 <button class="tab" role="tab" id="tab-figo1" aria-selected="true" data-k="figo1">El Figo 1</button>
 <button class="tab" role="tab" id="tab-figo2" aria-selected="false" data-k="figo2">El Figo 2</button>
+<button class="tab" role="tab" id="tab-ambos" aria-selected="false" data-k="ambos" data-t="tab_ambos">Los dos</button>
 </div>
 </div>
 <div class="cal-cab">
 <button class="flecha" id="cal-prev" aria-label="Meses anteriores" data-t-aria="cal_prev">‹</button>
-<p id="cal-estado" role="status" style="margin:0;font-size:14px;color:var(--suave);text-align:center" data-t="cal_cargando">Cargando calendario…</p>
+<select id="cal-mes" class="cal-mes" aria-label="Ir al mes" data-t-aria="cal_mes"></select>
 <button class="flecha" id="cal-next" aria-label="Meses siguientes" data-t-aria="cal_next">›</button>
 </div>
 <div class="meses" id="cal-meses" role="tabpanel" aria-labelledby="tab-figo1"></div>
 <div class="leyenda"><span><i style="background:#fff;box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_libre">Libre</span></span><span><i style="background:#e6e9e8"></i><span data-t="ley_ocupado">Ocupado</span></span><span><i style="background:linear-gradient(to bottom right,#fff 50%,#dce0df 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_solo">Solo salida</span></span><span><i style="background:linear-gradient(to bottom right,#fff 50%,var(--tur) 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_entrada">Entrada</span></span><span><i style="background:var(--tur-cl)"></i><span data-t="ley_tus">Tus noches</span></span><span><i style="background:linear-gradient(to bottom right,var(--tur) 50%,#fff 50%);box-shadow:inset 0 0 0 1px var(--linea)"></i><span data-t="ley_salida">Salida</span></span></div>
 <div class="cal-pie">
 <div style="min-width:0">
+<div role="status">
 <p id="cal-sel" style="margin:0;font-weight:700">Elige el día de entrada.</p>
 <p id="cal-precio" hidden></p>
+</div>
 <div id="cal-hueco" class="cal-hueco" hidden><p id="cal-hueco-txt"></p><button type="button" id="cal-hueco-btn"></button></div>
 <p class="cal-hora" data-t="cal_hora"><strong>Entrada a partir de las 17:00 · Salida hasta las 11:00.</strong><br>¿Necesitas otro horario? Pídenoslo: somos flexibles siempre que sea posible, con confirmación previa.</p>
 </div>
 <a href="#contacto" id="cal-ir" class="btn btn-osc" hidden data-t="cal_ir">Consultar estas fechas</a>
 </div>
 <p id="cal-nota" class="cal-nota" hidden data-t="cal_nota">Precio por noche, IVA y limpieza incluidos. Las estancias largas tienen además descuento por duración, que se ve en el total. Te confirmamos el precio al responder.</p>
+<p id="cal-estado" class="cal-nota" data-t="cal_cargando">Cargando calendario…</p>
 </section>
 
 <!-- CONTACTO -->
@@ -450,6 +486,9 @@ h1,h2,h3{text-wrap:balance}
 .cinfo{display:flex;gap:14px;align-items:flex-start}
 .cinfo svg{flex:none;margin-top:2px}
 .cinfo small{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.tels{display:flex;flex-wrap:wrap;gap:0 24px}
+.tels a,.toque,footer a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+#wa[aria-disabled="true"],#mail[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .contacto a:not(.btn){color:var(--osc)}
 </style>
 <section id="contacto" class="contacto">
@@ -459,9 +498,9 @@ h1,h2,h3{text-wrap:balance}
 <div class="raya"></div>
 <p style="margin:0 0 32px;font-size:18px" data-t="co_p">Escríbenos con tus fechas y te respondemos con la disponibilidad y el precio final.</p>
 <div style="display:flex;flex-direction:column;gap:18px">
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><small data-t="co_tel">Teléfono y WhatsApp</small><a href="tel:+34616146753" style="white-space:nowrap">+34 616 146 753</a><br><a href="tel:+34699475220" style="white-space:nowrap">+34 699 475 220</a></div></div>
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small data-t="co_mail">Correo</small><a href="mailto:apartamentoselfigo@gmail.com" style="overflow-wrap:anywhere">apartamentoselfigo@gmail.com</a></div></div>
-<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><div><small data-t="co_dir">Dirección</small>Calle Amor de Dios 9<br>33740 Tapia de Casariego, Asturias</div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><div><small data-t="co_tel">Teléfono y WhatsApp</small><span class="tels"><a href="tel:+34616146753">+34 616 146 753</a><a href="https://wa.me/34616146753" data-wa="34616146753" target="_blank" rel="noopener">WhatsApp</a></span><span class="tels"><a href="tel:+34699475220">+34 699 475 220</a><a href="https://wa.me/34699475220" data-wa="34699475220" target="_blank" rel="noopener">WhatsApp</a></span></div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><small data-t="co_mail">Correo</small><a href="mailto:apartamentoselfigo@gmail.com" class="toque" style="overflow-wrap:anywhere">apartamentoselfigo@gmail.com</a></div></div>
+<div class="cinfo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></svg><div><small data-t="co_dir">Dirección</small>Calle Amor de Dios 9<br>33740 Tapia de Casariego, Asturias<br><a class="toque" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Amor+de+Dios+9%2C+33740+Tapia+de+Casariego%2C+Asturias" target="_blank" rel="noopener" data-t="co_mapa">Ver en Google Maps</a></div></div>
 </div>
 </div>
 <form class="form" id="consulta" novalidate>
@@ -494,6 +533,14 @@ h1,h2,h3{text-wrap:balance}
 </section>
 
 <!-- PIE -->
+<div id="barra" class="barra" hidden><p id="barra-txt"></p><a id="barra-btn" class="btn btn-osc" href="#disponibilidad"></a></div>
+<dialog id="visor" class="visor" aria-label="Fotos" data-t-aria="visor_aria">
+<button type="button" class="cerrar" id="visor-x" aria-label="Cerrar" data-t-aria="visor_x">×</button>
+<img id="visor-img" alt="">
+<p id="visor-txt" role="status"></p>
+<div><button type="button" id="visor-ant" aria-label="Foto anterior" data-t-aria="visor_ant">‹</button><button type="button" id="visor-sig" aria-label="Foto siguiente" data-t-aria="visor_sig">›</button></div>
+</dialog>
+
 <footer style="background:var(--osc);color:rgba(255,255,255,.8);font-size:14px">
 <div class="wrap" style="padding-block:48px 36px;display:flex;flex-wrap:wrap;gap:32px 56px;justify-content:space-between">
 <div style="display:flex;flex-direction:column;gap:14px">
@@ -634,6 +681,13 @@ h1,h2,h3{text-wrap:balance}
 
     cal_h: 'Availability and prices',
     cal_p: 'Tap your check-in day and then your check-out day: you’ll see the total price and the dates will go into your enquiry.',
+    tab_ambos: 'Both',
+    cal_mes: 'Go to month',
+    visor_aria: 'Photos',
+    visor_x: 'Close',
+    visor_ant: 'Previous photo',
+    visor_sig: 'Next photo',
+    co_mapa: 'View on Google Maps',
     tabs_aria: 'Apartment',
     cal_prev: 'Previous months',
     cal_next: 'Next months',
@@ -714,6 +768,15 @@ h1,h2,h3{text-wrap:balance}
       },
       totalWeb: (x) => 'En la web me sale un total de ' + x + '.',
       fechaMal: 'La fecha de salida tiene que ser posterior a la de entrada.',
+      pasada: 'La fecha de entrada ya ha pasado. Elige una a partir de hoy.',
+      ocupadoUno: (a, otro) => a + ' está ocupado en esas fechas.' + (otro ? ' ' + otro + ' sí está libre.' : ''),
+      ocupadoTodos: 'Los dos apartamentos están ocupados en esas fechas.',
+      soloLibre: (a) => 'En esas fechas solo está libre ' + a + '.',
+      ambos: 'Los dos apartamentos',
+      elegirAmbos: 'Elige el día de entrada para los dos apartamentos. Salen libres los días en que lo están ambos; el precio es la suma de los dos.',
+      noCabe: (a) => a + ': esas fechas no están disponibles. Elige otro día de entrada.',
+      barraVer: 'Ver precios y disponibilidad',
+      barraIr: 'Consultar',
       cap4: 'Cada apartamento admite hasta 4 personas. Para grupos más grandes, elige «Los dos».',
       cap8: 'Entre los dos apartamentos caben hasta 8 personas.',
       minimo: (n) => 'En esas fechas la estancia mínima es de ' + n + ' noches.',
@@ -724,7 +787,7 @@ h1,h2,h3{text-wrap:balance}
       diaSalida: ', salida',
       porNoche: ' por noche',
       actualizado: (f) => 'Última actualización: ' + f,
-      noConectado: 'Calendario de prueba: aún no está conectado, así que todas las fechas salen libres.',
+      noConectado: 'No hemos podido cargar las reservas, así que todas las fechas salen libres. Pregúntanos antes de contar con ellas.',
       elegirLlegada: (a) => 'Elige el día de entrada en ' + a + '.',
       llegada: (f, min) => 'Entrada el ' + f + '. Ahora elige el día de salida' + (min > 1 ? ' (mínimo ' + min + ' noches).' : '.') + ' Para cambiar la entrada, vuelve a pulsarla.',
       seleccion: (a, f1, f2, n) => a + ': entrada el ' + f1 + ' y salida el ' + f2 + ', ' + plural(n, 'noche', 'noches') + '.',
@@ -760,6 +823,15 @@ h1,h2,h3{text-wrap:balance}
       },
       totalWeb: (x) => 'The website shows a total of ' + x + '.',
       fechaMal: 'The check-out date must be after the check-in date.',
+      pasada: 'The check-in date has already passed. Choose one from today onwards.',
+      ocupadoUno: (a, otro) => a + ' is booked on those dates.' + (otro ? ' ' + otro + ' is available.' : ''),
+      ocupadoTodos: 'Both apartments are booked on those dates.',
+      soloLibre: (a) => 'Only ' + a + ' is available on those dates.',
+      ambos: 'Both apartments',
+      elegirAmbos: 'Choose your check-in day for both apartments. Days show as available when both are free; the price is the sum of the two.',
+      noCabe: (a) => a + ': those dates are not available. Choose another check-in day.',
+      barraVer: 'See prices and availability',
+      barraIr: 'Enquire',
       cap4: 'Each apartment sleeps up to 4 guests. For larger groups, choose “Both”.',
       cap8: 'The two apartments together sleep up to 8 guests.',
       minimo: (n) => 'The minimum stay for those dates is ' + n + ' nights.',
@@ -770,7 +842,7 @@ h1,h2,h3{text-wrap:balance}
       diaSalida: ', check-out',
       porNoche: ' per night',
       actualizado: (f) => 'Last updated: ' + f,
-      noConectado: 'Test calendar: not connected yet, so all dates show as available.',
+      noConectado: 'We couldn’t load the bookings, so all dates show as available. Please check with us first.',
       elegirLlegada: (a) => 'Choose your check-in day at ' + a + '.',
       llegada: (f, min) => 'Check-in on ' + f + '. Now choose your check-out day' + (min > 1 ? ' (minimum ' + min + ' nights).' : '.') + ' To change your check-in, tap it again.',
       seleccion: (a, f1, f2, n) => a + ': check-in on ' + f1 + ' and check-out on ' + f2 + ', ' + plural(n, 'night', 'nights') + '.',
@@ -816,10 +888,17 @@ h1,h2,h3{text-wrap:balance}
     for (const r of P.tramos) if (r.desde <= d && d <= r.hasta) return r;
     return null;
   }
-  const precioNoche = (k, d) => { const r = tramo(d); return r ? r[k] * (1 - P.descuento_directo / 100) : null; };
+  const APTOS = { figo1: ['figo1'], figo2: ['figo2'], ambos: ['figo1', 'figo2'] };
+  const precioNoche = (k, d) => { const r = tramo(d); return r ? APTOS[k].reduce((x, y) => x + r[y], 0) * (1 - P.descuento_directo / 100) : null; };
   // Cada noche, a su precio y con el descuento por duración de SU temporada (según las noches totales).
   // La estancia mínima es la más exigente de los tramos que toca.
+  // k: figo1, figo2 o ambos (la suma de los dos).
   function estancia(k, a, b) {
+    const e = APTOS[k].map((x) => estanciaUno(x, a, b));
+    return e.length === 1 ? e[0] : { n: e[0].n, minimo: Math.max(e[0].minimo, e[1].minimo), sinPrecio: e[0].sinPrecio || e[1].sinPrecio,
+      conDto: e[0].conDto || e[1].conDto, plataforma: e[0].plataforma + e[1].plataforma, directo: e[0].directo + e[1].directo };
+  }
+  function estanciaUno(k, a, b) {
     const n = noches(a, b);
     let base = 0, minimo = 1, sinPrecio = false, conDto = false, guarda = 0;
     for (let d = a; d < b && guarda++ < 400; d = masDias(d, 1)) {
@@ -837,21 +916,29 @@ h1,h2,h3{text-wrap:balance}
   }
   function precioConsulta(apto, a, b, n) {
     if (!P || !a || !b || n <= 0) return null;
-    const ks = apto === 'El Figo 1' ? ['figo1'] : apto === 'El Figo 2' ? ['figo2'] : apto === 'Los dos' ? ['figo1', 'figo2'] : [];
-    if (!ks.length) return null;
-    let total = 0;
-    for (const k of ks) {
-      const e = estancia(k, a, b);
-      if (e.sinPrecio) return null;
-      if (n < e.minimo) return { aviso: t('minimo', e.minimo) };
-      total += e.directo;
-    }
-    return { texto: t('totalWeb', eur(total)) };
+    const k = CLAVE[apto];
+    if (!k) return null;
+    const e = estancia(k, a, b);
+    if (e.sinPrecio) return null;
+    if (n < e.minimo) return { aviso: t('minimo', e.minimo) };
+    return { texto: t('totalWeb', eur(e.directo)) };
   }
 
   /* ---------- Formulario: arma el mensaje para WhatsApp y correo ---------- */
   const F = { apto: $('#f-apto'), lleg: $('#f-lleg'), sal: $('#f-sal'), ad: $('#f-ad'), ni: $('#f-ni'), nom: $('#f-nom'), masc: $('#f-masc'), msg: $('#f-msg') };
   F.lleg.min = HOY; F.sal.min = HOY;
+
+  let bloqueo = false;
+
+  // Aviso si las fechas escritas en el formulario pisan una reserva.
+  function avisoOcupado(apto, a, b) {
+    const l1 = libreEn('figo1', a, b), l2 = libreEn('figo2', a, b);
+    if (l1 && l2) return '';
+    if (!l1 && !l2) return apto === 'El Figo 1' || apto === 'El Figo 2' ? t('ocupadoUno', apto, '') : t('ocupadoTodos');
+    const libreN = l1 ? 'El Figo 1' : 'El Figo 2', ocuN = l1 ? 'El Figo 2' : 'El Figo 1';
+    if (apto === libreN) return '';
+    return apto === 'Cualquiera' ? t('soloLibre', libreN) : t('ocupadoUno', ocuN, libreN);
+  }
 
   function mensaje() {
     const apto = F.apto.value, ll = F.lleg.value, sa = F.sal.value;
@@ -859,9 +946,12 @@ h1,h2,h3{text-wrap:balance}
     const ni = Math.max(0, parseInt(F.ni.value, 10) || 0);
     const n = ll && sa ? noches(ll, sa) : 0;
     let aviso = '';
-    if (ll && sa && n <= 0) aviso = t('fechaMal');
-    else if (apto !== 'Los dos' && ad + ni > 4) aviso = t('cap4');
-    else if (ad + ni > 8) aviso = t('cap8');
+    F.sal.min = ll && ll >= HOY ? masDias(ll, 1) : HOY;
+    bloqueo = false;
+    if ((ll && ll < HOY) || (sa && sa < HOY)) { aviso = t('pasada'); bloqueo = true; }
+    else if (ll && sa && n <= 0) { aviso = t('fechaMal'); bloqueo = true; }
+    else aviso = [n > 0 ? avisoOcupado(apto, ll, sa) : '', apto !== 'Los dos' && ad + ni > 4 ? t('cap4') : ad + ni > 8 ? t('cap8') : ''].filter(Boolean).join(' ');
+    [$('#wa'), $('#mail')].forEach((b) => b.setAttribute('aria-disabled', String(bloqueo)));
 
     let txt = t('msg', { apto, nom: F.nom.value.trim(), ll, sa, n, ad, ni, masc: F.masc.checked });
     const pr = aviso ? null : precioConsulta(apto, ll, sa, n);
@@ -877,10 +967,20 @@ h1,h2,h3{text-wrap:balance}
     $('#mail').href = 'mailto:apartamentoselfigo@gmail.com?subject=' + enc(t('asunto')) + '&body=' + enc(txt);
   }
   Object.values(F).forEach((el) => { el.addEventListener('input', mensaje); el.addEventListener('change', mensaje); });
+  [F.apto, F.lleg, F.sal].forEach((el) => el.addEventListener('change', formAlCalendario));
   $('#consulta').addEventListener('submit', (e) => e.preventDefault());
+  // Con fechas pasadas o invertidas no se envía: se muestra el aviso.
+  [$('#wa'), $('#mail')].forEach((b) => b.addEventListener('click', (e) => {
+    if (!bloqueo) return;
+    e.preventDefault(); $('#aviso').scrollIntoView({ block: 'center' });
+  }));
 
   /* ---------- Calendario de disponibilidad ---------- */
-  const NOMBRE = { figo1: 'El Figo 1', figo2: 'El Figo 2' };
+  // NOMBRE: valor de cada opción en el formulario. CLAVE: al revés.
+  const NOMBRE = { figo1: 'El Figo 1', figo2: 'El Figo 2', ambos: 'Los dos' };
+  const CLAVE = { 'El Figo 1': 'figo1', 'El Figo 2': 'figo2', 'Los dos': 'ambos' };
+  const nombre = (k) => k === 'ambos' ? t('ambos') : NOMBRE[k];
+  const MAX_MES = 16;
   const RAW = 'https://raw.githubusercontent.com/aptoselfigo/aptoselfigo.github.io/main/web/';
   const FUENTES = [RAW + 'calendario.json', 'calendario.json'];
   const FUENTES_PRECIOS = [RAW + 'precios.json', 'precios.json'];
@@ -889,14 +989,26 @@ h1,h2,h3{text-wrap:balance}
   let tab = 'figo1', desfase = 0, sel = { a: null, b: null }, ocupados = new Set();
   const movil = window.matchMedia('(max-width: 640px)');
 
+  const OCU = { figo1: new Set(), figo2: new Set() };
   function calcularOcupados() {
-    ocupados = new Set();
-    for (const r of (datos.ocupado && datos.ocupado[tab]) || []) {
-      if (!Array.isArray(r) || !esFecha(r[0]) || !esFecha(r[1])) continue;
-      let d = r[0], guarda = 0;
-      while (d < r[1] && guarda++ < 800) { ocupados.add(d); d = masDias(d, 1); }
+    for (const k of APTOS.ambos) {
+      OCU[k].clear();
+      for (const r of (datos.ocupado && datos.ocupado[k]) || []) {
+        if (!Array.isArray(r) || !esFecha(r[0]) || !esFecha(r[1])) continue;
+        let d = r[0], guarda = 0;
+        while (d < r[1] && guarda++ < 800) { OCU[k].add(d); d = masDias(d, 1); }
+      }
     }
+    ocupadosDeTab();
   }
+  // En «Los dos», un día está ocupado si lo está en cualquiera de los apartamentos.
+  function ocupadosDeTab() { ocupados = new Set(APTOS[tab].flatMap((k) => [...OCU[k]])); }
+  function libreEn(k, a, b) {
+    let d = a, guarda = 0;
+    while (d < b && guarda++ < 800) { if (APTOS[k].some((x) => OCU[x].has(d))) return false; d = masDias(d, 1); }
+    return true;
+  }
+  const seleccionable = (k, a, b) => a >= HOY && b > a && noches(a, b) <= 400 && libreEn(k, a, b) && (!P || noches(a, b) >= estancia(k, a, b).minimo);
   const libre = (a, b) => { let d = a; while (d < b) { if (ocupados.has(d)) return false; d = masDias(d, 1); } return true; };
 
   // Primer día de una reserva: esa noche está ocupada, pero la anterior no, así que se puede salir ese día.
@@ -927,20 +1039,41 @@ h1,h2,h3{text-wrap:balance}
       }
       html += '</div></div>';
     }
+    // Al repintar se conserva el foco del teclado en el mismo día.
+    const act = document.activeElement, foco = act && act.dataset ? act.dataset.d : null;
     $('#cal-meses').innerHTML = html;
+    if (foco) enfocar(foco);
+    $('#cal-mes').value = String(desfase);
     $('#cal-prev').disabled = desfase <= 0;
-    $('#cal-next').disabled = desfase >= 16;
+    $('#cal-next').disabled = desfase >= MAX_MES;
+  }
+
+  function enfocar(d) { const b = $('#cal-meses [data-d="' + d + '"]'); if (b) b.focus({ preventScroll: true }); }
+
+  function opcionesMes() {
+    let h = '';
+    for (let i = 0; i <= MAX_MES; i++) {
+      const b = new Date(ahora.getFullYear(), ahora.getMonth() + i, 1), m = MESES[L][b.getMonth()];
+      h += '<option value="' + i + '">' + m.charAt(0).toUpperCase() + m.slice(1) + ' ' + b.getFullYear() + '</option>';
+    }
+    $('#cal-mes').innerHTML = h;
+  }
+  // Deja a la vista el mes de una fecha.
+  function irAlMes(d) {
+    const [y, m] = ymd(d), i = (y - ahora.getFullYear()) * 12 + m - 1 - ahora.getMonth();
+    const visibles = movil.matches ? 1 : 2;
+    if (i < desfase || i >= desfase + visibles) desfase = Math.min(MAX_MES, Math.max(0, i));
   }
 
   function estado() {
     if (!cargado) return;
-    const conectado = datos.conectado && datos.conectado[tab];
+    const conectado = datos.conectado && APTOS[tab].every((k) => datos.conectado[k]);
     $('#cal-estado').textContent = conectado
       ? (esFecha(datos.comprobado) ? t('actualizado', fmt(datos.comprobado)) : '')
       : t('noConectado');
   }
 
-  function textoSel(x) { $('#cal-sel').textContent = x; }
+  function textoSel(x) { $('#cal-sel').textContent = x; barra(); }
 
   // Primer día de salida que cumple la estancia mínima sin pisar noches ocupadas.
   function primeraSalida(a) {
@@ -955,6 +1088,7 @@ h1,h2,h3{text-wrap:balance}
   // Una sola noche libre entre la estancia elegida y la reserva de al lado (si quedan más, no se avisa),
   // cuando esa noche no se podría reservar sola. Primero la de después de la salida; si no hay, la de antes de la entrada.
   function hueco(e) {
+    if (tab === 'ambos') return null;
     const { a, b } = sel;
     for (const salida of [true, false]) {
       const noche = salida ? b : masDias(a, -1), reserva = masDias(noche, salida ? 1 : -1);
@@ -971,27 +1105,63 @@ h1,h2,h3{text-wrap:balance}
   }
   let oferta = null;
 
+  // Calendario → formulario: apartamento y fechas siempre iguales a lo elegido en el calendario.
   function pasarAConsulta() {
-    F.apto.value = NOMBRE[tab]; F.lleg.value = sel.a; F.sal.value = sel.b; mensaje();
+    F.apto.value = NOMBRE[tab]; F.lleg.value = sel.a || ''; F.sal.value = sel.b || ''; mensaje();
   }
+  // Formulario → calendario.
+  function formAlCalendario() {
+    const k = CLAVE[F.apto.value] || tab, a = F.lleg.value, b = F.sal.value;
+    if (k !== tab) marcarTab(k);
+    const ok = a && b && seleccionable(k, a, b);
+    sel = ok ? { a, b } : { a: null, b: null };
+    if (ok) irAlMes(a);
+    pintar(); estado(); mostrarSel();
+  }
+
+  // Barra fija de abajo en móvil: lleva al calendario o, con fechas elegidas, muestra el total y lleva a la consulta.
+  let total = '';
+  const corta = (d) => { const [y, m, x] = ymd(d); return new Intl.DateTimeFormat(L === 'en' ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'short' }).format(new Date(y, m - 1, x)); };
+  function barra() {
+    const el = $('#barra'), H = window.innerHeight, caja = (q) => $(q).getBoundingClientRect();
+    const disp = caja('#disponibilidad'), res = caja(sel.b ? '#cal-ir' : '#cal-sel'), txt = $('#barra-txt'), btn = $('#barra-btn');
+    const enCal = disp.top < H * 0.6 && disp.bottom > 0, completa = sel.a && sel.b;
+    let ver = movil.matches && caja('#contacto').top > H - 60 && !(res.top > 0 && res.bottom < H - 70);
+    if (ver && !completa) ver = enCal ? res.top >= H - 70 && avisar : caja('#wa-hero').bottom < 0;
+    el.hidden = !ver;
+    if (!ver) return;
+    el.classList.toggle('sola', !completa && !enCal);
+    txt.hidden = !completa && !enCal; btn.hidden = !completa && enCal;
+    if (completa) txt.innerHTML = (total ? '<strong>' + total + '</strong>' : '') + nombre(tab) + ' · ' + corta(sel.a) + ' – ' + corta(sel.b);
+    else txt.textContent = $('#cal-sel').textContent;
+    btn.textContent = t(completa ? 'barraIr' : 'barraVer');
+    btn.setAttribute('href', completa ? '#contacto' : '#disponibilidad');
+  }
+  let avisar = false; // hay algo que contar sobre la elección en curso
+  let pend = false;
+  const alMover = () => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; barra(); }); };
+  window.addEventListener('scroll', alMover, { passive: true });
+  window.addEventListener('resize', alMover);
 
   function mostrarSel() {
     const pr = $('#cal-precio');
+    total = ''; avisar = !!sel.a;
     oferta = null; $('#cal-hueco').hidden = true;
     pr.hidden = true; $('#cal-ir').hidden = true;
-    if (!sel.a) { textoSel(t('elegirLlegada', NOMBRE[tab])); return; }
+    if (!sel.a) { textoSel(tab === 'ambos' ? t('elegirAmbos') : t('elegirLlegada', NOMBRE[tab])); return; }
     if (!sel.b) {
       const r = tramo(sel.a);
       textoSel(t('llegada', fmt(sel.a), r ? r.minimo : 1));
       return;
     }
-    textoSel(t('seleccion', NOMBRE[tab], fmt(sel.a), fmt(sel.b), noches(sel.a, sel.b)));
+    textoSel(t('seleccion', nombre(tab), fmt(sel.a), fmt(sel.b), noches(sel.a, sel.b)));
     $('#cal-ir').hidden = false;
     if (!P) return;
     const e = estancia(tab, sel.a, sel.b);
     pr.hidden = false;
     if (e.sinPrecio) { pr.textContent = t('sinPrecio'); return; }
     pr.innerHTML = t('precio', eur(e.directo), e.conDto, e.n);
+    total = eur(e.directo); barra();
     oferta = hueco(e);
     if (!oferta) return;
     $('#cal-hueco-txt').textContent = t('hueco', oferta);
@@ -999,11 +1169,20 @@ h1,h2,h3{text-wrap:balance}
     $('#cal-hueco').hidden = false;
   }
 
-  function elegirTab(k) {
-    tab = k; sel = { a: null, b: null };
+  function marcarTab(k) {
+    tab = k;
     document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.k === k)));
     $('#cal-meses').setAttribute('aria-labelledby', 'tab-' + k);
-    calcularOcupados(); pintar(); estado(); mostrarSel();
+    ocupadosDeTab();
+  }
+  // Al cambiar de apartamento se mantienen las fechas si también están disponibles en el nuevo.
+  function elegirTab(k) {
+    const { a, b } = sel;
+    marcarTab(k);
+    const cabe = b ? seleccionable(k, a, b) : a && !ocupados.has(a);
+    if (!cabe) sel = { a: null, b: null };
+    pasarAConsulta(); pintar(); estado(); mostrarSel();
+    if (a && !cabe) { avisar = true; textoSel(t('noCabe', nombre(k))); }
   }
 
   $('#cal-meses').addEventListener('click', (e) => {
@@ -1021,15 +1200,28 @@ h1,h2,h3{text-wrap:balance}
         return;
       }
       sel.b = k;
-      pasarAConsulta();
     } else if (!ocupados.has(k)) {
       sel = { a: k, b: null };
     } else {
+      avisar = true;
       textoSel(t(soloSalida(k) ? 'diaSoloSalida' : 'diaOcupado'));
       return;
     }
-    mostrarSel(); pintar();
+    pasarAConsulta(); mostrarSel(); pintar();
   });
+  // Flechas del teclado para moverse por los días.
+  $('#cal-meses').addEventListener('keydown', (e) => {
+    const paso = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key], d = e.target.dataset.d;
+    if (!paso || !d) return;
+    e.preventDefault();
+    const n = masDias(d, paso), [y, m] = ymd(n);
+    if (n < HOY || (y - ahora.getFullYear()) * 12 + m - 1 - ahora.getMonth() > MAX_MES) return;
+    const antes = desfase;
+    irAlMes(n);
+    if (desfase !== antes) pintar();
+    enfocar(n);
+  });
+  $('#cal-mes').addEventListener('change', (e) => { desfase = Number(e.target.value); pintar(); });
   $('#cal-hueco-btn').addEventListener('click', () => {
     if (!oferta) return;
     sel = { a: oferta.a, b: oferta.b };
@@ -1037,10 +1229,42 @@ h1,h2,h3{text-wrap:balance}
     $('#cal-ir').focus({ preventScroll: true });
   });
   $('#cal-prev').addEventListener('click', () => { desfase = Math.max(0, desfase - 1); pintar(); });
-  $('#cal-next').addEventListener('click', () => { desfase = Math.min(16, desfase + 1); pintar(); });
+  $('#cal-next').addEventListener('click', () => { desfase = Math.min(MAX_MES, desfase + 1); pintar(); });
   document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => elegirTab(b.dataset.k)));
   document.querySelectorAll('[data-ver]').forEach((a) => a.addEventListener('click', () => elegirTab(a.dataset.ver)));
-  movil.addEventListener('change', pintar);
+  movil.addEventListener('change', () => { pintar(); barra(); });
+
+  /* ---------- Visor de fotos de los apartamentos ---------- */
+  const visor = $('#visor');
+  let fotos = [], foto = 0;
+  function verFoto(i) {
+    foto = (i + fotos.length) % fotos.length;
+    const im = fotos[foto];
+    $('#visor-img').src = im.currentSrc || im.src; $('#visor-img').alt = im.alt;
+    $('#visor-txt').textContent = im.alt + ' · ' + (foto + 1) + ' / ' + fotos.length;
+  }
+  document.querySelectorAll('.mos').forEach((g) => {
+    const ims = [...g.querySelectorAll('img')];
+    ims.forEach((im, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'foto' + (im.classList.contains('big') ? ' big' : '');
+      im.classList.remove('big'); im.replaceWith(b); b.append(im);
+      b.addEventListener('click', () => { fotos = ims; verFoto(i); visor.showModal(); document.documentElement.style.overflow = 'hidden'; });
+    });
+  });
+  visor.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  visor.addEventListener('click', (e) => { if (e.target === visor) visor.close(); });
+  $('#visor-x').addEventListener('click', () => visor.close());
+  $('#visor-ant').addEventListener('click', () => verFoto(foto - 1));
+  $('#visor-sig').addEventListener('click', () => verFoto(foto + 1));
+  visor.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') verFoto(foto - 1); if (e.key === 'ArrowRight') verFoto(foto + 1); });
+  let x0 = null;
+  visor.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  visor.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 45) verFoto(foto + (dx < 0 ? 1 : -1));
+  });
 
   /* ---------- Cambio de idioma ---------- */
   function idioma(l, guardar) {
@@ -1053,7 +1277,8 @@ h1,h2,h3{text-wrap:balance}
     $('#wa-hero').href = 'https://wa.me/34616146753?text=' + encodeURIComponent(t('waHero'));
     document.querySelectorAll('[data-idioma]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.idioma === L)));
     if (guardar) { try { localStorage.setItem('elfigo-idioma', L); } catch (_) { /* sin almacenamiento */ } }
-    pintar(); estado(); mostrarSel(); mensaje();
+    document.querySelectorAll('[data-wa]').forEach((a) => { a.href = 'https://wa.me/' + a.dataset.wa + '?text=' + encodeURIComponent(t('waHero')); });
+    opcionesMes(); pintar(); estado(); mostrarSel(); mensaje();
     document.documentElement.classList.remove('i18n-espera');
   }
   document.querySelectorAll('[data-idioma]').forEach((b) => b.addEventListener('click', () => idioma(b.dataset.idioma, true)));
@@ -1075,7 +1300,7 @@ h1,h2,h3{text-wrap:balance}
     const j = await cargar(FUENTES, (x) => x && x.ocupado);
     if (j) datos = j;
     cargado = true;
-    calcularOcupados(); pintar(); estado();
+    calcularOcupados(); pintar(); estado(); mensaje();
   })();
   (async () => {
     const j = await cargar(FUENTES_PRECIOS, (x) => x && typeof x.descuento_directo === 'number' && Array.isArray(x.tramos) &&
