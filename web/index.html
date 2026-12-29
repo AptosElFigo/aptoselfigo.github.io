@@ -401,6 +401,10 @@ h1,h2,h3{text-wrap:balance}
 .cal-pie{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;padding:18px 20px;background:#fff;border:1px solid var(--linea);border-radius:6px}
 #cal-precio{margin:8px 0 0;font-size:15px;color:var(--suave)}
 #cal-precio strong{font-size:24px;color:var(--osc);font-family:'Playfair Display',Georgia,serif;font-weight:600}
+.cal-hueco{margin:14px 0 4px;padding:12px 14px;background:var(--tur-cl);border-radius:4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-size:15px}
+.cal-hueco p{margin:0;flex:1 1 260px;color:var(--osc)}
+.cal-hueco button{min-height:44px;padding:0 16px;border:1px solid var(--tur-osc);border-radius:4px;background:#fff;font:700 15px Lato,sans-serif;color:var(--tur-osc);cursor:pointer}
+.cal-hueco button:hover{background:var(--tur-osc);color:#fff}
 .cal-hora{margin:10px 0 0;font-size:14px;color:var(--suave)}
 .cal-nota{margin:14px 0 0;font-size:14px;color:var(--suave);max-width:62em}
 @media (max-width:640px){.meses{grid-template-columns:minmax(0,1fr)}.dia small{font-size:10.5px}}
@@ -428,6 +432,7 @@ h1,h2,h3{text-wrap:balance}
 <div style="min-width:0">
 <p id="cal-sel" style="margin:0;font-weight:700">Elige el día de entrada.</p>
 <p id="cal-precio" hidden></p>
+<div id="cal-hueco" class="cal-hueco" hidden><p id="cal-hueco-txt"></p><button type="button" id="cal-hueco-btn"></button></div>
 <p class="cal-hora" data-t="cal_hora"><strong>Entrada a partir de las 17:00 · Salida hasta las 11:00.</strong><br>¿Necesitas otro horario? Pídenoslo: somos flexibles siempre que sea posible, con confirmación previa.</p>
 </div>
 <a href="#contacto" id="cal-ir" class="btn btn-osc" hidden data-t="cal_ir">Consultar estas fechas</a>
@@ -727,6 +732,11 @@ h1,h2,h3{text-wrap:balance}
       // Más de 30 noches: estancia exenta de IVA, así que el texto no lo menciona.
       precio: (total, dto, n) => '<strong>' + total + '</strong> en total, ' + (n > 30 ? 'limpieza incluida.' : 'IVA y limpieza incluidos.') +
         (dto ? '<br>Incluye el descuento por estancia larga.' : ''),
+      // Noches sueltas entre la estancia elegida y otra reserva. dif: lo que cambia el total, en euros enteros.
+      hueco: (o) => (o.salida
+        ? (o.n === 1 ? 'La noche del ' + o.dia + ' también está libre: puedes salir el ' : 'Quedan ' + o.n + ' noches libres hasta la siguiente reserva: puedes salir hasta el ')
+        : (o.n === 1 ? 'La noche anterior también está libre: puedes entrar el ' : 'Hay ' + o.n + ' noches libres antes de tu entrada: puedes entrar desde el ')) + o.f + ' por ' + eur(o.dif) + ' más.',
+      huecoBtn: (n) => n === 1 ? 'Añadir esa noche' : 'Añadir las ' + n + ' noches',
       ocupadasEntre: 'Hay noches ocupadas entre esas fechas. Elige otra salida o, para cambiar la entrada, vuelve a pulsarla.',
       minimoCal: (n, prim) => 'En estas fechas la estancia mínima es de ' + n + ' noches. ' +
         (prim ? 'Elige una salida a partir del ' + prim + ' o, para cambiar la entrada, vuelve a pulsarla.' : 'Desde ese día no hay hueco suficiente: vuelve a pulsar la entrada para quitarla y prueba otra.'),
@@ -768,6 +778,10 @@ h1,h2,h3{text-wrap:balance}
       sinPrecio: 'Some of these nights don’t have a published price yet: we’ll give it to you when we reply.',
       precio: (total, dto, n) => '<strong>' + total + '</strong> in total, ' + (n > 30 ? 'cleaning included.' : 'VAT and cleaning included.') +
         (dto ? '<br>Includes the long-stay discount.' : ''),
+      hueco: (o) => (o.salida
+        ? (o.n === 1 ? 'The next night is also free: you can check out on ' : 'There are ' + o.n + ' free nights before the next booking: you can check out as late as ')
+        : (o.n === 1 ? 'The night before is also free: you can check in on ' : 'There are ' + o.n + ' free nights before your stay: you can check in from ')) + o.f + ' for ' + eur(o.dif) + ' more.',
+      huecoBtn: (n) => n === 1 ? 'Add that night' : 'Add the ' + n + ' nights',
       ocupadasEntre: 'Some nights between those dates are booked. Choose another check-out day or, to change your check-in, tap it again.',
       minimoCal: (n, prim) => 'The minimum stay for these dates is ' + n + ' nights. ' +
         (prim ? 'Choose a check-out day from ' + prim + ' onwards or, to change your check-in, tap it again.' : 'There aren’t enough free nights from that day: tap your check-in again to clear it and try another.'),
@@ -940,8 +954,34 @@ h1,h2,h3{text-wrap:balance}
     return null;
   }
 
+  // Hueco entre la estancia elegida y la reserva de al lado, si es más corto que la estancia mínima
+  // (esas noches no se podrían reservar solas). Primero el de después de la salida; si no hay, el de antes de la entrada.
+  function hueco(e) {
+    const { a, b } = sel;
+    for (const salida of [true, false]) {
+      let n = 0, d = salida ? b : masDias(a, -1);
+      while (n < 30 && d >= HOY && !ocupados.has(d)) { n++; d = masDias(d, salida ? 1 : -1); }
+      if (!n || !ocupados.has(d) || d < HOY) continue;
+      const na = salida ? a : masDias(a, -n), nb = salida ? masDias(b, n) : b;
+      const h = salida ? estancia(tab, b, nb) : estancia(tab, na, a);
+      const x = estancia(tab, na, nb);
+      if (h.sinPrecio || h.n >= h.minimo || x.sinPrecio || x.n < x.minimo) continue;
+      // Si al añadir noches el total baja (salta un descuento por duración mayor), no se ofrece.
+      const dif = Math.round(x.directo) - Math.round(e.directo);
+      if (dif <= 0) continue;
+      return { salida, n, a: na, b: nb, dia: ymd(b)[2], f: fmt(salida ? nb : na), dif };
+    }
+    return null;
+  }
+  let oferta = null;
+
+  function pasarAConsulta() {
+    F.apto.value = NOMBRE[tab]; F.lleg.value = sel.a; F.sal.value = sel.b; mensaje();
+  }
+
   function mostrarSel() {
     const pr = $('#cal-precio');
+    oferta = null; $('#cal-hueco').hidden = true;
     pr.hidden = true; $('#cal-ir').hidden = true;
     if (!sel.a) { textoSel(t('elegirLlegada', NOMBRE[tab])); return; }
     if (!sel.b) {
@@ -956,6 +996,11 @@ h1,h2,h3{text-wrap:balance}
     pr.hidden = false;
     if (e.sinPrecio) { pr.textContent = t('sinPrecio'); return; }
     pr.innerHTML = t('precio', eur(e.directo), e.conDto, e.n);
+    oferta = hueco(e);
+    if (!oferta) return;
+    $('#cal-hueco-txt').textContent = t('hueco', oferta);
+    $('#cal-hueco-btn').textContent = t('huecoBtn', oferta.n);
+    $('#cal-hueco').hidden = false;
   }
 
   function elegirTab(k) {
@@ -980,7 +1025,7 @@ h1,h2,h3{text-wrap:balance}
         return;
       }
       sel.b = k;
-      F.apto.value = NOMBRE[tab]; F.lleg.value = sel.a; F.sal.value = sel.b; mensaje();
+      pasarAConsulta();
     } else if (!ocupados.has(k)) {
       sel = { a: k, b: null };
     } else {
@@ -988,6 +1033,12 @@ h1,h2,h3{text-wrap:balance}
       return;
     }
     mostrarSel(); pintar();
+  });
+  $('#cal-hueco-btn').addEventListener('click', () => {
+    if (!oferta) return;
+    sel = { a: oferta.a, b: oferta.b };
+    pasarAConsulta(); mostrarSel(); pintar();
+    $('#cal-ir').focus({ preventScroll: true });
   });
   $('#cal-prev').addEventListener('click', () => { desfase = Math.max(0, desfase - 1); pintar(); });
   $('#cal-next').addEventListener('click', () => { desfase = Math.min(16, desfase + 1); pintar(); });
